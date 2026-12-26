@@ -1,0 +1,156 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "The sharp worst-case ratio of an American call to Black's approximation over any number of dividends",
+  "description": "Black's approximation prices an American call on a stock with known cash dividends by the largest European price over the exercise dates, each at the strike less the dividends still to be paid. The model has zero interest, strike K, total dividends below K and below the stock price S, exercise just before a dividend or at expiry, and any nonnegative martingale for the price net of unpaid dividends, in any filtration with trivial initial information. Over all numbers of dividends, schedules with a given total and markets, the ratio of the American price to a positive Black value is bounded exactly when S > K. Its least upper bound is then one plus the minimum, over the service time of a single-server queue, of a linear term plus a quantile of the stationary waiting time. For S = 105, K = 100 and total dividends 10 it is 2 + ln 1.8. Lean proves all 16 compared statements without an external hypothesis. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/black-approximation-any-number-dividends",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "American options",
+    "discrete dividends",
+    "Black's approximation",
+    "model-independent bounds",
+    "M/D/1 queue",
+    "waiting time",
+    "linear programming",
+    "q-fin.MF",
+    "math.PR",
+    "MSC 2020: 91G20",
+    "MSC 2020: 60G40",
+    "MSC 2020: 90C05",
+    "MSC 2020: 60K25"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25644246",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://mathdiscoveries.org/results/black-approximation-any-number-dividends",
+      "relation": "isSupplementTo",
+      "resource_type": "other",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.2469/faj.v31.n4.36",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2612.26498",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1604.02269",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1007/s00780-016-0314-2",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://warwick.ac.uk/fac/soc/wbs/subjects/finance/faculty1/anthony_neuberger/bounds.pdf",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "arXiv:1604.05517",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2503.13328",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1604.02274",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2510.05463",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2611.38922",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1401.4698",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2607.24973",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.5281/zenodo.25363295",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2611.30980",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1017/S0269964807070040",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/formal-applied-math/mathfinlib/pull/1037",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "arXiv:1207.6205",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1309.2982",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1711.06466",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2310.14473",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1080/15326340903517147",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1108/jdqs-03-2018-b0001",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "Generated and checked by AI systems; the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs. No human mathematician has yet refereed the proof."
+}

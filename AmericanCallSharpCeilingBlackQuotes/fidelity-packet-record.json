@@ -1,0 +1,266 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "d586dac14070a50e77c0bd70e5107c351d31e9c7ed5c671b924b0de5fe655427",
+    "lake-manifest.json": "089a2e2bfc2d678b8c0e6eb7fc7d09cab54ffdbe2be3e13cc14bb973784a64ae",
+    "lakefile.toml": "90fffba62c0edfdc09ce12da810c6de98a44fa77803a89a62c04c75d86653cc1",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "c38e2bc5366d6d94d0100492a1b4d3db4a392c6fa2d88937f979f22ca6eb1b2e",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.american",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.black",
+        "details": [
+          "iSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.european",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.payoff",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AmericanCallSharpCeilingBlackQuotes.Market.american",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AmericanCallSharpCeilingBlackQuotes.Market.black",
+        "details": [
+          "iSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AmericanCallSharpCeilingBlackQuotes.Market.european",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AmericanCallSharpCeilingBlackQuotes.Market.payoff",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AmericanCallSharpCeilingBlackQuotes.continuousRatioSet",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AmericanCallSharpCeilingBlackQuotes.hedgeWeight",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AmericanCallSharpCeilingBlackQuotes.lam",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AmericanCallSharpCeilingBlackQuotes.numerical_values",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real",
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AmericanCallSharpCeilingBlackQuotes.numerical_values",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AmericanCallSharpCeilingBlackQuotes.ratioSet",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AmericanCallSharpCeilingBlackQuotes.sharpBracket",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AmericanCallSharpCeilingBlackQuotes.sharpConst",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AmericanCallSharpCeilingBlackQuotes.sharpConst_asymptotic",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AmericanCallSharpCeilingBlackQuotes.sharpConst_asymptotic",
+        "details": [
+          "Real.log",
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AmericanCallSharpCeilingBlackQuotes.sharpConst_bracket",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AmericanCallSharpCeilingBlackQuotes.sharpConst_bracket",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AmericanCallSharpCeilingBlackQuotes.sharpConst_eq_two_add_log",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AmericanCallSharpCeilingBlackQuotes.sharpConst_eq_two_add_log",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AmericanCallSharpCeilingBlackQuotes.uniform_black_constant",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AmericanCallSharpCeilingBlackQuotes.uniform_black_constant",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AmericanCallSharpCeilingBlackQuotes.waitQuantile",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AmericanCallSharpCeilingBlackQuotes.waitTail_eq",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AmericanCallSharpCeilingBlackQuotes.worstRatio",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AmericanCallSharpCeilingBlackQuotes.worstRatio_tendsto_sharpConst",
+        "details": [
+          "iSup"
+        ],
+        "kind": "junk_value_api"
+      }
+    ],
+    "nonvacuity": {
+      "AmericanCallSharpCeilingBlackQuotes.american_isLUB": "True",
+      "AmericanCallSharpCeilingBlackQuotes.american_le_hedge": "∃ (K : ℝ) (S : ℝ) (Δ : ℝ) (_ : 0 < Δ) (_ : Δ < K) (_ : Δ < S) (n : ℕ) (D : Fin n → ℝ) (_ : AmericanCallSharpCeilingBlackQuotes.IsSchedule Δ D) (σ : ℝ) (_ : σ ∈ Set.Ioo 0 1), True",
+      "AmericanCallSharpCeilingBlackQuotes.american_le_sharpConst_mul_black": "∃ (K : ℝ) (S : ℝ) (Δ : ℝ) (_ : 0 < Δ) (_ : Δ < K) (_ : K < S) (n : ℕ) (D : Fin n → ℝ) (_ : AmericanCallSharpCeilingBlackQuotes.IsSchedule Δ D), True",
+      "AmericanCallSharpCeilingBlackQuotes.continuous_dividends": "∃ (K : ℝ) (S : ℝ) (Δ : ℝ) (T : ℝ) (k : ℝ → ℝ) (_ : 0 < Δ) (_ : Δ < K) (_ : Δ < S) (_ : 0 < T) (_ : AmericanCallSharpCeilingBlackQuotes.IsProfile K Δ T k), True",
+      "AmericanCallSharpCeilingBlackQuotes.numerical_values": "True",
+      "AmericanCallSharpCeilingBlackQuotes.sharpConst_asymptotic": "∃ (K : ℝ) (Δ : ℝ) (_ : 0 < Δ) (_ : Δ < K), True",
+      "AmericanCallSharpCeilingBlackQuotes.sharpConst_bracket": "∃ (K : ℝ) (S : ℝ) (Δ : ℝ) (_ : 0 < Δ) (_ : Δ < K) (_ : K < S), True",
+      "AmericanCallSharpCeilingBlackQuotes.sharpConst_eq_two_add_log": "∃ (K : ℝ) (S : ℝ) (Δ : ℝ) (_ : 0 < Δ) (_ : Δ < K) (_ : K < S) (_ : 1 ≤ AmericanCallSharpCeilingBlackQuotes.lam K S Δ) (_ : Real.log (AmericanCallSharpCeilingBlackQuotes.lam K S Δ) ≤ 1 - (S - K) / (K - Δ)), True",
+      "AmericanCallSharpCeilingBlackQuotes.sharpConst_isLeast": "∃ (K : ℝ) (S : ℝ) (Δ : ℝ) (_ : 0 < Δ) (_ : Δ < K) (_ : K < S), True",
+      "AmericanCallSharpCeilingBlackQuotes.uniform_black_constant": "True",
+      "AmericanCallSharpCeilingBlackQuotes.waitQuantile_isLeast": "∃ (σ : ℝ) (x : ℝ) (_ : σ ∈ Set.Ico 0 1) (_ : x ∈ Set.Ioc 0 1), True",
+      "AmericanCallSharpCeilingBlackQuotes.waitTail_eq": "∃ (σ : ℝ) (t : ℝ) (_ : σ ∈ Set.Ioo 0 1) (_ : 0 ≤ t), True",
+      "AmericanCallSharpCeilingBlackQuotes.waitingLaw_unique_stationary": "∃ (σ : ℝ) (_ : σ ∈ Set.Ico 0 1), True",
+      "AmericanCallSharpCeilingBlackQuotes.worstRatio_dichotomy": "∃ (K : ℝ) (S : ℝ) (Δ : ℝ) (_ : 0 < Δ) (_ : Δ < K) (_ : K < S), True",
+      "AmericanCallSharpCeilingBlackQuotes.worstRatio_of_le_strike": "∃ (K : ℝ) (S : ℝ) (Δ : ℝ) (_ : 0 < Δ) (_ : Δ < K) (_ : Δ < S) (_ : S ≤ K), True",
+      "AmericanCallSharpCeilingBlackQuotes.worstRatio_tendsto_sharpConst": "∃ (K : ℝ) (S : ℝ) (Δ : ℝ) (_ : 0 < Δ) (_ : Δ < K) (_ : K < S), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "AmericanCallSharpCeilingBlackQuotes.american_isLUB": "2c748fa928116f2c3af0db47da3948efdb2754b1749933c1ac7948d8e9b4629d",
+      "AmericanCallSharpCeilingBlackQuotes.american_le_hedge": "844dc4bacad7304edf451914db5b1019364f63fbb71b638b835385bef57efd36",
+      "AmericanCallSharpCeilingBlackQuotes.american_le_sharpConst_mul_black": "8787a22f964bebe9e096f5298e37d2670d7121183d1875b870a1cdb5360ace5b",
+      "AmericanCallSharpCeilingBlackQuotes.continuous_dividends": "334ce1b43d9fb6483a1b94ade88adf9e4df25a6f75ee2d6e218b485cbdb0de77",
+      "AmericanCallSharpCeilingBlackQuotes.numerical_values": "e620b18f453d16f65bc41add45ba71ec5d92385b4a40643f002b5845a4999ff1",
+      "AmericanCallSharpCeilingBlackQuotes.sharpConst_asymptotic": "309362816e23fee6cab46b91320720724dce69461609ff315877dda47e193c7f",
+      "AmericanCallSharpCeilingBlackQuotes.sharpConst_bracket": "545d6ada362c42d874bb62eea4273f681a90559506e390b92cf6417d8122d1db",
+      "AmericanCallSharpCeilingBlackQuotes.sharpConst_eq_two_add_log": "c45fb28ea0f8453b3fae6dc8e4d5ca193cfd1dfeccef31f9d9f151d711ffc808",
+      "AmericanCallSharpCeilingBlackQuotes.sharpConst_isLeast": "cdd413859719ac85985d76e1dd61b42972f8db4325c324a913a4f9d8e26ac249",
+      "AmericanCallSharpCeilingBlackQuotes.uniform_black_constant": "3c65a05ee1166150bc9a88c5f76850b5b5c626d366d6b2d623722c4f965665ed",
+      "AmericanCallSharpCeilingBlackQuotes.waitQuantile_isLeast": "087cfb228f5aa088219af0bb16fd2fccc544a6611c8d7c4a4281052f9658edde",
+      "AmericanCallSharpCeilingBlackQuotes.waitTail_eq": "c59329a5e891ec52833135962d6aa4e5d19f69564537e54c4deedba89927cdd7",
+      "AmericanCallSharpCeilingBlackQuotes.waitingLaw_unique_stationary": "a767f57201ae3be20932a696f2cd4a59f3b51a8b4737017e7ea4c9e3a58b8e80",
+      "AmericanCallSharpCeilingBlackQuotes.worstRatio_dichotomy": "9de757d742fe26c1be37e968f1f4edba2c6b448e37db3c678054079060efc9ad",
+      "AmericanCallSharpCeilingBlackQuotes.worstRatio_of_le_strike": "41efb5a7c6a63bb69ab511761575bde92490d30b93ed5aac2b1c7386742c6dcb",
+      "AmericanCallSharpCeilingBlackQuotes.worstRatio_tendsto_sharpConst": "28b54816974192252a2d805828497d3abf279b2e51fa77b637f2b3a4bd15260d"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "AmericanCallSharpCeilingBlackQuotes"
+}

@@ -1,0 +1,690 @@
+{
+  "definitions": [
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "prob",
+              "type": "MeasureTheory.IsProbabilityMeasure μ"
+            },
+            {
+              "binder": "explicit",
+              "name": "ℱ",
+              "type": "MeasureTheory.Filtration (↑(Set.Icc 0 T)) mΩ",
+              "type_typed": "MeasureTheory.Filtration (↑(Set.Icc 0 T) : Type) mΩ"
+            },
+            {
+              "binder": "explicit",
+              "name": "F",
+              "type": "↑(Set.Icc 0 T) → Ω → ℝ",
+              "type_typed": "(↑(Set.Icc 0 T) : Type) → Ω → ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "martingale",
+              "type": "MeasureTheory.Martingale F ℱ μ"
+            },
+            {
+              "binder": "explicit",
+              "name": "nonneg",
+              "type": "∀ (t : ↑(Set.Icc 0 T)), ∀ᵐ (ω : Ω) ∂μ, 0 ≤ F t ω",
+              "type_typed": "∀ (t : (↑(Set.Icc 0 T) : Type)), ∀ᵐ (ω : Ω) ∂μ, 0 ≤ F t ω"
+            },
+            {
+              "binder": "explicit",
+              "name": "right_continuous",
+              "type": "∀ᵐ (ω : Ω) ∂μ, ∀ (t : ↑(Set.Icc 0 T)), ContinuousWithinAt (fun (s : ↑(Set.Icc 0 T)) => F s ω) (Set.Ici t) t",
+              "type_typed": "∀ᵐ (ω : Ω) ∂μ, ∀ (t : (↑(Set.Icc 0 T) : Type)), ContinuousWithinAt (fun (s : (↑(Set.Icc 0 T) : Type)) => F s ω) (Set.Ici t) t"
+            },
+            {
+              "binder": "explicit",
+              "name": "trivial_init",
+              "type": "∀ (t : ↑(Set.Icc 0 T)), ↑t = 0 → ∀ (s : Set Ω), MeasurableSet s → μ s = 0 ∨ μ s = 1",
+              "type_typed": "∀ (t : (↑(Set.Icc 0 T) : Type)), (↑t : ℝ) = 0 → ∀ (s : Set Ω), MeasurableSet s → (μ : Set Ω → ENNReal) s = 0 ∨ (μ : Set Ω → ENNReal) s = 1"
+            },
+            {
+              "binder": "explicit",
+              "name": "start",
+              "type": "∀ (t : ↑(Set.Icc 0 T)), ↑t = 0 → ∀ᵐ (ω : Ω) ∂μ, F t ω = F₀",
+              "type_typed": "∀ (t : (↑(Set.Icc 0 T) : Type)), (↑t : ℝ) = 0 → ∀ᵐ (ω : Ω) ∂μ, F t ω = F₀"
+            }
+          ],
+          "name": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.mk",
+          "type": "{Ω : Type u} →\n  [mΩ : MeasurableSpace Ω] →\n    {μ : MeasureTheory.Measure Ω} →\n      {T F₀ : ℝ} →\n        MeasureTheory.IsProbabilityMeasure μ →\n          (ℱ : MeasureTheory.Filtration (↑(Set.Icc 0 T)) mΩ) →\n            (F : ↑(Set.Icc 0 T) → Ω → ℝ) →\n              MeasureTheory.Martingale F ℱ μ →\n                (∀ (t : ↑(Set.Icc 0 T)), ∀ᵐ (ω : Ω) ∂μ, 0 ≤ F t ω) →\n                  (∀ᵐ (ω : Ω) ∂μ,\n                      ∀ (t : ↑(Set.Icc 0 T)), ContinuousWithinAt (fun (s : ↑(Set.Icc 0 T)) => F s ω) (Set.Ici t) t) →\n                    (∀ (t : ↑(Set.Icc 0 T)), ↑t = 0 → ∀ (s : Set Ω), MeasurableSet s → μ s = 0 ∨ μ s = 1) →\n                      (∀ (t : ↑(Set.Icc 0 T)), ↑t = 0 → ∀ᵐ (ω : Ω) ∂μ, F t ω = F₀) →\n                        AmericanCallSharpCeilingBlackQuotes.ContinuousMarket μ T F₀"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "prob",
+          "projection": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.prob",
+          "type": "MeasureTheory.IsProbabilityMeasure μ"
+        },
+        {
+          "binder": "explicit",
+          "name": "ℱ",
+          "projection": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.ℱ",
+          "type": "MeasureTheory.Filtration (↑(Set.Icc 0 T)) mΩ",
+          "type_typed": "MeasureTheory.Filtration (↑(Set.Icc 0 T) : Type) mΩ"
+        },
+        {
+          "binder": "explicit",
+          "name": "F",
+          "projection": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.F",
+          "type": "↑(Set.Icc 0 T) → Ω → ℝ",
+          "type_typed": "(↑(Set.Icc 0 T) : Type) → Ω → ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "martingale",
+          "projection": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.martingale",
+          "type": "MeasureTheory.Martingale F ℱ μ"
+        },
+        {
+          "binder": "explicit",
+          "name": "nonneg",
+          "projection": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.nonneg",
+          "type": "∀ (t : ↑(Set.Icc 0 T)), ∀ᵐ (ω : Ω) ∂μ, 0 ≤ F t ω",
+          "type_typed": "∀ (t : (↑(Set.Icc 0 T) : Type)), ∀ᵐ (ω : Ω) ∂μ, 0 ≤ F t ω"
+        },
+        {
+          "binder": "explicit",
+          "name": "right_continuous",
+          "projection": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.right_continuous",
+          "type": "∀ᵐ (ω : Ω) ∂μ, ∀ (t : ↑(Set.Icc 0 T)), ContinuousWithinAt (fun (s : ↑(Set.Icc 0 T)) => F s ω) (Set.Ici t) t",
+          "type_typed": "∀ᵐ (ω : Ω) ∂μ, ∀ (t : (↑(Set.Icc 0 T) : Type)), ContinuousWithinAt (fun (s : (↑(Set.Icc 0 T) : Type)) => F s ω) (Set.Ici t) t"
+        },
+        {
+          "binder": "explicit",
+          "name": "trivial_init",
+          "projection": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.trivial_init",
+          "type": "∀ (t : ↑(Set.Icc 0 T)), ↑t = 0 → ∀ (s : Set Ω), MeasurableSet s → μ s = 0 ∨ μ s = 1",
+          "type_typed": "∀ (t : (↑(Set.Icc 0 T) : Type)), (↑t : ℝ) = 0 → ∀ (s : Set Ω), MeasurableSet s → (μ : Set Ω → ENNReal) s = 0 ∨ (μ : Set Ω → ENNReal) s = 1"
+        },
+        {
+          "binder": "explicit",
+          "name": "start",
+          "projection": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.start",
+          "type": "∀ (t : ↑(Set.Icc 0 T)), ↑t = 0 → ∀ᵐ (ω : Ω) ∂μ, F t ω = F₀",
+          "type_typed": "∀ (t : (↑(Set.Icc 0 T) : Type)), (↑t : ℝ) = 0 → ∀ᵐ (ω : Ω) ∂μ, F t ω = F₀"
+        }
+      ],
+      "kind": "structure",
+      "name": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket",
+      "type": "{Ω : Type u} → [mΩ : MeasurableSpace Ω] → MeasureTheory.Measure Ω → ℝ → ℝ → Type u"
+    },
+    {
+      "kind": "def",
+      "name": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.IsExerciseRule",
+      "type": "{Ω : Type u} →\n  [inst : MeasurableSpace Ω] →\n    {μ : MeasureTheory.Measure Ω} →\n      {T F₀ : ℝ} → AmericanCallSharpCeilingBlackQuotes.ContinuousMarket μ T F₀ → (Ω → ↑(Set.Icc 0 T)) → Prop",
+      "type_typed": "{Ω : Type u} →\n  [inst : MeasurableSpace Ω] →\n    {μ : MeasureTheory.Measure Ω} →\n      {T F₀ : ℝ} → AmericanCallSharpCeilingBlackQuotes.ContinuousMarket μ T F₀ → (Ω → (↑(Set.Icc 0 T) : Type)) → Prop",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {T F₀ : ℝ}\n    (M : AmericanCallSharpCeilingBlackQuotes.ContinuousMarket μ T F₀) (τ : Ω → ↑(Set.Icc 0 T)) =>\n  ∀ (t : ↑(Set.Icc 0 T)), MeasurableSet {ω : Ω | τ ω ≤ t}",
+      "value_typed": "fun {Ω : Type u} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {T F₀ : ℝ}\n    (M : AmericanCallSharpCeilingBlackQuotes.ContinuousMarket μ T F₀) (τ : Ω → (↑(Set.Icc 0 T) : Type)) =>\n  ∀ (t : (↑(Set.Icc 0 T) : Type)), MeasurableSet {ω : Ω | τ ω ≤ t}"
+    },
+    {
+      "kind": "def",
+      "name": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.american",
+      "type": "{Ω : Type u} →\n  [inst : MeasurableSpace Ω] →\n    {μ : MeasureTheory.Measure Ω} →\n      {T F₀ : ℝ} → AmericanCallSharpCeilingBlackQuotes.ContinuousMarket μ T F₀ → (ℝ → ℝ) → ℝ",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {T F₀ : ℝ}\n    (M : AmericanCallSharpCeilingBlackQuotes.ContinuousMarket μ T F₀) (k : ℝ → ℝ) =>\n  sSup {x : ℝ | ∃ (τ : Ω → ↑(Set.Icc 0 T)), M.IsExerciseRule τ ∧ x = M.payoff k τ}",
+      "value_typed": "fun {Ω : Type u} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {T F₀ : ℝ}\n    (M : AmericanCallSharpCeilingBlackQuotes.ContinuousMarket μ T F₀) (k : ℝ → ℝ) =>\n  sSup {x : ℝ | ∃ (τ : Ω → (↑(Set.Icc 0 T) : Type)), M.IsExerciseRule τ ∧ x = M.payoff k τ}"
+    },
+    {
+      "kind": "def",
+      "name": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.black",
+      "type": "{Ω : Type u} →\n  [inst : MeasurableSpace Ω] →\n    {μ : MeasureTheory.Measure Ω} →\n      {T F₀ : ℝ} → AmericanCallSharpCeilingBlackQuotes.ContinuousMarket μ T F₀ → (ℝ → ℝ) → ℝ",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {T F₀ : ℝ}\n    (M : AmericanCallSharpCeilingBlackQuotes.ContinuousMarket μ T F₀) (k : ℝ → ℝ) =>\n  ⨆ (t : ↑(Set.Icc 0 T)), M.european k t",
+      "value_typed": "fun {Ω : Type u} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {T F₀ : ℝ}\n    (M : AmericanCallSharpCeilingBlackQuotes.ContinuousMarket μ T F₀) (k : ℝ → ℝ) =>\n  ⨆ (t : (↑(Set.Icc 0 T) : Type)), M.european k t"
+    },
+    {
+      "kind": "def",
+      "name": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.european",
+      "type": "{Ω : Type u} →\n  [inst : MeasurableSpace Ω] →\n    {μ : MeasureTheory.Measure Ω} →\n      {T F₀ : ℝ} → AmericanCallSharpCeilingBlackQuotes.ContinuousMarket μ T F₀ → (ℝ → ℝ) → ↑(Set.Icc 0 T) → ℝ",
+      "type_typed": "{Ω : Type u} →\n  [inst : MeasurableSpace Ω] →\n    {μ : MeasureTheory.Measure Ω} →\n      {T F₀ : ℝ} → AmericanCallSharpCeilingBlackQuotes.ContinuousMarket μ T F₀ → (ℝ → ℝ) → (↑(Set.Icc 0 T) : Type) → ℝ",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {T F₀ : ℝ}\n    (M : AmericanCallSharpCeilingBlackQuotes.ContinuousMarket μ T F₀) (k : ℝ → ℝ) (t : ↑(Set.Icc 0 T)) =>\n  ∫ (ω : Ω), max (M.F t ω - k ↑t) 0 ∂μ",
+      "value_typed": "fun {Ω : Type u} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {T F₀ : ℝ}\n    (M : AmericanCallSharpCeilingBlackQuotes.ContinuousMarket μ T F₀) (k : ℝ → ℝ) (t : (↑(Set.Icc 0 T) : Type)) =>\n  ∫ (ω : Ω), max (M.F t ω - k (↑t : ℝ)) 0 ∂μ"
+    },
+    {
+      "kind": "def",
+      "name": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.payoff",
+      "type": "{Ω : Type u} →\n  [inst : MeasurableSpace Ω] →\n    {μ : MeasureTheory.Measure Ω} →\n      {T F₀ : ℝ} → AmericanCallSharpCeilingBlackQuotes.ContinuousMarket μ T F₀ → (ℝ → ℝ) → (Ω → ↑(Set.Icc 0 T)) → ℝ",
+      "type_typed": "{Ω : Type u} →\n  [inst : MeasurableSpace Ω] →\n    {μ : MeasureTheory.Measure Ω} →\n      {T F₀ : ℝ} →\n        AmericanCallSharpCeilingBlackQuotes.ContinuousMarket μ T F₀ → (ℝ → ℝ) → (Ω → (↑(Set.Icc 0 T) : Type)) → ℝ",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {T F₀ : ℝ}\n    (M : AmericanCallSharpCeilingBlackQuotes.ContinuousMarket μ T F₀) (k : ℝ → ℝ) (τ : Ω → ↑(Set.Icc 0 T)) =>\n  ∫ (ω : Ω), max (M.F (τ ω) ω - k ↑(τ ω)) 0 ∂μ",
+      "value_typed": "fun {Ω : Type u} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {T F₀ : ℝ}\n    (M : AmericanCallSharpCeilingBlackQuotes.ContinuousMarket μ T F₀) (k : ℝ → ℝ) (τ : Ω → (↑(Set.Icc 0 T) : Type)) =>\n  ∫ (ω : Ω), max (M.F (τ ω) ω - k (↑(τ ω) : ℝ)) 0 ∂μ"
+    },
+    {
+      "kind": "def",
+      "name": "AmericanCallSharpCeilingBlackQuotes.IsProfile",
+      "type": "ℝ → ℝ → ℝ → (ℝ → ℝ) → Prop",
+      "value": "fun (K Δ T : ℝ) (k : ℝ → ℝ) => ContinuousOn k (Set.Icc 0 T) ∧ MonotoneOn k (Set.Icc 0 T) ∧ k 0 = K - Δ ∧ k T = K"
+    },
+    {
+      "kind": "def",
+      "name": "AmericanCallSharpCeilingBlackQuotes.IsSchedule",
+      "type": "ℝ → {n : ℕ} → (Fin n → ℝ) → Prop",
+      "value": "fun (Δ : ℝ) {n : ℕ} (D : Fin n → ℝ) => 0 < n ∧ (∀ (l : Fin n), 0 < D l) ∧ ∑ l : Fin n, D l = Δ"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "prob",
+              "type": "MeasureTheory.IsProbabilityMeasure μ"
+            },
+            {
+              "binder": "explicit",
+              "name": "ℱ",
+              "type": "MeasureTheory.Filtration (Fin (n + 2)) mΩ"
+            },
+            {
+              "binder": "explicit",
+              "name": "F",
+              "type": "Fin (n + 2) → Ω → ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "martingale",
+              "type": "MeasureTheory.Martingale F ℱ μ"
+            },
+            {
+              "binder": "explicit",
+              "name": "nonneg",
+              "type": "∀ (i : Fin (n + 2)), ∀ᵐ (ω : Ω) ∂μ, 0 ≤ F i ω"
+            },
+            {
+              "binder": "explicit",
+              "name": "trivial_init",
+              "type": "∀ (s : Set Ω), MeasurableSet s → μ s = 0 ∨ μ s = 1",
+              "type_typed": "∀ (s : Set Ω), MeasurableSet s → (μ : Set Ω → ENNReal) s = 0 ∨ (μ : Set Ω → ENNReal) s = 1"
+            },
+            {
+              "binder": "explicit",
+              "name": "start",
+              "type": "∀ᵐ (ω : Ω) ∂μ, F 0 ω = F₀"
+            }
+          ],
+          "name": "AmericanCallSharpCeilingBlackQuotes.Market.mk",
+          "type": "{Ω : Type u} →\n  [mΩ : MeasurableSpace Ω] →\n    {μ : MeasureTheory.Measure Ω} →\n      {n : ℕ} →\n        {F₀ : ℝ} →\n          MeasureTheory.IsProbabilityMeasure μ →\n            (ℱ : MeasureTheory.Filtration (Fin (n + 2)) mΩ) →\n              (F : Fin (n + 2) → Ω → ℝ) →\n                MeasureTheory.Martingale F ℱ μ →\n                  (∀ (i : Fin (n + 2)), ∀ᵐ (ω : Ω) ∂μ, 0 ≤ F i ω) →\n                    (∀ (s : Set Ω), MeasurableSet s → μ s = 0 ∨ μ s = 1) →\n                      (∀ᵐ (ω : Ω) ∂μ, F 0 ω = F₀) → AmericanCallSharpCeilingBlackQuotes.Market μ n F₀"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "prob",
+          "projection": "AmericanCallSharpCeilingBlackQuotes.Market.prob",
+          "type": "MeasureTheory.IsProbabilityMeasure μ"
+        },
+        {
+          "binder": "explicit",
+          "name": "ℱ",
+          "projection": "AmericanCallSharpCeilingBlackQuotes.Market.ℱ",
+          "type": "MeasureTheory.Filtration (Fin (n + 2)) mΩ"
+        },
+        {
+          "binder": "explicit",
+          "name": "F",
+          "projection": "AmericanCallSharpCeilingBlackQuotes.Market.F",
+          "type": "Fin (n + 2) → Ω → ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "martingale",
+          "projection": "AmericanCallSharpCeilingBlackQuotes.Market.martingale",
+          "type": "MeasureTheory.Martingale F ℱ μ"
+        },
+        {
+          "binder": "explicit",
+          "name": "nonneg",
+          "projection": "AmericanCallSharpCeilingBlackQuotes.Market.nonneg",
+          "type": "∀ (i : Fin (n + 2)), ∀ᵐ (ω : Ω) ∂μ, 0 ≤ F i ω"
+        },
+        {
+          "binder": "explicit",
+          "name": "trivial_init",
+          "projection": "AmericanCallSharpCeilingBlackQuotes.Market.trivial_init",
+          "type": "∀ (s : Set Ω), MeasurableSet s → μ s = 0 ∨ μ s = 1",
+          "type_typed": "∀ (s : Set Ω), MeasurableSet s → (μ : Set Ω → ENNReal) s = 0 ∨ (μ : Set Ω → ENNReal) s = 1"
+        },
+        {
+          "binder": "explicit",
+          "name": "start",
+          "projection": "AmericanCallSharpCeilingBlackQuotes.Market.start",
+          "type": "∀ᵐ (ω : Ω) ∂μ, F 0 ω = F₀"
+        }
+      ],
+      "kind": "structure",
+      "name": "AmericanCallSharpCeilingBlackQuotes.Market",
+      "type": "{Ω : Type u} → [mΩ : MeasurableSpace Ω] → MeasureTheory.Measure Ω → ℕ → ℝ → Type u"
+    },
+    {
+      "kind": "def",
+      "name": "AmericanCallSharpCeilingBlackQuotes.Market.IsExerciseRule",
+      "type": "{Ω : Type u} →\n  [inst : MeasurableSpace Ω] →\n    {μ : MeasureTheory.Measure Ω} →\n      {n : ℕ} → {F₀ : ℝ} → AmericanCallSharpCeilingBlackQuotes.Market μ n F₀ → (Ω → Fin (n + 1)) → Prop",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {n : ℕ} {F₀ : ℝ}\n    (M : AmericanCallSharpCeilingBlackQuotes.Market μ n F₀) (τ : Ω → Fin (n + 1)) =>\n  ∀ (i : Fin (n + 1)), MeasurableSet {ω : Ω | τ ω ≤ i}"
+    },
+    {
+      "kind": "def",
+      "name": "AmericanCallSharpCeilingBlackQuotes.Market.american",
+      "type": "{Ω : Type u} →\n  [inst : MeasurableSpace Ω] →\n    {μ : MeasureTheory.Measure Ω} →\n      {n : ℕ} → {F₀ : ℝ} → AmericanCallSharpCeilingBlackQuotes.Market μ n F₀ → (Fin (n + 1) → ℝ) → ℝ",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {n : ℕ} {F₀ : ℝ}\n    (M : AmericanCallSharpCeilingBlackQuotes.Market μ n F₀) (k : Fin (n + 1) → ℝ) =>\n  sSup {x : ℝ | ∃ (τ : Ω → Fin (n + 1)), M.IsExerciseRule τ ∧ x = M.payoff k τ}"
+    },
+    {
+      "kind": "def",
+      "name": "AmericanCallSharpCeilingBlackQuotes.Market.black",
+      "type": "{Ω : Type u} →\n  [inst : MeasurableSpace Ω] →\n    {μ : MeasureTheory.Measure Ω} →\n      {n : ℕ} → {F₀ : ℝ} → AmericanCallSharpCeilingBlackQuotes.Market μ n F₀ → (Fin (n + 1) → ℝ) → ℝ",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {n : ℕ} {F₀ : ℝ}\n    (M : AmericanCallSharpCeilingBlackQuotes.Market μ n F₀) (k : Fin (n + 1) → ℝ) =>\n  ⨆ (i : Fin (n + 1)), M.european k i"
+    },
+    {
+      "kind": "def",
+      "name": "AmericanCallSharpCeilingBlackQuotes.Market.european",
+      "type": "{Ω : Type u} →\n  [inst : MeasurableSpace Ω] →\n    {μ : MeasureTheory.Measure Ω} →\n      {n : ℕ} → {F₀ : ℝ} → AmericanCallSharpCeilingBlackQuotes.Market μ n F₀ → (Fin (n + 1) → ℝ) → Fin (n + 1) → ℝ",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {n : ℕ} {F₀ : ℝ}\n    (M : AmericanCallSharpCeilingBlackQuotes.Market μ n F₀) (k : Fin (n + 1) → ℝ) (i : Fin (n + 1)) =>\n  ∫ (ω : Ω), max (M.F i.succ ω - k i) 0 ∂μ"
+    },
+    {
+      "kind": "def",
+      "name": "AmericanCallSharpCeilingBlackQuotes.Market.payoff",
+      "type": "{Ω : Type u} →\n  [inst : MeasurableSpace Ω] →\n    {μ : MeasureTheory.Measure Ω} →\n      {n : ℕ} → {F₀ : ℝ} → AmericanCallSharpCeilingBlackQuotes.Market μ n F₀ → (Fin (n + 1) → ℝ) → (Ω → Fin (n + 1)) → ℝ",
+      "value": "fun {Ω : Type u} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {n : ℕ} {F₀ : ℝ}\n    (M : AmericanCallSharpCeilingBlackQuotes.Market μ n F₀) (k : Fin (n + 1) → ℝ) (τ : Ω → Fin (n + 1)) =>\n  ∫ (ω : Ω), max (M.F (τ ω).succ ω - k (τ ω)) 0 ∂μ"
+    },
+    {
+      "kind": "def",
+      "name": "AmericanCallSharpCeilingBlackQuotes.allRatios",
+      "type": "ℝ → ℝ → ℝ → Set ℝ",
+      "value": "fun (K S Δ : ℝ) =>\n  {r : ℝ |\n    ∃ (n : ℕ) (D : Fin n → ℝ),\n      AmericanCallSharpCeilingBlackQuotes.IsSchedule Δ D ∧ r ∈ AmericanCallSharpCeilingBlackQuotes.ratioSet K S Δ D}"
+    },
+    {
+      "kind": "def",
+      "name": "AmericanCallSharpCeilingBlackQuotes.continuousRatioSet",
+      "type": "ℝ → ℝ → ℝ → (ℝ → ℝ) → Set ℝ",
+      "value": "fun (S Δ T : ℝ) (k : ℝ → ℝ) =>\n  {r : ℝ |\n    ∃ (Ω : Type u) (x : MeasurableSpace Ω) (μ : MeasureTheory.Measure Ω) (M :\n      AmericanCallSharpCeilingBlackQuotes.ContinuousMarket μ T (S - Δ)), 0 < M.black k ∧ r = M.american k / M.black k}"
+    },
+    {
+      "equations": [
+        {
+          "name": "AmericanCallSharpCeilingBlackQuotes.geometricLaw.eq_1",
+          "statement": "∀ (σ : ℝ), AmericanCallSharpCeilingBlackQuotes.geometricLaw σ = MeasureTheory.Measure.sum fun (k : ℕ) => ENNReal.ofReal ((1 - σ) * σ ^ k) • MeasureTheory.Measure.dirac k"
+        }
+      ],
+      "kind": "def",
+      "name": "AmericanCallSharpCeilingBlackQuotes.geometricLaw",
+      "type": "ℝ → MeasureTheory.Measure ℕ",
+      "value": "fun (σ : ℝ) => MeasureTheory.Measure.sum fun (k : ℕ) => ENNReal.ofReal ((1 - σ) * σ ^ k) • MeasureTheory.Measure.dirac k"
+    },
+    {
+      "kind": "def",
+      "name": "AmericanCallSharpCeilingBlackQuotes.hedgeWeight",
+      "type": "ℝ → {n : ℕ} → (Fin n → ℝ) → ℝ → Fin n → ℝ",
+      "value": "fun (K : ℝ) {n : ℕ} (D : Fin n → ℝ) (σ : ℝ) (i : Fin n) =>\n  AmericanCallSharpCeilingBlackQuotes.waitQuantile σ (AmericanCallSharpCeilingBlackQuotes.strike K D i.castSucc / K) -\n    AmericanCallSharpCeilingBlackQuotes.waitQuantile σ (AmericanCallSharpCeilingBlackQuotes.strike K D i.succ / K)"
+    },
+    {
+      "kind": "def",
+      "name": "AmericanCallSharpCeilingBlackQuotes.lam",
+      "type": "ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (K S Δ : ℝ) => Δ * (K - Δ) / (K * (S - K))"
+    },
+    {
+      "kind": "def",
+      "name": "AmericanCallSharpCeilingBlackQuotes.nextWait",
+      "type": "ℝ → MeasureTheory.Measure ℝ → MeasureTheory.Measure ℝ",
+      "value": "fun (σ : ℝ) (π : MeasureTheory.Measure ℝ) =>\n  MeasureTheory.Measure.map (fun (x : ℝ × ℝ) => max (x.1 + σ - x.2) 0) (π.prod (ProbabilityTheory.expMeasure 1))"
+    },
+    {
+      "kind": "def",
+      "name": "AmericanCallSharpCeilingBlackQuotes.ratioSet",
+      "type": "ℝ → ℝ → ℝ → {n : ℕ} → (Fin n → ℝ) → Set ℝ",
+      "value": "fun (K S Δ : ℝ) {n : ℕ} (D : Fin n → ℝ) =>\n  {r : ℝ |\n    ∃ (Ω : Type u) (x : MeasurableSpace Ω) (μ : MeasureTheory.Measure Ω) (M :\n      AmericanCallSharpCeilingBlackQuotes.Market μ n (S - Δ)),\n      0 < M.black (AmericanCallSharpCeilingBlackQuotes.strike K D) ∧\n        r =\n          M.american (AmericanCallSharpCeilingBlackQuotes.strike K D) /\n            M.black (AmericanCallSharpCeilingBlackQuotes.strike K D)}"
+    },
+    {
+      "kind": "def",
+      "name": "AmericanCallSharpCeilingBlackQuotes.sharpBracket",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (K S Δ σ : ℝ) => (K - Δ) / (S - K) * (1 - σ) + AmericanCallSharpCeilingBlackQuotes.waitQuantile σ (1 - Δ / K)"
+    },
+    {
+      "kind": "def",
+      "name": "AmericanCallSharpCeilingBlackQuotes.sharpConst",
+      "type": "ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (K S Δ : ℝ) => 1 + sInf (AmericanCallSharpCeilingBlackQuotes.sharpBracket K S Δ '' Set.Ico 0 1)"
+    },
+    {
+      "kind": "def",
+      "name": "AmericanCallSharpCeilingBlackQuotes.strike",
+      "type": "ℝ → {n : ℕ} → (Fin n → ℝ) → Fin (n + 1) → ℝ",
+      "value": "fun (K : ℝ) {n : ℕ} (D : Fin n → ℝ) (i : Fin (n + 1)) => K - ∑ l : Fin n, if i ≤ l.castSucc then D l else 0"
+    },
+    {
+      "kind": "def",
+      "name": "AmericanCallSharpCeilingBlackQuotes.waitQuantile",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (σ x : ℝ) => sInf {t : ℝ | 0 ≤ t ∧ AmericanCallSharpCeilingBlackQuotes.waitTail σ t ≤ x}"
+    },
+    {
+      "kind": "def",
+      "name": "AmericanCallSharpCeilingBlackQuotes.waitTail",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (σ t : ℝ) => (AmericanCallSharpCeilingBlackQuotes.waitingLaw σ).real (Set.Ioi t)"
+    },
+    {
+      "kind": "def",
+      "name": "AmericanCallSharpCeilingBlackQuotes.waitingLaw",
+      "type": "ℝ → MeasureTheory.Measure ℝ",
+      "value": "fun (σ : ℝ) =>\n  MeasureTheory.Measure.map (fun (x : ℕ × (ℕ → ↑unitInterval)) => σ * ∑ i ∈ Finset.range x.1, ↑(x.2 i))\n    ((AmericanCallSharpCeilingBlackQuotes.geometricLaw σ).prod\n      (MeasureTheory.Measure.infinitePi fun (x : ℕ) => MeasureTheory.volume))",
+      "value_typed": "fun (σ : ℝ) =>\n  MeasureTheory.Measure.map (fun (x : ℕ × (ℕ → (↑unitInterval : Type))) => σ * ∑ i ∈ Finset.range x.1, (↑(x.2 i) : ℝ))\n    ((AmericanCallSharpCeilingBlackQuotes.geometricLaw σ).prod\n      (MeasureTheory.Measure.infinitePi fun (x : ℕ) => MeasureTheory.volume))"
+    },
+    {
+      "kind": "def",
+      "name": "AmericanCallSharpCeilingBlackQuotes.worstRatio",
+      "type": "ℝ → ℝ → ℝ → {n : ℕ} → (Fin n → ℝ) → ℝ",
+      "value": "fun (K S Δ : ℝ) {n : ℕ} (D : Fin n → ℝ) => sSup (AmericanCallSharpCeilingBlackQuotes.ratioSet K S Δ D)"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.american",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.black",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.european",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.payoff",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.Market.american",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.Market.black",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.Market.european",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.Market.payoff",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.continuousRatioSet",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.hedgeWeight",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.lam",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.numerical_values",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.numerical_values",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.ratioSet",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.sharpBracket",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.sharpConst",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.sharpConst_asymptotic",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.sharpConst_asymptotic",
+      "details": [
+        "Real.log",
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.sharpConst_bracket",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.sharpConst_bracket",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.sharpConst_eq_two_add_log",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.sharpConst_eq_two_add_log",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.uniform_black_constant",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.uniform_black_constant",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.waitQuantile",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.waitTail_eq",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.worstRatio",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.worstRatio_tendsto_sharpConst",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "AmericanCallSharpCeilingBlackQuotes.american_isLUB",
+      "statement": "(∀ (Ω : Type u) (x : MeasurableSpace Ω) (μ : MeasureTheory.Measure Ω) (n : ℕ) (F₀ : ℝ) (M : AmericanCallSharpCeilingBlackQuotes.Market μ n F₀) (k : Fin (n + 1) → ℝ), IsLUB {x_1 : ℝ | ∃ (τ : Ω → Fin (n + 1)), M.IsExerciseRule τ ∧ x_1 = M.payoff k τ} (M.american k)) ∧ ∀ (Ω : Type u) (x : MeasurableSpace Ω) (μ : MeasureTheory.Measure Ω) (K Δ T F₀ : ℝ) (k : ℝ → ℝ) (M : AmericanCallSharpCeilingBlackQuotes.ContinuousMarket μ T F₀), 0 < Δ → Δ < K → 0 < T → AmericanCallSharpCeilingBlackQuotes.IsProfile K Δ T k → IsLUB {x_1 : ℝ | ∃ (τ : Ω → ↑(Set.Icc 0 T)), M.IsExerciseRule τ ∧ x_1 = M.payoff k τ} (M.american k) ∧ BddAbove (Set.range (M.european k))",
+      "statement_sha256": "2c748fa928116f2c3af0db47da3948efdb2754b1749933c1ac7948d8e9b4629d",
+      "statement_typed": "(∀ (Ω : Type u) (x : MeasurableSpace Ω) (μ : MeasureTheory.Measure Ω) (n : ℕ) (F₀ : ℝ) (M : AmericanCallSharpCeilingBlackQuotes.Market μ n F₀) (k : Fin (n + 1) → ℝ), IsLUB {x_1 : ℝ | ∃ (τ : Ω → Fin (n + 1)), M.IsExerciseRule τ ∧ x_1 = M.payoff k τ} (M.american k)) ∧ ∀ (Ω : Type u) (x : MeasurableSpace Ω) (μ : MeasureTheory.Measure Ω) (K Δ T F₀ : ℝ) (k : ℝ → ℝ) (M : AmericanCallSharpCeilingBlackQuotes.ContinuousMarket μ T F₀), 0 < Δ → Δ < K → 0 < T → AmericanCallSharpCeilingBlackQuotes.IsProfile K Δ T k → IsLUB {x_1 : ℝ | ∃ (τ : Ω → (↑(Set.Icc 0 T) : Type)), M.IsExerciseRule τ ∧ x_1 = M.payoff k τ} (M.american k) ∧ BddAbove (Set.range (M.european k))"
+    },
+    {
+      "name": "AmericanCallSharpCeilingBlackQuotes.american_le_hedge",
+      "statement": "∀ (K S Δ : ℝ), 0 < Δ → Δ < K → Δ < S → ∀ (n : ℕ) (D : Fin n → ℝ), AmericanCallSharpCeilingBlackQuotes.IsSchedule Δ D → ∀ σ ∈ Set.Ioo 0 1, (∀ (Ω : Type u) (x : MeasurableSpace Ω) (μ : MeasureTheory.Measure Ω) (M : AmericanCallSharpCeilingBlackQuotes.Market μ n (S - Δ)), M.american (AmericanCallSharpCeilingBlackQuotes.strike K D) ≤ (1 - σ) * (S - Δ) + σ * M.european (AmericanCallSharpCeilingBlackQuotes.strike K D) (Fin.last n) + ∑ i : Fin n, AmericanCallSharpCeilingBlackQuotes.hedgeWeight K D σ i * M.european (AmericanCallSharpCeilingBlackQuotes.strike K D) i.castSucc) ∧ 0 ≤ 1 - σ ∧ 0 ≤ σ ∧ ∀ (i : Fin n), 0 ≤ AmericanCallSharpCeilingBlackQuotes.hedgeWeight K D σ i",
+      "statement_sha256": "844dc4bacad7304edf451914db5b1019364f63fbb71b638b835385bef57efd36"
+    },
+    {
+      "name": "AmericanCallSharpCeilingBlackQuotes.american_le_sharpConst_mul_black",
+      "statement": "∀ (K S Δ : ℝ), 0 < Δ → Δ < K → K < S → ∀ (n : ℕ) (D : Fin n → ℝ), AmericanCallSharpCeilingBlackQuotes.IsSchedule Δ D → (∀ (Ω : Type u) (x : MeasurableSpace Ω) (μ : MeasureTheory.Measure Ω) (M : AmericanCallSharpCeilingBlackQuotes.Market μ n (S - Δ)), 0 < M.black (AmericanCallSharpCeilingBlackQuotes.strike K D) ∧ M.american (AmericanCallSharpCeilingBlackQuotes.strike K D) ≤ AmericanCallSharpCeilingBlackQuotes.sharpConst K S Δ * M.black (AmericanCallSharpCeilingBlackQuotes.strike K D)) ∧ IsLUB (AmericanCallSharpCeilingBlackQuotes.ratioSet K S Δ D) (AmericanCallSharpCeilingBlackQuotes.worstRatio K S Δ D)",
+      "statement_sha256": "8787a22f964bebe9e096f5298e37d2670d7121183d1875b870a1cdb5360ace5b"
+    },
+    {
+      "name": "AmericanCallSharpCeilingBlackQuotes.continuous_dividends",
+      "statement": "∀ (K S Δ T : ℝ) (k : ℝ → ℝ), 0 < Δ → Δ < K → Δ < S → 0 < T → AmericanCallSharpCeilingBlackQuotes.IsProfile K Δ T k → (K < S → IsLUB (AmericanCallSharpCeilingBlackQuotes.continuousRatioSet S Δ T k) (AmericanCallSharpCeilingBlackQuotes.sharpConst K S Δ)) ∧ (S ≤ K → ¬BddAbove (AmericanCallSharpCeilingBlackQuotes.continuousRatioSet S Δ T k))",
+      "statement_sha256": "334ce1b43d9fb6483a1b94ade88adf9e4df25a6f75ee2d6e218b485cbdb0de77"
+    },
+    {
+      "name": "AmericanCallSharpCeilingBlackQuotes.numerical_values",
+      "statement": "(1 - 10 / 100 = 0.9 ∧ (100 - 10) / (105 - 100) = 18 ∧ AmericanCallSharpCeilingBlackQuotes.lam 100 105 10 = 1.8 ∧ AmericanCallSharpCeilingBlackQuotes.sharpConst 100 105 10 = 2 + Real.log 1.8 ∧ |AmericanCallSharpCeilingBlackQuotes.sharpConst 100 105 10 - 2.587787| < 5 * 10⁻¹ ^ 7 ∧ IsLUB (AmericanCallSharpCeilingBlackQuotes.ratioSet 100 105 10 ![5, 5]) (12 / 5)) ∧ (|AmericanCallSharpCeilingBlackQuotes.sharpConst 100 102 10 - 3.678244| < 5 * 10⁻¹ ^ 7 ∧ ¬Real.log (AmericanCallSharpCeilingBlackQuotes.lam 100 102 10) ≤ 1 - (102 - 100) / (100 - 10)) ∧ ∀ (S : ℝ), 109 ≤ S → AmericanCallSharpCeilingBlackQuotes.sharpConst 100 S 10 = 1 + 9 / (S - 100) ∧ ∀ (n : ℕ) (D : Fin n → ℝ), AmericanCallSharpCeilingBlackQuotes.IsSchedule 10 D → IsLUB (AmericanCallSharpCeilingBlackQuotes.ratioSet 100 S 10 D) (1 + 9 / (S - 100))",
+      "statement_sha256": "e620b18f453d16f65bc41add45ba71ec5d92385b4a40643f002b5845a4999ff1"
+    },
+    {
+      "name": "AmericanCallSharpCeilingBlackQuotes.sharpConst_asymptotic",
+      "statement": "∀ (K Δ : ℝ), 0 < Δ → Δ < K → (fun (S : ℝ) => AmericanCallSharpCeilingBlackQuotes.sharpConst K S Δ - √(2 * (K - Δ) * Real.log (K / (K - Δ)) / (S - K))) =O[nhdsWithin K (Set.Ioi K)] fun (x : ℝ) => 1",
+      "statement_sha256": "309362816e23fee6cab46b91320720724dce69461609ff315877dda47e193c7f"
+    },
+    {
+      "name": "AmericanCallSharpCeilingBlackQuotes.sharpConst_bracket",
+      "statement": "∀ (K S Δ : ℝ), 0 < Δ → Δ < K → K < S → ∃ (ρ : ℝ), (ρ ∈ Set.Ioo 0 1 ∧ ρ - 1 - Real.log ρ = Real.log (1 / (1 - Δ / K)) / ((K - Δ) / (S - K))) ∧ (∀ ρ' ∈ Set.Ioo 0 1, ρ' - 1 - Real.log ρ' = Real.log (1 / (1 - Δ / K)) / ((K - Δ) / (S - K)) → ρ' = ρ) ∧ 1 + (K - Δ) / (S - K) * (1 - ρ) - 1 < AmericanCallSharpCeilingBlackQuotes.sharpConst K S Δ ∧ AmericanCallSharpCeilingBlackQuotes.sharpConst K S Δ < 1 + (K - Δ) / (S - K) * (1 - ρ)",
+      "statement_sha256": "545d6ada362c42d874bb62eea4273f681a90559506e390b92cf6417d8122d1db"
+    },
+    {
+      "name": "AmericanCallSharpCeilingBlackQuotes.sharpConst_eq_two_add_log",
+      "statement": "∀ (K S Δ : ℝ), 0 < Δ → Δ < K → K < S → 1 ≤ AmericanCallSharpCeilingBlackQuotes.lam K S Δ → Real.log (AmericanCallSharpCeilingBlackQuotes.lam K S Δ) ≤ 1 - (S - K) / (K - Δ) → AmericanCallSharpCeilingBlackQuotes.sharpConst K S Δ = 2 + Real.log (AmericanCallSharpCeilingBlackQuotes.lam K S Δ)",
+      "statement_sha256": "c45fb28ea0f8453b3fae6dc8e4d5ca193cfd1dfeccef31f9d9f151d711ffc808"
+    },
+    {
+      "name": "AmericanCallSharpCeilingBlackQuotes.sharpConst_isLeast",
+      "statement": "∀ (K S Δ : ℝ), 0 < Δ → Δ < K → K < S → IsLeast (AmericanCallSharpCeilingBlackQuotes.sharpBracket K S Δ '' Set.Ico 0 1) (AmericanCallSharpCeilingBlackQuotes.sharpConst K S Δ - 1)",
+      "statement_sha256": "cdd413859719ac85985d76e1dd61b42972f8db4325c324a913a4f9d8e26ac249"
+    },
+    {
+      "name": "AmericanCallSharpCeilingBlackQuotes.uniform_black_constant",
+      "statement": "(∀ (K S Δ : ℝ), 0 < Δ → Δ < K → Δ < S → (BddAbove (AmericanCallSharpCeilingBlackQuotes.allRatios K S Δ) ↔ K < S) ∧ (K < S → IsLUB (AmericanCallSharpCeilingBlackQuotes.allRatios K S Δ) (AmericanCallSharpCeilingBlackQuotes.sharpConst K S Δ) ∧ ∃ σ ∈ Set.Ico 0 1, AmericanCallSharpCeilingBlackQuotes.sharpConst K S Δ = 1 + ((K - Δ) / (S - K) * (1 - σ) + AmericanCallSharpCeilingBlackQuotes.waitQuantile σ (1 - Δ / K)) ∧ ∀ σ' ∈ Set.Ico 0 1, AmericanCallSharpCeilingBlackQuotes.sharpConst K S Δ ≤ 1 + ((K - Δ) / (S - K) * (1 - σ') + AmericanCallSharpCeilingBlackQuotes.waitQuantile σ' (1 - Δ / K)))) ∧ (∀ σ ∈ Set.Ico 0 1, MeasureTheory.IsProbabilityMeasure (AmericanCallSharpCeilingBlackQuotes.waitingLaw σ) ∧ (∀ (π : MeasureTheory.Measure ℝ), MeasureTheory.IsProbabilityMeasure π → (AmericanCallSharpCeilingBlackQuotes.nextWait σ π = π ↔ π = AmericanCallSharpCeilingBlackQuotes.waitingLaw σ)) ∧ ∀ x ∈ Set.Ioc 0 1, IsLeast {t : ℝ | 0 ≤ t ∧ (AmericanCallSharpCeilingBlackQuotes.waitingLaw σ).real (Set.Ioi t) ≤ x} (AmericanCallSharpCeilingBlackQuotes.waitQuantile σ x)) ∧ AmericanCallSharpCeilingBlackQuotes.sharpConst 100 105 10 = 2 + Real.log 1.8 ∧ |AmericanCallSharpCeilingBlackQuotes.sharpConst 100 105 10 - 2.59| < 5e-3",
+      "statement_sha256": "3c65a05ee1166150bc9a88c5f76850b5b5c626d366d6b2d623722c4f965665ed"
+    },
+    {
+      "name": "AmericanCallSharpCeilingBlackQuotes.waitQuantile_isLeast",
+      "statement": "∀ (σ x : ℝ), σ ∈ Set.Ico 0 1 → x ∈ Set.Ioc 0 1 → IsLeast {t : ℝ | 0 ≤ t ∧ AmericanCallSharpCeilingBlackQuotes.waitTail σ t ≤ x} (AmericanCallSharpCeilingBlackQuotes.waitQuantile σ x)",
+      "statement_sha256": "087cfb228f5aa088219af0bb16fd2fccc544a6611c8d7c4a4281052f9658edde"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "AmericanCallSharpCeilingBlackQuotes.waitTail_eq",
+      "statement": "∀ (σ t : ℝ), σ ∈ Set.Ioo 0 1 → 0 ≤ t → AmericanCallSharpCeilingBlackQuotes.waitTail σ t = 1 - (1 - σ) * ∑ k ∈ Finset.range (⌊t / σ⌋₊ + 1), (-1) ^ k * (t - ↑k * σ) ^ k * Real.exp (t - ↑k * σ) / ↑k.factorial",
+      "statement_sha256": "c59329a5e891ec52833135962d6aa4e5d19f69564537e54c4deedba89927cdd7",
+      "statement_typed": "∀ (σ t : ℝ), σ ∈ Set.Ioo 0 1 → 0 ≤ t → AmericanCallSharpCeilingBlackQuotes.waitTail σ t = 1 - (1 - σ) * ∑ k ∈ Finset.range (⌊t / σ⌋₊ + 1), (-1) ^ k * (t - (↑k : ℝ) * σ) ^ k * Real.exp (t - (↑k : ℝ) * σ) / (↑k.factorial : ℝ)"
+    },
+    {
+      "name": "AmericanCallSharpCeilingBlackQuotes.waitingLaw_unique_stationary",
+      "statement": "∀ σ ∈ Set.Ico 0 1, MeasureTheory.IsProbabilityMeasure (AmericanCallSharpCeilingBlackQuotes.waitingLaw σ) ∧ ∀ (π : MeasureTheory.Measure ℝ), MeasureTheory.IsProbabilityMeasure π → (AmericanCallSharpCeilingBlackQuotes.nextWait σ π = π ↔ π = AmericanCallSharpCeilingBlackQuotes.waitingLaw σ)",
+      "statement_sha256": "a767f57201ae3be20932a696f2cd4a59f3b51a8b4737017e7ea4c9e3a58b8e80"
+    },
+    {
+      "name": "AmericanCallSharpCeilingBlackQuotes.worstRatio_dichotomy",
+      "statement": "∀ (K S Δ : ℝ), 0 < Δ → Δ < K → K < S → (AmericanCallSharpCeilingBlackQuotes.lam K S Δ ≤ 1 → AmericanCallSharpCeilingBlackQuotes.sharpConst K S Δ = 1 + AmericanCallSharpCeilingBlackQuotes.lam K S Δ ∧ ∀ (n : ℕ) (D : Fin n → ℝ), AmericanCallSharpCeilingBlackQuotes.IsSchedule Δ D → AmericanCallSharpCeilingBlackQuotes.worstRatio K S Δ D = AmericanCallSharpCeilingBlackQuotes.sharpConst K S Δ) ∧ (1 < AmericanCallSharpCeilingBlackQuotes.lam K S Δ → ∀ (n : ℕ) (D : Fin n → ℝ), AmericanCallSharpCeilingBlackQuotes.IsSchedule Δ D → AmericanCallSharpCeilingBlackQuotes.worstRatio K S Δ D < AmericanCallSharpCeilingBlackQuotes.sharpConst K S Δ)",
+      "statement_sha256": "9de757d742fe26c1be37e968f1f4edba2c6b448e37db3c678054079060efc9ad"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "AmericanCallSharpCeilingBlackQuotes.worstRatio_of_le_strike",
+      "statement": "∀ (K S Δ : ℝ), 0 < Δ → Δ < K → Δ < S → S ≤ K → (∀ (n : ℕ) (D : Fin n → ℝ), AmericanCallSharpCeilingBlackQuotes.IsSchedule Δ D → IsLUB (AmericanCallSharpCeilingBlackQuotes.ratioSet K S Δ D) (↑n + 1) ∧ AmericanCallSharpCeilingBlackQuotes.worstRatio K S Δ D = ↑n + 1) ∧ ¬BddAbove (AmericanCallSharpCeilingBlackQuotes.allRatios K S Δ)",
+      "statement_sha256": "41efb5a7c6a63bb69ab511761575bde92490d30b93ed5aac2b1c7386742c6dcb",
+      "statement_typed": "∀ (K S Δ : ℝ), 0 < Δ → Δ < K → Δ < S → S ≤ K → (∀ (n : ℕ) (D : Fin n → ℝ), AmericanCallSharpCeilingBlackQuotes.IsSchedule Δ D → IsLUB (AmericanCallSharpCeilingBlackQuotes.ratioSet K S Δ D) ((↑n : ℝ) + 1) ∧ AmericanCallSharpCeilingBlackQuotes.worstRatio K S Δ D = (↑n : ℝ) + 1) ∧ ¬BddAbove (AmericanCallSharpCeilingBlackQuotes.allRatios K S Δ)"
+    },
+    {
+      "name": "AmericanCallSharpCeilingBlackQuotes.worstRatio_tendsto_sharpConst",
+      "statement": "∀ (K S Δ : ℝ), 0 < Δ → Δ < K → K < S → (∀ (n : ℕ → ℕ) (D : (m : ℕ) → Fin (n m) → ℝ), (∀ (m : ℕ), AmericanCallSharpCeilingBlackQuotes.IsSchedule Δ (D m)) → Filter.Tendsto (fun (m : ℕ) => ⨆ (l : Fin (n m)), D m l) Filter.atTop (nhds 0) → Filter.Tendsto (fun (m : ℕ) => AmericanCallSharpCeilingBlackQuotes.worstRatio K S Δ (D m)) Filter.atTop (nhds (AmericanCallSharpCeilingBlackQuotes.sharpConst K S Δ))) ∧ IsLUB (AmericanCallSharpCeilingBlackQuotes.allRatios K S Δ) (AmericanCallSharpCeilingBlackQuotes.sharpConst K S Δ)",
+      "statement_sha256": "28b54816974192252a2d805828497d3abf279b2e51fa77b637f2b3a4bd15260d"
+    }
+  ]
+}

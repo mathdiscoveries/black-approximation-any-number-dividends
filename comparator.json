@@ -1,0 +1,28 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "AmericanCallSharpCeilingBlackQuotes.waitingLaw_unique_stationary",
+    "AmericanCallSharpCeilingBlackQuotes.waitTail_eq",
+    "AmericanCallSharpCeilingBlackQuotes.waitQuantile_isLeast",
+    "AmericanCallSharpCeilingBlackQuotes.sharpConst_isLeast",
+    "AmericanCallSharpCeilingBlackQuotes.american_isLUB",
+    "AmericanCallSharpCeilingBlackQuotes.worstRatio_of_le_strike",
+    "AmericanCallSharpCeilingBlackQuotes.american_le_sharpConst_mul_black",
+    "AmericanCallSharpCeilingBlackQuotes.worstRatio_tendsto_sharpConst",
+    "AmericanCallSharpCeilingBlackQuotes.worstRatio_dichotomy",
+    "AmericanCallSharpCeilingBlackQuotes.sharpConst_eq_two_add_log",
+    "AmericanCallSharpCeilingBlackQuotes.sharpConst_bracket",
+    "AmericanCallSharpCeilingBlackQuotes.sharpConst_asymptotic",
+    "AmericanCallSharpCeilingBlackQuotes.american_le_hedge",
+    "AmericanCallSharpCeilingBlackQuotes.continuous_dividends",
+    "AmericanCallSharpCeilingBlackQuotes.numerical_values",
+    "AmericanCallSharpCeilingBlackQuotes.uniform_black_constant"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

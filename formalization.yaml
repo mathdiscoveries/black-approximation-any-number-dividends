@@ -1,0 +1,372 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: The sharp worst-case ratio of an American call to Black's approximation over any number of dividends
+  description: Black's approximation prices an American call on a stock with known cash dividends by the largest European
+    price over the exercise dates, each at the strike less the dividends still to be paid. The model has zero interest,
+    strike K, total dividends below K and below the stock price S, exercise just before a dividend or at expiry, and
+    any nonnegative martingale for the price net of unpaid dividends, in any filtration with trivial initial information.
+    Over all numbers of dividends, schedules with a given total and markets, the ratio of the American price to a
+    positive Black value is bounded exactly when S > K. Its least upper bound is then one plus the minimum, over the
+    service time of a single-server queue, of a linear term plus a quantile of the stationary waiting time. For S
+    = 105, K = 100 and total dividends 10 it is 2 + ln 1.8. Lean proves all 16 compared statements without an external
+    hypothesis. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/black-approximation-any-number-dividends
+  authors:
+  - Tyler B. Hughes
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler B. Hughes
+classification:
+  arxiv:
+  - q-fin.MF
+  - math.PR
+  msc2020:
+  - 91G20
+  - 60G40
+  - 90C05
+  - 60K25
+sources:
+- title: The sharp worst-case ratio of an American call to Black's approximation over any number of dividends
+  authors:
+  - Tyler B. Hughes
+  id: "https://doi.org/10.5281/zenodo.25644246"
+  type: paper
+  location: "https://doi.org/10.5281/zenodo.25644246"
+  relationship: formalizes
+  author_endorsement: participated
+  note: "The companion page. The statement and the written proof are copied into this package, and sources/lean-proof.md compares the written proof with the Lean proof. Companion page: https://mathdiscoveries.org/results/black-approximation-any-number-dividends."
+- title: Fact and Fantasy in the Use of Options
+  authors:
+  - Fischer Black
+  id: https://doi.org/10.2469/faj.v31.n4.36
+  type: paper
+  location: Financial Analysts Journal 31(4) (1975)
+  relationship: background
+  author_endorsement: not-contacted
+  note: Named as the origin of Black's approximation. The formal statements define the approximation themselves.
+- title: Sharp upper bounds for Bermudan puts from European option smiles
+  authors:
+  - Sven Karbach
+  id: https://arxiv.org/abs/2612.26498
+  type: paper
+  location: arXiv:2612.26498, Theorem 4.5
+  relationship: background
+  author_endorsement: not-contacted
+  note: Closest work found. The largest price of a Bermudan put when the marginal laws at the exercise dates are fixed.
+    It states no bound by a multiple of the largest European price.
+- title: On the value of being American
+  authors:
+  - David Hobson
+  - Anthony Neuberger
+  id: https://arxiv.org/abs/1604.02269
+  type: paper
+  location: arXiv:1604.02269, https://doi.org/10.1007/s00780-016-0314-2
+  relationship: background
+  author_endorsement: not-contacted
+  note: Published as Model uncertainty and the pricing of American options, Finance and Stochastics 21 (2017), doi
+    10.1007/s00780-016-0314-2. Linear programming duality for the highest American price that is consistent with given
+    European call prices. Read in part.
+- title: Bounds on the American option
+  authors:
+  - Anthony Neuberger
+  id: https://warwick.ac.uk/fac/soc/wbs/subjects/finance/faculty1/anthony_neuberger/bounds.pdf
+  type: paper
+  location: Manuscript, 2007, Theorem 2.2 and Section 2.5
+  relationship: background
+  author_endorsement: not-contacted
+  note: The highest feasible price equals the cost of the cheapest dominating portfolio, for given European prices.
+    Read in part.
+- title: Robust pricing–hedging duality for American options in discrete time financial markets
+  authors:
+  - Anna Aksamit
+  - Shuoqing Deng
+  - Jan Obłój
+  - Xiaolu Tan
+  id: https://arxiv.org/abs/1604.05517
+  type: paper
+  location: arXiv:1604.05517
+  relationship: background
+  author_endorsement: not-contacted
+  note: General duality between prices and hedges for American options. Credited in the written proof together with
+    the two works above.
+- title: Model-independent upper bounds for the prices of Bermudan options with convex payoffs
+  authors:
+  - David Hobson
+  - Dominykas Norgilas
+  id: https://arxiv.org/abs/2503.13328
+  type: paper
+  location: arXiv:2503.13328
+  relationship: background
+  author_endorsement: not-contacted
+  note: Two exercise dates with fixed marginal laws. Read in part.
+- title: More on hedging American options under model uncertainty
+  authors:
+  - David Hobson
+  - Anthony Neuberger
+  id: https://arxiv.org/abs/1604.02274
+  type: paper
+  location: arXiv:1604.02274
+  relationship: background
+  author_endorsement: not-contacted
+  note: Reconciles two results on the model-free upper bound for an American option, given European option prices.
+    Only the abstract was read.
+- title: Robust Pricing and Hedging of American Options in Continuous Time
+  authors:
+  - Ivan Guo
+  - Jan Obłój
+  id: https://arxiv.org/abs/2510.05463
+  type: paper
+  location: arXiv:2510.05463
+  relationship: background
+  author_endorsement: not-contacted
+  note: Duality between prices and hedges in continuous time. Only the abstract was read.
+- title: Constructive Model-Free Lower Bound for Bermudan Options
+  authors:
+  - Timur Misirpashayev
+  id: https://arxiv.org/abs/2611.38922
+  type: paper
+  location: arXiv:2611.38922
+  relationship: background
+  author_endorsement: not-contacted
+  note: A lower bound with fixed marginal laws, the opposite direction. Only the abstract was read.
+- title: Martingale Inequalities and Deterministic Counterparts
+  authors:
+  - Mathias Beiglböck
+  - Marcel Nutz
+  id: https://arxiv.org/abs/1401.4698
+  type: paper
+  location: arXiv:1401.4698
+  relationship: background
+  author_endorsement: not-contacted
+  note: A general method for optimal bounds in martingale inequalities. Only the abstract was read.
+- title: Discrete dividends after maturity adjust the stock and strike prices
+  authors:
+  - Kevin W. Lu
+  id: https://arxiv.org/abs/2607.24973
+  type: paper
+  location: arXiv:2607.24973
+  relationship: background
+  author_endorsement: not-contacted
+  note: Black's approximation in the Black–Scholes model with one dividend before maturity. Read in part.
+- title: What price histories and European quotes determine about Bermudan puts
+  authors:
+  - Zixuan He
+  id: https://doi.org/10.5281/zenodo.25363295
+  type: other
+  location: Zenodo record, since deleted
+  relationship: background
+  author_endorsement: not-contacted
+  note: Concerns fixed marginal laws. Only the abstract in the DataCite metadata was read, because the record is deleted.
+- title: Robust bounds for American fixed-strike lookback puts
+  authors:
+  - Yongqing Xu
+  id: https://arxiv.org/abs/2611.30980
+  type: paper
+  location: arXiv:2611.30980
+  relationship: background
+  author_endorsement: not-contacted
+  note: A different payoff. Only the abstract was read.
+- title: Negative probabilities at work in the M/D/1 queue
+  authors:
+  - Henk Tijms
+  - Koen Staats
+  id: https://doi.org/10.1017/S0269964807070040
+  type: paper
+  location: Probability in the Engineering and Informational Sciences 21 (2007)
+  relationship: background
+  author_endorsement: not-contacted
+  note: Approximations for the waiting time in the M/D/1 queue. Only the zbMATH summary was read.
+- title: Option prices with call prices
+  authors:
+  - Lauri Viitasaari
+  id: https://arxiv.org/abs/1207.6205
+  type: paper
+  location: arXiv:1207.6205
+  relationship: background
+  author_endorsement: not-contacted
+  note: "Bounds an American price with a fixed convex payoff by the European price of the same payoff plus two terms, one in the bond price and one in the drift of the discounted underlying. The second vanishes for a martingale. Read in part."
+- title: On hedging American options under model uncertainty
+  authors:
+  - Erhan Bayraktar
+  - Yu-Jui Huang
+  - Zhou Zhou
+  id: https://arxiv.org/abs/1309.2982
+  type: paper
+  location: arXiv:1309.2982
+  relationship: background
+  author_endorsement: not-contacted
+  note: "Sub- and superhedging prices of American options with static positions in European options. Only the abstract was read."
+- title: Robust bounds for the American Put
+  authors:
+  - David Hobson
+  - Dominykas Norgilas
+  id: https://arxiv.org/abs/1711.06466
+  type: paper
+  location: arXiv:1711.06466
+  relationship: background
+  author_endorsement: not-contacted
+  note: "Two exercise dates with fixed marginal laws. Read in part."
+- title: Optimal exercise decision of American options under model uncertainty
+  authors:
+  - Tongseok Lim
+  id: https://arxiv.org/abs/2310.14473
+  type: paper
+  location: arXiv:2310.14473
+  relationship: background
+  author_endorsement: not-contacted
+  note: "Two exercise dates with fixed marginal laws. Only the abstract was read."
+- title: Connecting Renewal Age Processes with M/D/1 and M/D/∞ Queues Through Stick Breaking
+  authors:
+  - J. S. H. van Leeuwaarden
+  - A. H. Löpker
+  - A. J. E. M. Janssen
+  id: https://doi.org/10.1080/15326340903517147
+  type: paper
+  location: doi:10.1080/15326340903517147
+  relationship: background
+  author_endorsement: not-contacted
+  note: "States Erlang's formula for the waiting time in the M/D/1 queue. Section 3.7 of the 2008 preprint was read."
+- title: Analytical Approximations of American Call Options with Discrete Dividends
+  authors:
+  - Kwangil Bae
+  id: https://doi.org/10.1108/jdqs-03-2018-b0001
+  type: paper
+  location: doi:10.1108/jdqs-03-2018-b0001
+  relationship: background
+  author_endorsement: not-contacted
+  note: "Upper and lower bounds under piecewise geometric Brownian motion, one model. Only the abstract was read."
+- title: 'The waiting time in the M/D/1 queue: Pollaczek–Khinchine formula, Erlang''s formula and exponential bounds'
+  authors:
+  - Folklore
+  type: folklore
+  relationship: background
+  note: 'Classical queueing theory. The package proves the three facts it needs: waitingLaw_unique_stationary (the
+    waiting-time law is the only stationary law of the queue), waitTail_eq (Erlang''s explicit tail) and the exponential
+    bounds waitTail_lt_exp and exp_lt_waitTail, which are of the type known from Cramér, Lundberg and Kingman.'
+lean:
+  version: leanprover/lean4:v4.35.0
+  mathlib_version: v4.35.0
+  target: AmericanCallSharpCeilingBlackQuotes
+  challenge_file: Challenge.lean
+  solution_file: Solution.lean
+  comparator_config: comparator.json
+  verify_file: AmericanCallSharpCeilingBlackQuotes/Verify.lean
+  sanity_file: AmericanCallSharpCeilingBlackQuotes/Sanity.lean
+verification:
+  status: verified
+  compared_theorems: 16
+  exact_claims: 16
+  total_claims: 16
+  sorry_count: 0
+  native_decide_count: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  human_refereed: false
+  disclosure: Generated and checked by AI systems. No human mathematician has yet refereed the proof.
+related_formalizations:
+- title: Lean package on Black's approximation with a fixed number of dividends (unpublished)
+  authors:
+  - Tyler B. Hughes
+  id: unpublished-companion:black-approximation-fixed-number-of-dividends
+  relationship: adapts
+  note: Unpublished earlier Lean package by the same author, for the same model with a fixed number of dividends. It has
+    no public repository. The proofs of Farkas' lemma and finite duality in Duality.lean and of the hedge inequality
+    in Hedge.lean were adapted from it. It is not a dependency, and every adapted proof is contained in full in this
+    package.
+- title: 'mathfinlib, pull request 1037: American call with one cash dividend'
+  id: https://github.com/formal-applied-math/mathfinlib/pull/1037
+  relationship: independent
+  note: According to its description it proves that Black's approximation is a lower bound, for one dividend. It states
+    no upper bound by a multiple. No code is shared.
+status:
+  scope: All 16 compared statements under their stated hypotheses. They cover every claim of sources/target.md. BARRIERS.md
+    lists what is not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models: []
+    framework: Lean 4 and Mathlib
+    tool_setup: Lean module builds and axiom reports.
+    prompting_notes: Write the formal statements from the written claims, then prove them and compare the Lean proof
+      with the written proof.
+  spend_usd: not tracked
+  notes: The proofs of Farkas' lemma and finite duality in Duality.lean and of the hedge inequality in Hedge.lean were
+    adapted from an unpublished earlier Lean package by the same author on a fixed number of dividends. That package is not a dependency.
+    The human author, Tyler B. Hughes, built and operated the automated workflow and oversees release decisions.
+    AI systems handled mathematical discovery and the written proof, the checking of the formal statements and the
+    Lean 4 formalization. The exact model that did the mathematical discovery is not recorded in
+    this package. The Lean 4 kernel checks the library proofs, and Verify.lean reports the axioms of 342 listed declarations
+    of the library. Challenge.lean holds separate placeholders for the comparison.
+fidelity:
+  divergences: No statement is weakened. The Lean proof replaces some steps of the written proof, among them Gronwall's
+    lemma, the joint continuity and the convexity of the bracket, Helly's theorem in the limit of many small dividends,
+    and the backward recursion that absorbs slack. The stationary law of the queue, which the written proof quotes,
+    is proved. sources/lean-proof.md lists every step.
+review:
+  status: unchecked
+  reviewers: []
+alignment:
+  namespace: AmericanCallSharpCeilingBlackQuotes
+  theorems:
+  - name: waitingLaw_unique_stationary
+    informal: For 0 ≤ σ < 1 the law of σ(U_1 + … + U_N), with N geometric and U_i independent uniform, is a probability
+      law and is the only stationary law of the waiting time in the queue with Poisson arrivals at rate 1 and service
+      time σ.
+  - name: waitTail_eq
+    informal: Erlang's formula for the tail of the waiting time, for 0 < σ < 1 and t ≥ 0.
+  - name: waitQuantile_isLeast
+    informal: For 0 ≤ σ < 1 and 0 < x ≤ 1, the quantile q_σ(x) is the least t ≥ 0 that the waiting time exceeds with
+      probability at most x.
+  - name: sharpConst_isLeast
+    informal: For 0 < Δ < K and S > K, the minimum in the constant M = 1 + min over 0 ≤ σ < 1 of a(1 − σ) + q_σ(p),
+      with a = (K − Δ)/(S − K) and p = 1 − Δ/K, is attained.
+  - name: american_isLUB
+    informal: The American price is a finite supremum in every market with finitely many exercise dates, and in every
+      market in continuous time whose strike function on [0, T], T > 0, is continuous and nondecreasing from K − Δ
+      to K, 0 < Δ < K. For such strikes the European prices are bounded.
+  - name: worstRatio_of_le_strike
+    informal: For 0 < Δ < K and Δ < S ≤ K, the least upper bound of the ratio is n + 1 for every schedule of n dividends
+      with total Δ, and no bound holds for all numbers of dividends.
+  - name: american_le_sharpConst_mul_black
+    informal: For 0 < Δ < K and S > K, every market with a schedule of total Δ has a positive Black value and an American
+      price of at most M times it. The worst ratio is the least upper bound of the ratios.
+  - name: worstRatio_tendsto_sharpConst
+    informal: For 0 < Δ < K and S > K, the worst ratio tends to M along every sequence of schedules with total Δ whose
+      largest dividend tends to 0, and M is the least upper bound of the ratio over all numbers of dividends, schedules
+      with total Δ and markets.
+  - name: worstRatio_dichotomy
+    informal: 'For 0 < Δ < K, S > K and λ = Δ(K − Δ)/(K(S − K)): if λ ≤ 1, then M = 1 + λ is the worst ratio of every
+      schedule with total Δ. If λ > 1, the worst ratio of every schedule with total Δ is below M.'
+  - name: sharpConst_eq_two_add_log
+    informal: For 0 < Δ < K, S > K and λ = Δ(K − Δ)/(K(S − K)), if λ ≥ 1 and ln λ ≤ 1 − (S − K)/(K − Δ), then M =
+      2 + ln λ.
+  - name: sharpConst_bracket
+    informal: For 0 < Δ < K, S > K, a = (K − Δ)/(S − K) and p = 1 − Δ/K, the equation ρ − 1 − ln ρ = ln(1/p)/a has
+      exactly one root in (0, 1), and G − 1 < M < G for G = 1 + a(1 − ρ).
+  - name: sharpConst_asymptotic
+    informal: For fixed 0 < Δ < K, as S decreases to K, M = √(2(K − Δ) ln(K/(K − Δ))/(S − K)) + O(1).
+  - name: american_le_hedge
+    informal: For 0 < Δ < K, S > Δ, every schedule with total Δ, every market and every 0 < σ < 1, the American price
+      is at most (1 − σ)F_0 + σE_{n+1} + ∑ w_i E_i, where w_i = q_σ(K_i/K) − q_σ(K_{i+1}/K). All coefficients are
+      nonnegative.
+  - name: continuous_dividends
+    informal: For 0 < Δ < K, S > Δ, T > 0 and a continuous nondecreasing strike function on [0, T] from K − Δ to K,
+      the least upper bound of the ratio over markets in continuous time with a positive Black value is M if S > K.
+      If S ≤ K, the ratio is unbounded.
+  - name: numerical_values
+    informal: 'For K = 100 and Δ = 10: M = 2 + ln 1.8 ≈ 2.587787 at S = 105, where the dividends (5, 5) have worst
+      ratio 12/5. M ≈ 3.678244 at S = 102, where the second condition of the logarithmic formula fails. For S ≥ 109,
+      M = 1 + 9/(S − 100) is the worst ratio of every schedule with total 10. The decimals are within 5·10⁻⁷.'
+  - name: uniform_black_constant
+    informal: For 0 < Δ < K and S > Δ, the ratio is bounded over all numbers of dividends, schedules with total Δ
+      and markets if and only if S > K. Then its least upper bound is M, written as the attained minimum over 0 ≤
+      σ < 1. The quantile in it belongs to the only stationary waiting-time law of the queue. At S = 105, K = 100,
+      Δ = 10 the constant is 2 + ln 1.8, within 0.005 of 2.59.
