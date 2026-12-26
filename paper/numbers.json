@@ -1,0 +1,259 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "market_is_martingale",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "market_quotes",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "market_ratio",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hedge_feasible",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "multipliers_feasible",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "two_dividend_optimum",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bounds_105",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rounding_105",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rate_105_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rate_105_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rate_105_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rate_105_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rate_105_40",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bounds_102",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rounding_102",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rate_102_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rate_102_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rate_102_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rate_102_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rate_102_40",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "log_value",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hedge_example",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "two_dividend_value",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "M102": {
+      "auxiliary": false,
+      "key": "M102",
+      "note": "Constant M, six decimals",
+      "ratio": null,
+      "raw": "3.678244",
+      "tex": "3.678244",
+      "word": null
+    },
+    "M105": {
+      "auxiliary": false,
+      "key": "M105",
+      "note": "Constant M, six decimals",
+      "ratio": null,
+      "raw": "2.587787",
+      "tex": "2.587787",
+      "word": null
+    },
+    "R10a": {
+      "auxiliary": false,
+      "key": "R10a",
+      "note": "10 equal dividends, stock 105",
+      "ratio": null,
+      "raw": "2.546",
+      "tex": "2.546",
+      "word": null
+    },
+    "R10b": {
+      "auxiliary": false,
+      "key": "R10b",
+      "note": "10 equal dividends, stock 102",
+      "ratio": null,
+      "raw": "3.533",
+      "tex": "3.533",
+      "word": null
+    },
+    "R1a": {
+      "auxiliary": false,
+      "key": "R1a",
+      "note": "1 equal dividends, stock 105",
+      "ratio": null,
+      "raw": "2.000",
+      "tex": "2.000",
+      "word": null
+    },
+    "R1b": {
+      "auxiliary": false,
+      "key": "R1b",
+      "note": "1 equal dividends, stock 102",
+      "ratio": null,
+      "raw": "2.000",
+      "tex": "2.000",
+      "word": null
+    },
+    "R2a": {
+      "auxiliary": false,
+      "key": "R2a",
+      "note": "2 equal dividends, stock 105",
+      "ratio": null,
+      "raw": "2.400",
+      "tex": "2.400",
+      "word": null
+    },
+    "R2b": {
+      "auxiliary": false,
+      "key": "R2b",
+      "note": "2 equal dividends, stock 102",
+      "ratio": null,
+      "raw": "3.000",
+      "tex": "3.000",
+      "word": null
+    },
+    "R40a": {
+      "auxiliary": false,
+      "key": "R40a",
+      "note": "40 equal dividends, stock 105",
+      "ratio": null,
+      "raw": "2.578",
+      "tex": "2.578",
+      "word": null
+    },
+    "R40b": {
+      "auxiliary": false,
+      "key": "R40b",
+      "note": "40 equal dividends, stock 102",
+      "ratio": null,
+      "raw": "3.642",
+      "tex": "3.642",
+      "word": null
+    },
+    "R4a": {
+      "auxiliary": false,
+      "key": "R4a",
+      "note": "4 equal dividends, stock 105",
+      "ratio": null,
+      "raw": "2.483",
+      "tex": "2.483",
+      "word": null
+    },
+    "R4b": {
+      "auxiliary": false,
+      "key": "R4b",
+      "note": "4 equal dividends, stock 102",
+      "ratio": null,
+      "raw": "3.317",
+      "tex": "3.317",
+      "word": null
+    },
+    "hedgeweight": {
+      "auxiliary": false,
+      "key": "hedgeweight",
+      "note": "Calls of the first date",
+      "ratio": null,
+      "raw": "0.588",
+      "tex": "0.588",
+      "word": null
+    },
+    "sigma102": {
+      "auxiliary": false,
+      "key": "sigma102",
+      "note": "Minimising load",
+      "ratio": null,
+      "raw": "0.9639",
+      "tex": "0.9639",
+      "word": null
+    },
+    "sigma105": {
+      "auxiliary": false,
+      "key": "sigma105",
+      "note": "Minimising load",
+      "ratio": null,
+      "raw": "0.9444",
+      "tex": "0.9444",
+      "word": null
+    }
+  }
+}
