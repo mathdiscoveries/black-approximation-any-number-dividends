@@ -54,7 +54,7 @@ All names have the prefix `AmericanCallSharpCeilingBlackQuotes.`. The library us
 - `Limit.lean`, `Worst.lean`, `Continuous.lean`: many small dividends, the worst ratio for S > K, and dividends paid continuously.
 - `Numerics.lean`, `Main.lean`: the printed values and the main theorem.
 - `TestMarkets.lean`, `Sanity.lean`: two test markets and 77 checks. The checks give values that satisfy the hypotheses of the compared theorems, and for each definition a test that holds and a test that fails.
-- `Verify.lean`: prints the axioms of 342 explicitly listed declarations of the library. These are 322 theorems and instances, and the 20 fields of its structures that state a property. Equation lemmas that Lean generates for definitions, such as `geometricLaw.eq_1`, are not listed. The 322 include the 77 checks.
+- `Verify.lean`: prints the axioms of 342 explicitly listed declarations of the library. These are 322 theorems and proof instances, and the 20 fields of its structures that state a property. Equation lemmas that Lean generates for definitions, such as `geometricLaw.eq_1`, are not listed. The 322 include the 77 checks.
 - `sources/target.md`, `sources/proof.md`: the statement and the written proof. `sources/lean-proof.md` shows step by step which Lean theorem proves or replaces each part of the written proof. `sources/litsearch.md` is the literature search.
 
 To build: `lake exe cache get`, then `lake build`. To print the axioms: `lake build AmericanCallSharpCeilingBlackQuotes.Verify`.
@@ -65,7 +65,7 @@ The constant is a least upper bound over all martingale models and all filtratio
 
 ## Prior Work and Antecedents
 
-Static hedges of American options by European options, their linear programming dual and the role of extra information are known from the works of Neuberger, of Hobson and Neuberger, and of Aksamit, Deng, Obłój and Tan listed below. The waiting-time formulas for the queue are classical. The literature search found no earlier bound for the American price by a multiple of the largest European price, and no earlier link between this problem and a queue. That is the outcome of a search and does not prove that none exists.
+Semi-static hedges of American options by European options and the stock, their linear programming dual and the role of extra information are known from the works of Neuberger, of Hobson and Neuberger, and of Aksamit, Deng, Obłój and Tan listed below. The waiting-time formulas for the queue are classical. The literature search found no earlier bound for the American price by a multiple of the largest European price, and no earlier link between this problem and a queue. That is the outcome of a search and does not prove that none exists.
 
 - Fischer Black, *Fact and Fantasy in the Use of Options*. [doi:10.2469/faj.v31.n4.36](https://doi.org/10.2469/faj.v31.n4.36). Named as the origin of Black's approximation. The formal statements define the approximation themselves.
 - Sven Karbach, *Sharp upper bounds for Bermudan puts from European option smiles*. [arXiv:2612.26498](https://arxiv.org/abs/2612.26498). Closest work found. The largest price of a Bermudan put when the marginal laws at the exercise dates are fixed. It states no bound by a multiple of the largest European price.

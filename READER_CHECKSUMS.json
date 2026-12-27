@@ -28,17 +28,17 @@
     },
     {
       "path": "CITATION.cff",
-      "source_sha256": "ec428d7b0b7edf474e112a37ba1124b0eec99bf72e19ac6d7d3c6995f4713de8",
+      "source_sha256": "9d3eee02cf03fd258186c3a6b8bb34155508641abb39dba2e7f5d1d5e69309df",
       "source_lines": 10,
       "reader_sha256": "dde778a41d4556de8f62a7632752423eb87e5ee5bbf4416057328847722b5368",
       "reader_lines": 11,
-      "summary": "reader prose normalized"
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "a1436d3ba6d243fcf2af3854e5bb5a108c356baa67c0daa1b81f29621dfa32a0",
+      "source_sha256": "5aa31f2392416085c20e448bcb56834507d81e352142308be6e1c75d077b6ee1",
       "source_lines": 99,
-      "reader_sha256": "1ea53b16e28b26ec7b78ebc261d35b3b04089fa7732ba203d56e681d1fce449a",
+      "reader_sha256": "52b5c3c61262dd68b2a23a83048a82366c8298ae9a842f0f26f3d78539f321cc",
       "reader_lines": 101,
       "summary": "reader checksum note added"
     },
@@ -54,7 +54,7 @@
       "path": "sources/litsearch.md",
       "source_sha256": "13f5cc51cf12a43fb74f1f48dc84332995574c2b590ac5cb5c18ea50fb215a5f",
       "source_lines": 138,
-      "reader_sha256": "65ad7b0868e146ee8abaeb2c676c2bd1efae9f4ca6c189b6c521eef1cf32a318",
+      "reader_sha256": "695eb476a720afb7ca4494d064db4059243c8cfbee63b206e7799ff24c37f9ad",
       "reader_lines": 140,
       "summary": "standalone reader metadata export"
     }

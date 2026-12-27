@@ -3,7 +3,7 @@
 > This package omits the external script described here.
 
 Claim: The sharp worst-case ratio of an American call to Black's approximation over any number of dividends
-Pod: american-call-sharp-ceiling-from-black-quotes-synthesis; role: novelty.
+Role: novelty.
 Written with the external script (the literature-search skill).
 
 ## Restatements
@@ -55,18 +55,18 @@ Original objects: K > 0 strike, Δ < K total dividends, S > Δ spot, F nonnegati
 | 2026-12-25T08:27:14Z | zbmath |  |  | American call discrete dividends bound Black approximation |  | 0 | error: HTTP 404: {'result': None, 'status': {'execution': 'Entry not found!...', 'execution_bool': False, 'internal_code': 'successful access. No results found.', 'last_id': None, 'nr_total_results': None, 'nr_request |
 | 2026-12-25T08:27:25Z | zbmath |  |  | optimal stopping sharp inequality deterministic times submartingale ratio |  | 0 | error: HTTP 404: {'result': None, 'status': {'execution': 'Entry not found!...', 'execution_bool': False, 'internal_code': 'successful access. No results found.', 'last_id': None, 'nr_total_results': None, 'nr_request |
 | 2026-12-25T08:27:32Z | zbmath |  |  | M/D/1 waiting time quantile optimal |  | 0 | error: HTTP 404: {'result': None, 'status': {'execution': 'Entry not found!...', 'execution_bool': False, 'internal_code': 'successful access. No results found.', 'last_id': None, 'nr_total_results': None, 'nr_request |
-| 2026-12-25T08:27:42Z | scholar | american-call-sharp-ceiling-from-black-quotes-synthesis | novelty | optimal stopping martingale nonnegative "American option" model-independent upper bound ratio European prices sharp constant |  | 10 | records/20261225T082742Z-scholar-optimal-stopping-martingale-nonnegative.json |
-| 2026-12-25T08:27:43Z | core | american-call-sharp-ceiling-from-black-quotes-synthesis | novelty | M/D/1 queue stationary waiting time quantile minimum over load deterministic service ruin probability | 163058543 | 10 | records/20261225T082743Z-core-m-d-1-queue-stationary-waiting-time-quan.json |
-| 2026-12-25T08:27:54Z | scholar | american-call-sharp-ceiling-from-black-quotes-synthesis | novelty | "Black's approximation" American call discrete dividends upper bound error worst case |  | 3 | records/20261225T082754Z-scholar-black-s-approximation-american-call-disc.json |
+| 2026-12-25T08:27:42Z | scholar |  | novelty | optimal stopping martingale nonnegative "American option" model-independent upper bound ratio European prices sharp constant |  | 10 | records/20261225T082742Z-scholar-optimal-stopping-martingale-nonnegative.json |
+| 2026-12-25T08:27:43Z | core |  | novelty | M/D/1 queue stationary waiting time quantile minimum over load deterministic service ruin probability | 163058543 | 10 | records/20261225T082743Z-core-m-d-1-queue-stationary-waiting-time-quan.json |
+| 2026-12-25T08:27:54Z | scholar |  | novelty | "Black's approximation" American call discrete dividends upper bound error worst case |  | 3 | records/20261225T082754Z-scholar-black-s-approximation-american-call-disc.json |
 | 2026-12-25T08:28:13Z | hexagon |  |  | American option bounds |  | 0 | error: hexagonmath.org stopped until 2026-12-25T08:28:46Z: HTTP 429, Retry-After: 60; nothing sent |
 | 2026-12-25T08:28:13Z | arxiv |  |  | all:American AND all:option AND all:robust AND all:bounds | 5 | 5 | records/20261225T082813Z-arxiv-all-american-and-all-option-and-all-robu.json |
-| 2026-12-25T08:28:13Z | scholar | american-call-sharp-ceiling-from-black-quotes-synthesis | novelty | Sharp upper bounds for Bermudan puts from European option smiles |  | 1 | records/20261225T082812Z-scholar-sharp-upper-bounds-for-bermudan-puts-fro.json |
+| 2026-12-25T08:28:13Z | scholar |  | novelty | Sharp upper bounds for Bermudan puts from European option smiles |  | 1 | records/20261225T082812Z-scholar-sharp-upper-bounds-for-bermudan-puts-fro.json |
 | 2026-12-25T08:28:13Z | openalex |  |  | American option upper bound European option prices model-free | 88796 | 15 | records/20261225T082813Z-openalex-american-option-upper-bound-european-opt.json |
 | 2026-12-25T08:28:14Z | hexagon |  |  | robust American options hedging |  | 0 | error: hexagonmath.org stopped until 2026-12-25T08:28:46Z: HTTP 429, Retry-After: 60; nothing sent |
 | 2026-12-25T08:28:13Z | zbmath |  |  | American option | 2406 | 20 | records/20261225T082813Z-zbmath-american-option.json |
-| 2026-12-25T08:28:14Z | scholar | american-call-sharp-ceiling-from-black-quotes-synthesis | novelty | American option price at most constant times European option price Bermudan ratio sharp "European" maximum over maturities |  | 10 | records/20261225T082814Z-scholar-american-option-price-at-most-constant-t.json |
+| 2026-12-25T08:28:14Z | scholar |  | novelty | American option price at most constant times European option price Bermudan ratio sharp "European" maximum over maturities |  | 10 | records/20261225T082814Z-scholar-american-option-price-at-most-constant-t.json |
 | 2026-12-25T08:28:16Z | hexagon |  |  | optimal stopping sharp constant |  | 0 | error: hexagonmath.org stopped until 2026-12-25T08:28:46Z: HTTP 429, Retry-After: 60; nothing sent |
-| 2026-12-25T08:28:17Z | scholar | american-call-sharp-ceiling-from-black-quotes-synthesis | novelty | adaptive versus deterministic stopping times martingale ratio sharp constant expected reward |  | 10 | records/20261225T082817Z-scholar-adaptive-versus-deterministic-stopping-t.json |
+| 2026-12-25T08:28:17Z | scholar |  | novelty | adaptive versus deterministic stopping times martingale ratio sharp constant expected reward |  | 10 | records/20261225T082817Z-scholar-adaptive-versus-deterministic-stopping-t.json |
 | 2026-12-25T08:28:16Z | openalex |  |  | American call known dividends upper bound Black approximation | 2954 | 15 | records/20261225T082816Z-openalex-american-call-known-dividends-upper-boun.json |
 | 2026-12-25T08:28:15Z | arxiv |  |  | ti:"American options" AND abs:"model uncertainty" | 5 | 5 | records/20261225T082815Z-arxiv-ti-american-options-and-abs-model-uncert.json |
 | 2026-12-25T08:28:21Z | openalex |  |  | On the value of being American | 9319526 | 15 | records/20261225T082821Z-openalex-on-the-value-of-being-american.json |
@@ -79,10 +79,10 @@ Original objects: K > 0 strike, Δ < K total dividends, S > Δ spot, F nonnegati
 | 2026-12-25T08:28:12Z | s2 |  |  | American option model-independent upper bound European prices |  | 0 | error: HTTP 429: Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form; api.semanticscholar.org stopped until 2026-12-25T08:31:27Z |
 | 2026-12-25T08:30:36Z | s2 |  |  | Bermudan American option to European option ratio bound | 6 | 6 | records/20261225T083036Z-s2-bermudan-american-option-to-european-opt.json |
 | 2026-12-25T08:34:45Z | arxiv |  |  | abs:"American call" AND abs:dividends | 6 | 6 | records/20261225T083445Z-arxiv-abs-american-call-and-abs-dividends.json |
-| 2026-12-25T08:34:45Z | scholar | american-call-sharp-ceiling-from-black-quotes-synthesis | novelty | American call option cash dividends ratio to largest European call model-free sharp bound number of dividends |  | 10 | records/20261225T083445Z-scholar-american-call-option-cash-dividends-rati.json |
-| 2026-12-25T08:34:47Z | scholar | american-call-sharp-ceiling-from-black-quotes-synthesis | novelty | capacity choice waiting time quantile M/D/1 minimize load cost plus percentile deterministic service explicit |  | 10 | records/20261225T083447Z-scholar-capacity-choice-waiting-time-quantile-m.json |
+| 2026-12-25T08:34:45Z | scholar |  | novelty | American call option cash dividends ratio to largest European call model-free sharp bound number of dividends |  | 10 | records/20261225T083445Z-scholar-american-call-option-cash-dividends-rati.json |
+| 2026-12-25T08:34:47Z | scholar |  | novelty | capacity choice waiting time quantile M/D/1 minimize load cost plus percentile deterministic service explicit |  | 10 | records/20261225T083447Z-scholar-capacity-choice-waiting-time-quantile-m.json |
 | 2026-12-25T08:34:46Z | arxiv |  |  | abs:"optimal stopping" AND abs:"European" AND abs:"American" AND abs:ratio | 0 | 0 | records/20261225T083446Z-arxiv-abs-optimal-stopping-and-abs-european-an.json |
-| 2026-12-25T08:34:50Z | core | american-call-sharp-ceiling-from-black-quotes-synthesis | novelty | American option upper bound given European option prices martingale optimal stopping sharp | 32616600 | 10 | records/20261225T083449Z-core-american-option-upper-bound-given-europe.json |
+| 2026-12-25T08:34:50Z | core |  | novelty | American option upper bound given European option prices martingale optimal stopping sharp | 32616600 | 10 | records/20261225T083449Z-core-american-option-upper-bound-given-europe.json |
 | 2026-12-25T08:34:53Z | arxiv |  |  | abs:"early exercise" AND abs:"model-free" | 0 | 0 | records/20261225T083453Z-arxiv-abs-early-exercise-and-abs-model-free.json |
 | 2026-12-25T08:34:45Z | hexagon |  |  | American option | 1 | 1 | records/20261225T083445Z-hexagon-american-option.json |
 | 2026-12-25T08:34:59Z | arxiv |  |  | abs:"M/D/1" AND abs:"waiting time" | 3 | 3 | records/20261225T083459Z-arxiv-abs-m-d-1-and-abs-waiting-time.json |
@@ -92,7 +92,7 @@ Original objects: K > 0 strike, Δ < K total dividends, S > Δ spot, F nonnegati
 | 2026-12-25T08:35:35Z | hexagon |  |  | Black approximation dividends | 0 | 0 | records/20261225T083535Z-hexagon-black-approximation-dividends.json |
 | 2026-12-25T08:35:37Z | datacite |  |  | Norgilas AND (Bermudan OR American) | 5 | 5 | records/20261225T083537Z-datacite-norgilas-and-bermudan-or-american.json |
 | 2026-12-25T08:35:55Z | hexagon |  |  | model-independent bounds | 4 | 4 | records/20261225T083555Z-hexagon-model-independent-bounds.json |
-| 2026-12-25T08:36:36Z | scholar | american-call-sharp-ceiling-from-black-quotes-synthesis | novelty | "What price histories and European quotes determine about Bermudan puts" |  | 0 | records/20261225T083636Z-scholar-what-price-histories-and-european-quotes.json |
+| 2026-12-25T08:36:36Z | scholar |  | novelty | "What price histories and European quotes determine about Bermudan puts" |  | 0 | records/20261225T083636Z-scholar-what-price-histories-and-european-quotes.json |
 | 2026-12-25T08:37:11Z | se/math |  |  | American call dividends Black approximation upper bound European | 0 | 0 | records/20261225T083711Z-se/math-american-call-dividends-black-approximat.json |
 | 2026-12-25T08:37:11Z | arxiv |  |  | ti:"Martingale inequalities and deterministic counterparts" | 1 | 1 | records/20261225T083711Z-arxiv-ti-martingale-inequalities-and-determini.json |
 | 2026-12-25T08:37:11Z | zbmath |  |  | American call dividends | 49 | 20 | records/20261225T083711Z-zbmath-american-call-dividends.json |
