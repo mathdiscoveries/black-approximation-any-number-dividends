@@ -98,6 +98,7 @@ Names below have the prefix `AmericanCallSharpCeilingBlackQuotes.`. Files lie in
 | Section 7, S = 105 and D = (5, 5) | `sharpConst_105`, `log_bounds`, `worstRatio_five_five` | `Numerics.lean` | Same hedge. The lower bound combines two constraints of (H), with the multipliers of the text. |
 | Section 7, S ≥ 109 | `numerical_values`, from `worstRatio_dichotomy` | `Numerics.lean` | Same. |
 | Section 7, the separate program | none | | Not formalized. It is not used in the proof. |
+| Closing remark, that the position of Lemma 5 covers the payoff on every path once F is traded after exercise | none | | Not formalized. No claim uses it. Lemma 5 and Theorem 3 are inequalities between prices. The inequality φ_i(x) ≥ (x−K_i)^+ that the remark quotes is `IsHedge.covers`. |
 
 ## Parts of `target.md` outside `proof.md`
 

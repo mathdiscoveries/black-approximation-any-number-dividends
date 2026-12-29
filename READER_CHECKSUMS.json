@@ -1,7 +1,248 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that the audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does.",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
+    {
+      "path": "AmericanCallSharpCeilingBlackQuotes/Area.lean",
+      "source_sha256": "5a1f5ad7a3ae1408bba17de0964d586eaee64fe1e4dc39cd5bf642ca52b01a2f",
+      "source_lines": 312,
+      "reader_sha256": "5a1f5ad7a3ae1408bba17de0964d586eaee64fe1e4dc39cd5bf642ca52b01a2f",
+      "reader_lines": 312,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "fd91e7f5d09e0cf79ceb70e30ef588ba38f4c2791f011caa5849606f42fb63db",
+      "dossier_code_sha256": "da71b0095697915bf534d44bdb39c3e90bb8b6429ffb4dc0dc05d37444669b6d",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          115,
+          false,
+          "decl_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "AmericanCallSharpCeilingBlackQuotes/Bracket.lean",
+      "source_sha256": "7f27f7a507e109ac7b8be2dcb0b83fee8957796a80d90a010dbaff65338d8ad0",
+      "source_lines": 345,
+      "reader_sha256": "7f27f7a507e109ac7b8be2dcb0b83fee8957796a80d90a010dbaff65338d8ad0",
+      "reader_lines": 345,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "e40fa0ef551708d5746efc6dc41861c08a8c02f5e06ecd123c5049414697837c",
+      "dossier_code_sha256": "51239a54f4cf3b04bad4faadd0dadc1084ffdf40cb36a94595223b136de626c4",
+      "dossier_doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ],
+        [
+          146,
+          false,
+          "decl_doc"
+        ],
+        [
+          186,
+          false,
+          "decl_doc"
+        ],
+        [
+          208,
+          false,
+          "decl_doc"
+        ],
+        [
+          233,
+          false,
+          "decl_doc"
+        ],
+        [
+          258,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "AmericanCallSharpCeilingBlackQuotes/Ladder.lean",
+      "source_sha256": "41f2edb4623006bdce0f39f52b154674d16dcc18275efcc5ca4b4f1781a657d4",
+      "source_lines": 356,
+      "reader_sha256": "41f2edb4623006bdce0f39f52b154674d16dcc18275efcc5ca4b4f1781a657d4",
+      "reader_lines": 356,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "a507a598d50361b7130f6e3a167a1fd7080a7cf0191886418d8918953477a683",
+      "dossier_code_sha256": "3e2fc0ce6b7c84aee7c4c09ef0de8bf29ba5af18a68fa7b002df1fb17681d129",
+      "dossier_doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ],
+        [
+          127,
+          false,
+          "decl_doc"
+        ],
+        [
+          145,
+          false,
+          "decl_doc"
+        ],
+        [
+          208,
+          false,
+          "decl_doc"
+        ],
+        [
+          240,
+          false,
+          "decl_doc"
+        ],
+        [
+          244,
+          false,
+          "decl_doc"
+        ],
+        [
+          255,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
     {
       "path": "AmericanCallSharpCeilingBlackQuotes/fidelity-packet-record.json",
       "source_sha256": "0e9bbf3e2e896f08cfaa7f50e5caa37ba9725522949b9d34dc863d6b795940a9",
@@ -14,15 +255,15 @@
       "path": "AmericanCallSharpCeilingBlackQuotes/fidelity.json",
       "source_sha256": "545d6c3c3e75e98cf4e1dcf10e38d3a627870862fffbea85e4382f2fab1fb85c",
       "source_lines": 669,
-      "reader_sha256": "a40885aba2af09b8585e3124ebaad2d66ba0fb47715c7f76efb911628f38870d",
+      "reader_sha256": "7b4d3c2c3d7c4b2126c483ce85259da02f94ed86a2bb5bbc4a945f958a8bff7d",
       "reader_lines": 626,
       "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
     },
     {
       "path": "AmericanCallSharpCeilingBlackQuotes/receipt.json",
-      "source_sha256": "37b2bb2bc2c74f2deb2470baf09f56f299116e2c745ed5c71fcf7f4a9ad57c04",
-      "source_lines": 4993,
-      "reader_sha256": "2f9995dac929f51490bc5bc9befa9b6131a5c7b242eb58eaf335153077ae2ae0",
+      "source_sha256": "49c6c5284237ea236bc23727a708cc7a2e8e915109c5ac15006da6ec43b65daf",
+      "source_lines": 4998,
+      "reader_sha256": "b5e545402fa16b884858347a685f4818d186723986dcaac9706640240c10354f",
       "reader_lines": 4402,
       "summary": "standalone reader metadata export"
     },
@@ -36,18 +277,18 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "5aa31f2392416085c20e448bcb56834507d81e352142308be6e1c75d077b6ee1",
-      "source_lines": 99,
-      "reader_sha256": "52b5c3c61262dd68b2a23a83048a82366c8298ae9a842f0f26f3d78539f321cc",
-      "reader_lines": 101,
+      "source_sha256": "4f1ac03f9b7b4e445a8020217adb65476c214f8dc8cca376acf2a4d8df40ed63",
+      "source_lines": 100,
+      "reader_sha256": "8597e1933ceb98eb57f85b368e0889a997eed1bb5eb7935ac56e229875401bc8",
+      "reader_lines": 102,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "75d5495fc3051e9096b8c7e6714a9f84b4ff6f055dc4935b4541a9763253765d",
-      "source_lines": 374,
-      "reader_sha256": "ffe4a85123f430274bc9a683cda9186733374b8636ca9e08fe092b58afbcb330",
-      "reader_lines": 372,
+      "source_sha256": "3ea6af5b1a57b84a5572b1beec7f616b66451e44e0391815c79d364d14843ae4",
+      "source_lines": 385,
+      "reader_sha256": "7ba182a197a916552ca4c3e70ed4f4d2f97b960734a32934fbffab2a7525fe5e",
+      "reader_lines": 382,
       "summary": "standalone reader metadata export"
     },
     {

@@ -14,8 +14,9 @@ public import Mathlib.Analysis.Complex.ExponentialBounds
 /-!
 # The elementary bracket and the asymptotic size of the constant
 
-The exponential bounds `e^{-θ(t+σ)} < P(W_σ > t) < e^{-θt}` with `e^{θσ} = 1 + θ` (Lemma 1(c) of the
-written proof), and Theorem 2(2) and 2(3), which follow from them.
+The exponential bounds `e^{-θ(t+σ)} < P(W_σ > t) < e^{-θt}` for `0 < σ < 1` and `t ≥ 0`, where
+`θ > 0` solves `e^{θσ} = 1 + θ` (Lemma 1(c) of the written proof), and Theorem 2(2) and 2(3), which
+follow from them.
 -/
 
 @[expose] public section

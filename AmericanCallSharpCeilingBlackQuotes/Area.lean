@@ -12,10 +12,11 @@ public import Mathlib.MeasureTheory.Integral.Prod
 /-!
 # The area identity and the least solution
 
-For `T_σ = q_σ` this file proves `∫_κ^κ' (T_σ(κ) - T_σ(m)) dm ≥ σ κ' - κ` (Lemma 2 of the written
-proof), with equality at a point `h(κ) > κ`, and that `T_σ` lies below every solution of this
-inequality (Lemma 3). The area is written as `∫_0^t (κ' - y(v))^+ dv` with `t = T_σ(κ)`, by
-exchanging two integrals.
+For `T_σ = q_σ` and `0 ≤ σ < 1` this file proves `∫_κ^κ' (T_σ(κ) - T_σ(m)) dm ≥ σ κ' - κ` for
+`0 < κ ≤ κ' ≤ 1` (Lemma 2 of the written proof), with equality at a point `κ' = h(κ) > κ` if
+`κ < σ`. It also proves for `p > 0` that on `[p, 1]` the function `T_σ` lies below every nonnegative
+nonincreasing `Q` that satisfies this inequality for all `κ < κ'` in `[p, 1]` (Lemma 3). The
+area is written as `∫_0^t (κ' - y(v))^+ dv` with `t = T_σ(κ)`, by exchanging two integrals.
 -/
 
 @[expose] public section

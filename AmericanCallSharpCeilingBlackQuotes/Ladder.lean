@@ -334,7 +334,8 @@ end Ladder
 
 universe u
 
-/-- Ladder markets in every universe, with the prices (3.1). -/
+/-- Ladder markets in every universe, with the European prices (3.1). The American price is at least
+the value in (3.1) for each choice of one exercise date per type. -/
 theorem exists_ladder_market {ι : Type} [Fintype ι] {n : ℕ} {F₀ : ℝ} {q : ι → ℝ}
     {z : ι → Fin (n + 1) → ℝ} (h : Ladder.Data F₀ q z) {k : Fin (n + 1) → ℝ} (hk : ∀ i, 0 < k i)
     (hz : ∀ t i, k i * z t i ≤ 1) :

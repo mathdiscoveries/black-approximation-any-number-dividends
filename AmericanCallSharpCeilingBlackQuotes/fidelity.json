@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "discipline": "econ-finance",
-  "sources_sha256": "ff1fb32395c8939750598690026dac82bfdc286e22a2827962b59e93fdac9f35",
+  "sources_sha256": "6b0b8321bee0fb70a7f5cd7af2486a654464b92c9d49ce36a4c2b1f66752d8c8",
   "verdict": "PASS",
   "blocking_reds": 0,
   "scope": {

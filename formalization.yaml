@@ -34,7 +34,7 @@ sources:
   location: "https://doi.org/10.5281/zenodo.25644246"
   relationship: formalizes
   author_endorsement: participated
-  note: "The companion page. The statement and the written proof are copied into this package, and sources/lean-proof.md compares the written proof with the Lean proof. Companion page: https://mathdiscoveries.org/results/black-approximation-any-number-dividends."
+  note: "The companion page. It presents the result, and the 16 compared theorems formalize its statement, with uniform_black_constant as the main result. The statement and the written proof are copied into this package, and sources/lean-proof.md compares the written proof with the Lean proof. Companion page: https://mathdiscoveries.org/results/black-approximation-any-number-dividends."
 - title: Fact and Fantasy in the Use of Options
   authors:
   - Fischer Black
@@ -61,21 +61,26 @@ sources:
   id: https://arxiv.org/abs/1604.02269
   type: paper
   location: arXiv:1604.02269, https://doi.org/10.1007/s00780-016-0314-2
-  relationship: background
+  relationship: adapts
   author_endorsement: not-contacted
   note: Published as Model uncertainty and the pricing of American options, Finance and Stochastics 21 (2017), doi
     10.1007/s00780-016-0314-2. Linear programming duality for the highest American price that is consistent with given
-    European call prices. Read in part.
+    European call prices. We adapt its semi-static hedges and their linear programming dual. american_le_hedge bounds
+    the American price by the cost of such a position with explicit weights, and exists_dual_weights and
+    exists_market_of_cost are the dual side for our problem. Lean proves the inequality between prices and not the
+    trades after exercise. Read in part.
 - title: Bounds on the American option
   authors:
   - Anthony Neuberger
   id: https://warwick.ac.uk/fac/soc/wbs/subjects/finance/faculty1/anthony_neuberger/bounds.pdf
   type: paper
   location: Manuscript, 2007, Theorem 2.2 and Section 2.5
-  relationship: background
+  relationship: adapts
   author_endorsement: not-contacted
-  note: The highest feasible price equals the cost of the cheapest dominating portfolio, for given European prices.
-    Read in part.
+  note: Theorem 2.2 states that the highest feasible price equals the cost of the cheapest dominating portfolio, for
+    given European prices. We adapt this method. american_le_hedge bounds the American price by the cost of a position
+    with explicit weights, and exists_dual_weights and exists_market_of_cost are the dual side for our problem. Lean
+    proves the inequality between prices and not the trades after exercise. Read in part.
 - title: Robust pricing–hedging duality for American options in discrete time financial markets
   authors:
   - Anna Aksamit
@@ -85,10 +90,13 @@ sources:
   id: https://arxiv.org/abs/1604.05517
   type: paper
   location: arXiv:1604.05517
-  relationship: background
+  relationship: adapts
   author_endorsement: not-contacted
-  note: General duality between prices and hedges for American options. Credited in the written proof together with
-    the two works above.
+  note: General duality between prices and hedges for American options. The written proof credits semi-static
+    superhedging and its dual to this work together with the two works above, and we adapt that method. american_le_hedge
+    bounds the American price by the cost of a position with explicit weights, and exists_dual_weights and
+    exists_market_of_cost are the dual side for our problem. Lean proves the inequality between prices and not the
+    trades after exercise.
 - title: Model-independent upper bounds for the prices of Bermudan options with convex payoffs
   authors:
   - David Hobson
@@ -223,9 +231,9 @@ sources:
   id: https://doi.org/10.1080/15326340903517147
   type: paper
   location: doi:10.1080/15326340903517147
-  relationship: background
+  relationship: formalizes
   author_endorsement: not-contacted
-  note: "States Erlang's formula for the waiting time in the M/D/1 queue. Section 3.7 of the 2008 preprint was read."
+  note: "States Erlang's formula for the waiting time in the M/D/1 queue, equation (54). waitTail_eq states and proves this formula for arrival rate 1, service time 0 < σ < 1 and t ≥ 0. Section 3.7 of the 2008 preprint was read."
 - title: Analytical Approximations of American Call Options with Discrete Dividends
   authors:
   - Kwangil Bae
@@ -239,10 +247,12 @@ sources:
   authors:
   - Folklore
   type: folklore
-  relationship: background
-  note: 'Classical queueing theory. The package proves the three facts it needs: waitingLaw_unique_stationary (the
-    waiting-time law is the only stationary law of the queue), waitTail_eq (Erlang''s explicit tail) and the exponential
-    bounds waitTail_lt_exp and exp_lt_waitTail, which are of the type known from Cramér, Lundberg and Kingman.'
+  relationship: independently-proves
+  note: 'Classical queueing theory, for arrival rate 1 and service time σ. waitingLaw_unique_stationary proves the
+    Pollaczek–Khinchine formula for the M/D/1 queue with 0 ≤ σ < 1 (the law it gives is the only stationary law of the
+    waiting time). waitTail_eq proves Erlang''s explicit tail, for 0 < σ < 1 and t ≥ 0. waitTail_lt_exp and
+    exp_lt_waitTail prove, also for 0 < σ < 1 and t ≥ 0, exponential bounds of the type known from Cramér, Lundberg and
+    Kingman. The package gives its own proofs, through the renewal equation for the tail.'
 lean:
   version: leanprover/lean4:v4.35.0
   mathlib_version: v4.35.0

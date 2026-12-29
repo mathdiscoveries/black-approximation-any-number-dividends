@@ -47,7 +47,7 @@ All names have the prefix `AmericanCallSharpCeilingBlackQuotes.`. The library us
 - `Challenge.lean`, `Solution.lean`, `comparator.json`: the 16 statements, the module that supplies their proofs, and the configuration of the comparison.
 - `AmericanCallSharpCeilingBlackQuotes/Defs.lean`: the definitions, the same as in `Challenge.lean`. The files named below are in the same folder.
 - `Waiting.lean`, `Renewal.lean`, `Erlang.lean`, `Queue.lean`: the waiting-time law, its renewal equation, Erlang's formula, and the stationary law of the queue.
-- `Area.lean`: the area identity for the quantile function and its property as the least solution.
+- `Area.lean`: the area identity for the quantile function and its property as the least nonnegative nonincreasing solution.
 - `Constant.lean`, `Bracket.lean`: the attained minimum, the logarithmic formula, the elementary bracket and the asymptotic size of the constant.
 - `Weights.lean`, `Prices.lean`, `Hedge.lean`: strikes and hedge weights, first facts about prices, and the hedge inequality.
 - `Duality.lean`, `Ladder.lean`, `LowStock.lean`, `Primal.lean`: duality for finite linear programs, and the markets that reach the bounds.
@@ -56,6 +56,7 @@ All names have the prefix `AmericanCallSharpCeilingBlackQuotes.`. The library us
 - `TestMarkets.lean`, `Sanity.lean`: two test markets and 77 checks. The checks give values that satisfy the hypotheses of the compared theorems, and for each definition a test that holds and a test that fails.
 - `Verify.lean`: prints the axioms of 342 explicitly listed declarations of the library. These are 322 theorems and proof instances, and the 20 fields of its structures that state a property. Equation lemmas that Lean generates for definitions, such as `geometricLaw.eq_1`, are not listed. The 322 include the 77 checks.
 - `sources/target.md`, `sources/proof.md`: the statement and the written proof. `sources/lean-proof.md` shows step by step which Lean theorem proves or replaces each part of the written proof. `sources/litsearch.md` is the literature search.
+- Correction to `sources/litsearch.md`: Restatement A extends the bound to continuous strike functions k and says "for every nonnegative martingale F". In continuous time F must also have almost surely right-continuous paths, as `ContinuousMarket` in `Defs.lean` and the theorem `continuous_dividends` require. Without this condition the bound can fail. Take K = 100, S = 105, Δ = 10 and k(t) = 90 + 10t on [0, 1]. Let U be uniform on (1/2, 1), let the information be trivial before time 1/2, and let U be known from time 1/2 on. Then F_t = 95 + 100·1{t = U} is a nonnegative martingale, and the largest European price is 5. Exercise at the stopping time U pays more than 95, while 5M is about 12.94.
 
 To build: `lake exe cache get`, then `lake build`. To print the axioms: `lake build AmericanCallSharpCeilingBlackQuotes.Verify`.
 
@@ -98,4 +99,4 @@ Related Lean developments:
 
 Apache-2.0, see `LICENSE`.
 
-Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after the audit, with its Lean code unchanged, also carries its digest at the audit.
+Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after an earlier audit, with its Lean code unchanged, also carries its digest at that audit. `per_file_sha256` in `receipt.json` lists only Lean files, as shipped; for the other files named in `READER_CHECKSUMS.json`, that list is the source.

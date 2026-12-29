@@ -35,5 +35,6 @@ All 16 compared theorems are proved in the library without `sorry` and without `
 - The step from a traded stock with cash dividends to the martingale of prices net of unpaid dividends. The theorems start from the martingale.
 - The queue as a process in time. The Lean statement is about one step, from the waiting time of a customer to that of the next one, and its stationary law.
 - Dividends that are not known in advance, nonzero interest rates, a total dividend of at least the strike, and exercise between the listed dates in the model with finitely many dates. They are outside the statement.
+- The trades in the stock after exercise that turn the position behind `american_le_hedge` into a semi-static hedge on every path. The theorem is an inequality between prices. The closing remark of `sources/proof.md` describes the trades, and no claim uses them.
 - The separate numerical program mentioned in Section 7 of the written proof. It is not used in any proof.
 - The comparison with earlier work. It is in `sources/litsearch.md` and is not a formal statement.
