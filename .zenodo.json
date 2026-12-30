@@ -5,7 +5,7 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "The sharp worst-case ratio of an American call to Black's approximation over any number of dividends",
+  "title": "Black's approximation with any number of dividends",
   "description": "Black's approximation prices an American call on a stock with known cash dividends by the largest European price over the exercise dates, each at the strike less the dividends still to be paid. The model has zero interest, strike K, total dividends below K and below the stock price S, exercise just before a dividend or at expiry, and any nonnegative martingale for the price net of unpaid dividends, in any filtration with trivial initial information. Over all numbers of dividends, schedules with a given total and markets, the ratio of the American price to a positive Black value is bounded exactly when S > K. Its least upper bound is then one plus the minimum, over the service time of a single-server queue, of a linear term plus a quantile of the stationary waiting time. For S = 105, K = 100 and total dividends 10 it is 2 + ln 1.8. Lean proves all 16 compared statements without an external hypothesis. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/black-approximation-any-number-dividends",
   "upload_type": "software",
   "access_right": "open",

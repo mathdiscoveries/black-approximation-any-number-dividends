@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: v0.4
 project:
-  name: The sharp worst-case ratio of an American call to Black's approximation over any number of dividends
+  name: "Black's approximation with any number of dividends"
   description: Black's approximation prices an American call on a stock with known cash dividends by the largest European
     price over the exercise dates, each at the strike less the dividends still to be paid. The model has zero interest,
     strike K, total dividends below K and below the stock price S, exercise just before a dividend or at expiry, and
@@ -26,7 +26,7 @@ classification:
   - 90C05
   - 60K25
 sources:
-- title: The sharp worst-case ratio of an American call to Black's approximation over any number of dividends
+- title: "Black's approximation with any number of dividends"
   authors:
   - Tyler B. Hughes
   id: "https://doi.org/10.5281/zenodo.25644246"

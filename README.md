@@ -1,4 +1,4 @@
-# The sharp worst-case ratio of an American call to Black's approximation over any number of dividends (Lean 4)
+# Black's approximation with any number of dividends (Lean 4)
 
 > **Disclosure:** Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 
