@@ -261,7 +261,7 @@
     },
     {
       "path": "AmericanCallSharpCeilingBlackQuotes/receipt.json",
-      "source_sha256": "49c6c5284237ea236bc23727a708cc7a2e8e915109c5ac15006da6ec43b65daf",
+      "source_sha256": "f5ef4dbb1d2aa1da38923bfbee6e5e97160138fe9689e1887a169cce2f9e2cbc",
       "source_lines": 4998,
       "reader_sha256": "b5e545402fa16b884858347a685f4818d186723986dcaac9706640240c10354f",
       "reader_lines": 4402,
@@ -277,25 +277,25 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "40ce9a9dca4a495f533a00d64ffee02d6230b871d149b6431691c13d089dd034",
+      "source_sha256": "5c528aa3fd76dba9a0f3298355dd52876fc4f1f3c567a92d434cb99193e99766",
       "source_lines": 100,
-      "reader_sha256": "afbe2f914fff7040cf0e214ae7420796751447b83115ba084ade93f1d9c5b178",
+      "reader_sha256": "eef42021ccb852d7d14b555f5e35f652c3b617a619a2abad39c44bb6ddeea541",
       "reader_lines": 102,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "faf03a7dc600f038a909bcab61c0ad58b37718bd5ff5782f930431088db72a92",
+      "source_sha256": "0039fc9fb5014321cebab741b79f5e8084cf283a3b94c693f96bba9161d4c6ba",
       "source_lines": 385,
-      "reader_sha256": "489b004f8b4b50efa0d07c4f27a10fa0f483aa1084c1239b8c34d26ec4d2ef48",
+      "reader_sha256": "74ca8a93ca8bb6c002be926d97c05f9d9eb8cbaef54f5db5f8993612f1ace7fc",
       "reader_lines": 382,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "sources/litsearch.md",
-      "source_sha256": "13f5cc51cf12a43fb74f1f48dc84332995574c2b590ac5cb5c18ea50fb215a5f",
+      "source_sha256": "ba7b37f92693d623425c17134a53e4834edb78cd38248e385d915ee2c85ae34e",
       "source_lines": 138,
-      "reader_sha256": "695eb476a720afb7ca4494d064db4059243c8cfbee63b206e7799ff24c37f9ad",
+      "reader_sha256": "b25336dd06744ace11c0396327e59e53f2fad51282611ec8550abd1d65bb3190",
       "reader_lines": 140,
       "summary": "standalone reader metadata export"
     }

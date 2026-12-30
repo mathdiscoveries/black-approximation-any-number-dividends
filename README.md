@@ -2,7 +2,7 @@
 
 > **Disclosure:** Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 
-Black's approximation prices an American call on a stock with known cash dividends by the largest European call price over its exercise dates. This package proves in Lean 4 the best constant that bounds the American price by a multiple of it, for any number of dividends with a given total. Companion page: https://mathdiscoveries.org/results/black-approximation-any-number-dividends
+Black's approximation prices an American call on a stock with known cash dividends by the largest European call price over its exercise dates. Fix the total of the dividends, below the strike and below the stock price. This package proves in Lean 4 that one finite constant bounds the American price by a multiple of Black's approximation for every number of dividends with this total exactly when the stock price exceeds the strike, and it determines the best constant in that case. Companion page: https://mathdiscoveries.org/results/black-approximation-any-number-dividends
 
 ## The model
 
@@ -24,7 +24,7 @@ M = 1 + min over 0 ≤ σ < 1 of a(1 − σ) + q_σ(p).
 | Compared theorem | Content |
 |---|---|
 | `uniform_black_constant` | For 0 < Δ < K and S > Δ, the ratio is bounded over all numbers of dividends, schedules with total Δ and markets if and only if S > K. Then its least upper bound is M, written as the attained minimum over 0 ≤ σ < 1. The quantile in it belongs to the only stationary waiting-time law of the queue. At S = 105, K = 100, Δ = 10 the constant is 2 + ln 1.8, within 0.005 of 2.59. |
-| `waitingLaw_unique_stationary` | For 0 ≤ σ < 1 the law of σ(U_1 + … + U_N), with N geometric and U_i independent uniform, is a probability law and is the only stationary law of the waiting time in the queue with Poisson arrivals at rate 1 and service time σ. |
+| `waitingLaw_unique_stationary` | For 0 ≤ σ < 1 the law of σ(U_1 + … + U_N), with P(N = k) = (1 − σ)σ^k for k ≥ 0 and U_i uniform on [0, 1], all independent, is a probability law and is the only stationary law of the waiting time in the queue with Poisson arrivals at rate 1 and service time σ. |
 | `waitTail_eq` | Erlang's formula for the tail of the waiting time, for 0 < σ < 1 and t ≥ 0. |
 | `waitQuantile_isLeast` | For 0 ≤ σ < 1 and 0 < x ≤ 1, the quantile q_σ(x) is the least t ≥ 0 that the waiting time exceeds with probability at most x. |
 | `sharpConst_isLeast` | For 0 < Δ < K and S > K, the minimum in the constant M = 1 + min over 0 ≤ σ < 1 of a(1 − σ) + q_σ(p), with a = (K − Δ)/(S − K) and p = 1 − Δ/K, is attained. |
@@ -50,13 +50,13 @@ All names have the prefix `AmericanCallSharpCeilingBlackQuotes.`. The library us
 - `Area.lean`: the area identity for the quantile function and its property as the least nonnegative nonincreasing solution.
 - `Constant.lean`, `Bracket.lean`: the attained minimum, the logarithmic formula, the elementary bracket and the asymptotic size of the constant.
 - `Weights.lean`, `Prices.lean`, `Hedge.lean`: strikes and hedge weights, first facts about prices, and the hedge inequality.
-- `Duality.lean`, `Ladder.lean`, `LowStock.lean`, `Primal.lean`: duality for finite linear programs, and the markets that reach the bounds.
+- `Duality.lean`, `Ladder.lean`, `LowStock.lean`, `Primal.lean`: duality for finite linear programs, and the markets that reach the ratio n + 1 for S ≤ K and come arbitrarily close to the worst ratio of a schedule for S > K.
 - `Limit.lean`, `Worst.lean`, `Continuous.lean`: many small dividends, the worst ratio for S > K, and dividends paid continuously.
 - `Numerics.lean`, `Main.lean`: the printed values and the main theorem.
 - `TestMarkets.lean`, `Sanity.lean`: two test markets and 77 checks. The checks give values that satisfy the hypotheses of the compared theorems, and for each definition a test that holds and a test that fails.
 - `Verify.lean`: prints the axioms of 342 explicitly listed declarations of the library. These are 322 theorems and proof instances, and the 20 fields of its structures that state a property. Equation lemmas that Lean generates for definitions, such as `geometricLaw.eq_1`, are not listed. The 322 include the 77 checks.
 - `sources/target.md`, `sources/proof.md`: the statement and the written proof. `sources/lean-proof.md` shows step by step which Lean theorem proves or replaces each part of the written proof. `sources/litsearch.md` is the literature search.
-- Correction to `sources/litsearch.md`: Restatement A extends the bound to continuous strike functions k and says "for every nonnegative martingale F". In continuous time F must also have almost surely right-continuous paths, as `ContinuousMarket` in `Defs.lean` and the theorem `continuous_dividends` require. Without this condition the bound can fail. Take K = 100, S = 105, Δ = 10 and k(t) = 90 + 10t on [0, 1]. Let U be uniform on (1/2, 1), let the information be trivial before time 1/2, and let U be known from time 1/2 on. Then F_t = 95 + 100·1{t = U} is a nonnegative martingale, and the largest European price is 5. Exercise at the stopping time U pays more than 95, while 5M is about 12.94.
+- Note on `sources/litsearch.md`: Restatement A extends the bound to continuous strike functions k. In continuous time it requires that the nonnegative martingale F have almost surely right-continuous paths, as `ContinuousMarket` in `Defs.lean` and the theorem `continuous_dividends` do. Without this condition the bound can fail. Take K = 100, S = 105, Δ = 10 and k(t) = 90 + 10t on [0, 1]. Let U be uniform on (1/2, 1), let the information be trivial before time 1/2, and let U be known from time 1/2 on. Then F_t = 95 + 100·1{t = U} is a nonnegative martingale, and the largest European price is 5. Exercise at the stopping time U pays more than 95, while 5M is about 12.94.
 
 To build: `lake exe cache get`, then `lake build`. To print the axioms: `lake build AmericanCallSharpCeilingBlackQuotes.Verify`.
 

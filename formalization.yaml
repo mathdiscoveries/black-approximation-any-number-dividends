@@ -327,9 +327,9 @@ alignment:
   namespace: AmericanCallSharpCeilingBlackQuotes
   theorems:
   - name: waitingLaw_unique_stationary
-    informal: For 0 ≤ σ < 1 the law of σ(U_1 + … + U_N), with N geometric and U_i independent uniform, is a probability
-      law and is the only stationary law of the waiting time in the queue with Poisson arrivals at rate 1 and service
-      time σ.
+    informal: For 0 ≤ σ < 1 the law of σ(U_1 + … + U_N), with P(N = k) = (1 − σ)σ^k for k ≥ 0 and U_i uniform on [0, 1],
+      all independent, is a probability law and is the only stationary law of the waiting time in the queue with Poisson
+      arrivals at rate 1 and service time σ.
   - name: waitTail_eq
     informal: Erlang's formula for the tail of the waiting time, for 0 < σ < 1 and t ≥ 0.
   - name: waitQuantile_isLeast
