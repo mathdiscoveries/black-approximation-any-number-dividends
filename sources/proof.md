@@ -142,6 +142,12 @@ This also shows:
 
 All paths are positive, nonincreasing and at most 1/K_l, and Σq z_1 ≤ 1/K_1 ≤ 1/F_0. So this is a ladder market. By (3.1), for l ≤ n only type l contributes to E_l, and E_l = (K_{l+1}b/D_l)(1−K_l/K_{l+1}) = b. Also E_N = F_0r(1−ζ) = b, and A = nb + b. ∎
 
+**Remark (the hedge is semi-static).** This remark explains the word "hedge"; no proof uses it. A semi-static hedge holds fixed amounts of cash, of F and of the European calls from time 0 on, and it may also trade F at the dates 1,…,N. It is a superhedge if on every path, whatever the exercise date, it pays at least the exercise value.
+
+*Lemma 5 gives a superhedge.* Let (s,w) satisfy (H). Hold s units of F, w_l calls with strike K_l and date l for l ≤ n, and w_N := 1−s calls with strike K_N = 1 and date N. Suppose that exercise takes place at date i at the price F_i = x. Sell the s units of F. For each call held with l ≥ i and K_l < x, sell one more unit of F at date i and buy it back at date l. Such a call and its trade together pay (F_l−K_l)^+ + x − F_l ≥ x − K_l, and every other call pays at least 0. So the total is at least sx + Σ_{l≥i}w_l(x−K_l)^+ = φ_i(x) ≥ (x−K_i)^+, with φ_i as in the proof of Lemma 5. The trades after exercise are needed in general: for s = 1, w = 0 the untraded position is worth 0 if F falls to 0 after a profitable exercise.
+
+*For equal quotes the cheapest superhedge has this form.* Let E_1 = … = E_N = b > 0. Then b ≥ F_0−K_1 by Jensen, and b < F_0 because (x−K_i)^+ < x for x > 0. Put α = (F_0−b)/b. The superhedge above costs sF_0 + (1−s)b + bΣ_{l≤n}w_l = b(1+αs+Σ_{l≤n}w_l), and its least cost is C = b(1+min_{0≤s≤1}[αs+τ(s)]). The construction in the proof of Proposition 7 works with F_0−b, b and α in place of p, B and a. Indeed u_i = (F_0−b)/(K_iF_0) satisfies u_1 ≤ 1/F_0, u_i < 1/K_i and F_0(1−K_iu_i) = b, and the other steps are unchanged. So there are ladder markets with all quotes equal to b and American prices at least (1−ε)C for every ε ∈ (0,1). In a ladder market F takes finitely many values, so trading F has mean gain 0, and the cost of any semi-static superhedge is at least the American price. Its cost depends only on F_0, b and the amounts held at time 0. So it is at least C.
+
 ---
 
 ## 4. Many small dividends
