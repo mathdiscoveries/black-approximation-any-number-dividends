@@ -4,7 +4,7 @@
 
 y(t) = y_σ(t) = P(W_σ > t) for t ≥ 0,  y(t) = 1 for t < 0,  T_σ(κ) = q_σ(κ) for κ ∈ (0,1].
 
-**Idea.** For equal quotes the cheapest semi-static hedge has call weights w_i. Such a hedge holds fixed amounts of F and of the European calls, and after exercise it also trades F (see the remark at the end of Section 3). The partial sums T_i = w_i+…+w_n satisfy a system of inequalities indexed by pairs of strikes. When the strikes fill the interval [p,1], this system has a least solution, and its inverse function satisfies the renewal equation y(t) = ∫_{t−σ}^t y, which characterises W_σ. The least solution is at the same time a feasible hedge for *every* finite schedule, which gives a bound that does not depend on n.
+**Idea.** For equal quotes the cheapest semi-static hedge has call weights w_i. Such a hedge holds fixed amounts of F and of the European calls, and after exercise it also trades F (see the remark at the end of Section 3). The partial sums T_i = w_i+…+w_n satisfy a system of inequalities indexed by pairs of strikes. For fixed σ = 1−s ∈ (0,1), when the strikes fill the interval [p,1], this system becomes (1.2) below, and it has a least nonincreasing solution Q: [p,1] → [0,∞). By Lemmas 2 and 3, Q is the restriction to [p,1] of the quantile function q_σ(x) = min{t ≥ 0 : y(t) ≤ x} of the tail y(t) = P(W_σ > t). By Lemma 1, this tail is the only locally bounded function that equals 1 on (−∞,0) and satisfies the renewal equation y(t) = ∫_{t−σ}^t y for t ≥ 0. In general Q is not injective, so it has no inverse function: it vanishes at every x ∈ [p,1] with x ≥ σ. The least solution is at the same time a feasible hedge for *every* finite schedule, which gives a bound that does not depend on n.
 
 ---
 
