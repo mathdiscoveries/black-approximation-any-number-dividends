@@ -137,7 +137,7 @@ theorem exists_market_of_le_strike {n : ℕ} {k : Fin (n + 1) → ℝ} (hk : Str
     have h3 := hC0.ne'
     field_simp
     norm_num
-  obtain ⟨Ω, _, μ, M, hE, hA⟩ := exists_ladder_market.{u} hdata hpos hz
+  obtain ⟨Ω, _, _, _, μ, M, hE, hA⟩ := exists_ladder_market.{u} hdata hpos hz
   refine ⟨Ω, _, μ, M, F₀ / C, div_pos hF hC0, fun i => ?_, ?_⟩
   · rw [hE, Fintype.sum_option]
     induction i using Fin.lastCases with

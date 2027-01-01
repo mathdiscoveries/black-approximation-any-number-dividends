@@ -106,7 +106,7 @@ theorem le_worstRatio (hΔK : Δ < K) (hS : K < S) (hD : IsSchedule Δ D) {V : �
       ring
     rw [hBeq] at hA hE
     have hblack : M.black (strike K D) = S - K :=
-      le_antisymm (ciSup_le hE) (sub_le_black M hD)
+      le_antisymm (ciSup_le fun i => (hE i).le) (sub_le_black M hD)
     refine le_trans ?_ ((isLUB_worstRatio.{u} hΔK hS hD).1 ⟨Ω, _, μ, M, hblack ▸ hB, rfl⟩)
     rw [hblack, le_div_iff₀ hB]
     linarith

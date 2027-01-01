@@ -89,8 +89,8 @@ theorem waitTail_zero {σ : ℝ} (hσ : σ ∈ Set.Ico (0 : ℝ) 1) : waitTail �
     ENNReal.toReal_ofReal (by linarith)]
   ring
 
-/-- A tail of a probability law on the line reaches every positive level, and does so at a least
-nonnegative point. -/
+/-- For a probability law on the line and every positive level, there is a least nonnegative point at which the tail is
+at most that level. The tail need not take the level as a value. -/
 theorem isLeast_tail (π : Measure ℝ) [IsProbabilityMeasure π] {x : ℝ} (hx : 0 < x) :
     IsLeast {t | 0 ≤ t ∧ π.real (Set.Ioi t) ≤ x} (sInf {t | 0 ≤ t ∧ π.real (Set.Ioi t) ≤ x}) := by
   have htail : ∀ t, π.real (Set.Ioi t) = 1 - ProbabilityTheory.cdf π t := fun t => by

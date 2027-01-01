@@ -66,6 +66,7 @@
  Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.IsHedge.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.IsHedge.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AmericanCallSharpCeilingBlackQuotes.IsHedge.isSuperhedge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.IsHedge.s_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.IsHedge.w_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.Ladder.Data.F_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -104,7 +105,13 @@
 'AmericanCallSharpCeilingBlackQuotes.Market.american_le_of_hedge' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'AmericanCallSharpCeilingBlackQuotes.Market.american_le_superhedge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.Market.black_le_american' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AmericanCallSharpCeilingBlackQuotes.Market.equal_quotes_bounds' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.Market.european_le_american' depends on axioms: [propext,
@@ -119,11 +126,17 @@
  Classical.choice,
  Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.Market.integral_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AmericanCallSharpCeilingBlackQuotes.Market.integral_mul_sub_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.Market.isExerciseRule_const' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.Market.isLUB_american' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.Market.martingale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AmericanCallSharpCeilingBlackQuotes.Market.measurable_holding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.Market.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.Market.payoff_le_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.Market.payoff_le_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -352,11 +365,16 @@
 'AmericanCallSharpCeilingBlackQuotes.erlangSum_of_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.erlangSum_succ_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.erlangTerm_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AmericanCallSharpCeilingBlackQuotes.exists_absorption' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.exists_area_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.exists_bracket_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.exists_bracket_lt_root' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.exists_bracket_min' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.exists_cheaper_hedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AmericanCallSharpCeilingBlackQuotes.exists_cheapest_hedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AmericanCallSharpCeilingBlackQuotes.exists_cheapest_superhedge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.exists_continuous_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.exists_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.exists_dual_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -365,10 +383,14 @@
 'AmericanCallSharpCeilingBlackQuotes.exists_market_of_le_strike' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'AmericanCallSharpCeilingBlackQuotes.exists_market_of_quotes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AmericanCallSharpCeilingBlackQuotes.exists_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.exists_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.exists_root' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.exists_times' depends on axioms: [propext, Classical.choice, Quot.sound]
-'AmericanCallSharpCeilingBlackQuotes.exists_truncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AmericanCallSharpCeilingBlackQuotes.exists_untraded_shortfall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.expMeasure_Ici' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.expShift_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.expShift_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -459,6 +481,7 @@
 'AmericanCallSharpCeilingBlackQuotes.nextWait_Iic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.nextWait_waitingLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.normalized_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AmericanCallSharpCeilingBlackQuotes.not_isSuperhedge_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.numerical_values' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.one_add_log_le_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.one_le_of_mem_ratioSet' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -506,7 +529,10 @@
 'AmericanCallSharpCeilingBlackQuotes.sumTail_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.sumTail_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.sumTail_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AmericanCallSharpCeilingBlackQuotes.sum_allCalls' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.sum_quantileWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AmericanCallSharpCeilingBlackQuotes.sum_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AmericanCallSharpCeilingBlackQuotes.superhedge_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.tailSum_castSucc' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.tailSum_last' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.tailSum_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -514,6 +540,7 @@
 'AmericanCallSharpCeilingBlackQuotes.tailSum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.taylor_le_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.uniform_black_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AmericanCallSharpCeilingBlackQuotes.untraded_example' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.waitQuantile_antitoneOn' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.waitQuantile_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AmericanCallSharpCeilingBlackQuotes.waitQuantile_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]

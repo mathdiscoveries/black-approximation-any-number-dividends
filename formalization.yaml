@@ -68,8 +68,8 @@ sources:
     10.1007/s00780-016-0314-2. Linear programming duality for the highest American price that is consistent with given
     European call prices. We adapt its semi-static hedges and their linear programming dual. american_le_hedge bounds
     the American price by the cost of such a position with explicit weights, and exists_dual_weights and
-    exists_market_of_cost are the dual side for our problem. Lean proves the inequality between prices and not the
-    trades after exercise. Read in part.
+    exists_market_of_cost are the dual side for our problem. american_le_hedge is an inequality
+    between prices, and IsHedge.isSuperhedge adds the trades after exercise. Read in part.
 - title: Bounds on the American option
   authors:
   - Anthony Neuberger
@@ -80,8 +80,9 @@ sources:
   author_endorsement: not-contacted
   note: Theorem 2.2 states that the highest feasible price equals the cost of the cheapest dominating portfolio, for
     given European prices. We adapt this method. american_le_hedge bounds the American price by the cost of a position
-    with explicit weights, and exists_dual_weights and exists_market_of_cost are the dual side for our problem. Lean
-    proves the inequality between prices and not the trades after exercise. Read in part.
+    with explicit weights, and exists_dual_weights and exists_market_of_cost are the dual side for our problem.
+    american_le_hedge is an inequality between prices, and IsHedge.isSuperhedge adds the trades after exercise. Read in
+    part.
 - title: Robust pricing–hedging duality for American options in discrete time financial markets
   authors:
   - Anna Aksamit
@@ -96,8 +97,8 @@ sources:
   note: General duality between prices and hedges for American options. The written proof credits semi-static
     superhedging and its dual to this work together with the two works above, and we adapt that method. american_le_hedge
     bounds the American price by the cost of a position with explicit weights, and exists_dual_weights and
-    exists_market_of_cost are the dual side for our problem. Lean proves the inequality between prices and not the
-    trades after exercise.
+    exists_market_of_cost are the dual side for our problem. american_le_hedge is an inequality
+    between prices, and IsHedge.isSuperhedge adds the trades after exercise.
 - title: Model-independent upper bounds for the prices of Bermudan options with convex payoffs
   authors:
   - David Hobson
@@ -314,12 +315,12 @@ automation:
     The human author, Tyler B. Hughes, built and operated the automated workflow and oversees release decisions.
     AI systems handled mathematical discovery and the written proof, the checking of the formal statements and the
     Lean 4 formalization. The exact model that did the mathematical discovery is not recorded in
-    this package. The Lean 4 kernel checks the library proofs, and Verify.lean reports the axioms of 342 listed declarations
+    this package. The Lean 4 kernel checks the library proofs, and Verify.lean reports the axioms of 357 listed declarations
     of the library. Challenge.lean holds separate placeholders for the comparison.
 fidelity:
   divergences: No statement is weakened. The Lean proof replaces some steps of the written proof, among them Gronwall's
-    lemma, the joint continuity and the convexity of the bracket, Helly's theorem in the limit of many small dividends,
-    and the backward recursion that absorbs slack. The stationary law of the queue, which the written proof quotes,
+    lemma, the joint continuity and the convexity of the bracket, and Helly's theorem in the limit of many small
+    dividends. The stationary law of the queue, which the written proof quotes,
     is proved. sources/lean-proof.md lists every step.
 review:
   status: unchecked

@@ -20,9 +20,9 @@ Names below have the prefix `AmericanCallSharpCeilingBlackQuotes.`. Files lie in
 
 7. **Lemma 5.** The text uses optional sampling and conditional Jensen at the time τ. The Lean proof splits the expectation over the events {τ = i} and compares calls at two fixed dates on each of these events (`Market.setIntegral_call_le`).
 
-8. **Proposition 7.** The function τ(s) and the equality R = 1 + min[as + τ(s)] are not stated. Lean proves the two halves: every hedge with s ≤ 1 bounds the worst ratio from above (`worstRatio_le_of_hedge`), and every common lower bound for the costs of all hedges bounds it from below (`le_worstRatio`). Duality is proved from Farkas' lemma.
+8. **Proposition 7.** The function τ(s) and the equality R = 1 + min[as + τ(s)] are not stated. Lean proves the two halves: every hedge with s ≤ 1 bounds the worst ratio from above (`worstRatio_le_of_hedge`), and every common lower bound for the costs of all hedges bounds it from below (`le_worstRatio`). Duality is proved from Farkas' lemma. The text shows at the start of Section 3 that τ(s) is finite, attained, given by a dual program over a fixed polytope, convex, continuous and nonincreasing on [0,1]. Lean proves none of this about τ. It treats s and the weights w together: `exists_dual_weights` is the duality for the joint program, and `exists_cheapest_hedge` states that αs + Σw_l has a minimum over all hedges, for α > 0 and positive strikes, and that it is reached with s ≤ 1.
 
-9. **Absorbing slack.** The text changes the paths backwards, date by date, until each mean equals u_i. The Lean proof changes them only so far that no mean exceeds 1/F_0, with one mixture at a single date (`exists_truncation`). The quotes are then at most B, and Black's approximation is still B.
+9. **The markets of Proposition 7.** The text constructs them with all quotes equal to B = F_0 − K_1, and the remark at the end of Section 3 says that the same steps work for quotes b. Lean constructs them once, for every b with 0 < b < F_0 and b ≥ F_0 − K_1 (`exists_market_of_quotes`), and takes b = B for Proposition 7 (`exists_market_of_cost`).
 
 10. **Many small dividends.** The text proves Proposition 8 with Helly's theorem and then Theorem 1(3) with a compactness argument in s. The Lean proof applies Lemma 3 to a single schedule, with the service time 1 − s − δ/p, where δ bounds the gaps between strikes. The result is an explicit error: the worst ratio is at least M − a(max_i D_i)/(K − Δ) (`sharpConst_sub_le_worstRatio`). Proposition 8 itself is not stated.
 
@@ -63,18 +63,28 @@ Names below have the prefix `AmericanCallSharpCeilingBlackQuotes.`. Files lie in
 | Theorem 3 | `american_le_hedge` | `Hedge.lean` | Same. |
 | (2.1) | `Market.american_le_of_hedge`, `Market.american_le_bracket` | `Hedge.lean` | Same. Equal strikes are allowed. |
 | Theorem 1(2) | `american_le_sharpConst`, `american_le_sharpConst_mul_black` | `Worst.lean` | Same. |
+| Section 3, the properties of τ(s) | `exists_cheapest_hedge`, `exists_dual_weights` | `SemiStatic.lean`, `Primal.lean` | Replaced: see point 8. |
 | Proposition 7, "≤" | `worstRatio_le_of_hedge` | `Worst.lean` | Same computation, for one hedge: see point 8. |
 | Ladder markets | `Ladder.market`, with `Ladder.sum_event`, `Ladder.info_mono` | `Ladder.lean` | Same market. Its states are "type t, alive for the last time at date d" and "never alive". |
 | (3.1), the quotes | `Ladder.market_european` | `Ladder.lean` | Same. |
 | (3.1), the American price | `Ladder.le_market_american` | `Ladder.lean` | Lean proves less: for each choice of one exercise date per type, the American price is at least the value of that rule. |
 | Duality and (3.2) | `farkas`, `exists_dual`, `exists_dual_weights` | `Duality.lean`, `Primal.lean` | Same content, for a common lower bound V of all costs in place of the minimum: see point 8. The step "replace s > 1 by s = 1" is not needed, because `IsHedge` allows every s ≥ 0. |
-| Proposition 7, the types | `pairLadder`, `exists_market_of_cost` | `Primal.lean` | Same types. Types of weight zero are kept. |
-| Proposition 7, absorbing slack | `exists_truncation` | `Primal.lean` | Replaced: see point 9. |
-| Proposition 7, "≥" | `exists_market_of_cost`, `le_worstRatio` | `Primal.lean`, `Worst.lean` | Same, apart from point 9. |
-| (3.3) | `exists_market_of_cost` | `Primal.lean` | Lean states that every quote is at most B. |
+| Proposition 7, the types | `pairLadder`, `exists_market_of_quotes` | `Primal.lean` | Same types. Types of weight zero are kept. |
+| Proposition 7, absorbing slack | `exists_absorption`, with `exists_mixture` | `Primal.lean` | Same. |
+| Proposition 7, "≥" | `exists_market_of_quotes`, `exists_market_of_cost`, `le_worstRatio` | `Primal.lean`, `Worst.lean` | Same construction, for a common lower bound V of the costs of all hedges: see points 8 and 9. |
+| (3.3) | `exists_market_of_cost`, from `exists_market_of_quotes` | `Primal.lean` | Replaced. Lean does not state (3.3), and this theorem does not mention the worst ratio R. Let 0 < K_1 < … < K_N, B = F_0 − K_1 > 0 and a = K_1/B. Lean proves, for every common lower bound V of the costs as + Σw_l of all hedges and every ε in (0,1), that some market has all quotes equal to B and an American price of at least (1−ε)(1+V)B. For a schedule with S > K, B is S − K. This is enough for Theorem 4, the one place where the text uses (3.3): see point 13. |
 | Theorem 1(1), A ≤ (n+1)𝔹 | `Market.payoff_le_sum`, `Market.american_le_mul_black` | `Prices.lean` | Same. |
 | Theorem 1(1), the market | `skipLadder`, `exists_market_of_le_strike` | `LowStock.lean` | Same idea: see point 11. |
 | Theorem 1(1) | `worstRatio_of_le_strike` | `LowStock.lean` | Same. |
+| Remark at the end of Section 3, what a semi-static superhedge is | `IsSuperhedge`, a definition | `SemiStatic.lean` | Same. The amounts may be negative. |
+| The same remark, Lemma 5 gives a superhedge | `IsHedge.isSuperhedge`, with `sum_steps` and `IsHedge.covers` | `SemiStatic.lean`, `Hedge.lean` | Same trades. |
+| The same remark, the trades after exercise are needed in general | `exists_untraded_shortfall` | `SemiStatic.lean` | Same, for s = 1 and w = 0. |
+| The same remark, F_0 − K_1 ≤ b < F_0 | `Market.equal_quotes_bounds` | `SemiStatic.lean` | Same. |
+| The same remark, the cost at equal quotes and its minimum | `superhedge_cost`, `exists_cheapest_hedge` | `SemiStatic.lean` | Same, with the minimum over s and w together: see point 8. |
+| The same remark, ladder markets with all quotes equal to b | `exists_market_of_quotes` | `Primal.lean` | Same: see point 9. |
+| The same remark, trading F has mean gain 0 | `Market.integral_mul_sub_eq_zero`, `Market.measurable_holding` | `SemiStatic.lean` | Same, for markets on a finite sample space. |
+| The same remark, a superhedge costs at least the American price | `Market.american_le_superhedge` | `SemiStatic.lean` | Same, for markets on a finite sample space. |
+| The same remark, for equal quotes the cheapest superhedge has this form | `exists_cheapest_superhedge` | `SemiStatic.lean` | Same. |
 | Proposition 8 | `sInf_bracket_le_cost` | `Limit.lean` | Replaced: see point 10. |
 | Corollary 9 | none | | Not formalized. It is not needed: see point 6. |
 | Theorem 1(3) | `sharpConst_sub_le_worstRatio`, `worstRatio_tendsto_sharpConst` | `Worst.lean` | Replaced: see point 10. |
@@ -98,7 +108,8 @@ Names below have the prefix `AmericanCallSharpCeilingBlackQuotes.`. Files lie in
 | Section 7, S = 105 and D = (5, 5) | `sharpConst_105`, `log_bounds`, `worstRatio_five_five` | `Numerics.lean` | Same hedge. The lower bound combines two constraints of (H), with the multipliers of the text. |
 | Section 7, S ≥ 109 | `numerical_values`, from `worstRatio_dichotomy` | `Numerics.lean` | Same. |
 | Section 7, the separate program | none | | Not formalized. It is not used in the proof. |
-| Closing remark, that the position of Lemma 5 covers the payoff on every path once F is traded after exercise | none | | Not formalized. No claim uses it. Lemma 5 and Theorem 3 are inequalities between prices. The inequality φ_i(x) ≥ (x−K_i)^+ that the remark quotes is `IsHedge.covers`. |
+| Closing remark, that the position of Lemma 5 covers the payoff on every path once F is traded after exercise | `IsHedge.isSuperhedge` | `SemiStatic.lean` | Same. No claim uses it. Lemma 5 and Theorem 3 are inequalities between prices. The inequality φ_i(x) ≥ (x−K_i)^+ that the remark quotes is `IsHedge.covers`. |
+| Closing remark, the example with the path (95, 0, 0) | `untraded_example` | `SemiStatic.lean` | Same. |
 
 ## Parts of `target.md` outside `proof.md`
 

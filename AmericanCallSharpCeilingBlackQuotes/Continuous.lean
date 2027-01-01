@@ -576,7 +576,7 @@ theorem exists_continuous_ratio {K S Δ T : ℝ} {k : ℝ → ℝ} (hΔ : 0 < Δ
     ring
   have hblack : (embed M t ht0).black k = S - K := by
     have hle := embed_european_le M hT hk ht ht0 (b := S - K) hmax.le
-      fun i => (hE i).trans (by linarith [hlow 0])
+      fun i => (hE i).le.trans (by linarith [hlow 0])
     have : Nonempty (Set.Icc (0 : ℝ) T) := ⟨⟨0, le_rfl, hT.le⟩⟩
     refine le_antisymm (ciSup_le hle) ?_
     rw [← hmax, ← (embed M t ht0).european_zero hT hk]

@@ -10,7 +10,7 @@ public import AmericanCallSharpCeilingBlackQuotes
 /-!
 # Axioms of the listed declarations
 
-Prints the axioms of the 342 declarations listed below. They are 322 theorems and instances, the
+Prints the axioms of the 357 declarations listed below. They are 337 theorems and instances, the
 witnesses and tests included, and 20 fields of structures that state a property. Equation lemmas
 that Lean generates for definitions, such as `geometricLaw.eq_1`, are not listed.
 -/
@@ -41,6 +41,7 @@ that Lean generates for definitions, such as `geometricLaw.eq_1`, are not listed
 #print axioms AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.trivial_init
 #print axioms AmericanCallSharpCeilingBlackQuotes.IsHedge.cover
 #print axioms AmericanCallSharpCeilingBlackQuotes.IsHedge.covers
+#print axioms AmericanCallSharpCeilingBlackQuotes.IsHedge.isSuperhedge
 #print axioms AmericanCallSharpCeilingBlackQuotes.IsHedge.s_nonneg
 #print axioms AmericanCallSharpCeilingBlackQuotes.IsHedge.w_nonneg
 #print axioms AmericanCallSharpCeilingBlackQuotes.Ladder.Data.F_pos
@@ -69,16 +70,20 @@ that Lean generates for definitions, such as `geometricLaw.eq_1`, are not listed
 #print axioms AmericanCallSharpCeilingBlackQuotes.Market.american_le_cost
 #print axioms AmericanCallSharpCeilingBlackQuotes.Market.american_le_mul_black
 #print axioms AmericanCallSharpCeilingBlackQuotes.Market.american_le_of_hedge
+#print axioms AmericanCallSharpCeilingBlackQuotes.Market.american_le_superhedge
 #print axioms AmericanCallSharpCeilingBlackQuotes.Market.black_le_american
+#print axioms AmericanCallSharpCeilingBlackQuotes.Market.equal_quotes_bounds
 #print axioms AmericanCallSharpCeilingBlackQuotes.Market.european_le_american
 #print axioms AmericanCallSharpCeilingBlackQuotes.Market.european_le_black
 #print axioms AmericanCallSharpCeilingBlackQuotes.Market.european_nonneg
 #print axioms AmericanCallSharpCeilingBlackQuotes.Market.integrable_call
 #print axioms AmericanCallSharpCeilingBlackQuotes.Market.integrable_payoff
 #print axioms AmericanCallSharpCeilingBlackQuotes.Market.integral_eq
+#print axioms AmericanCallSharpCeilingBlackQuotes.Market.integral_mul_sub_eq_zero
 #print axioms AmericanCallSharpCeilingBlackQuotes.Market.isExerciseRule_const
 #print axioms AmericanCallSharpCeilingBlackQuotes.Market.isLUB_american
 #print axioms AmericanCallSharpCeilingBlackQuotes.Market.martingale
+#print axioms AmericanCallSharpCeilingBlackQuotes.Market.measurable_holding
 #print axioms AmericanCallSharpCeilingBlackQuotes.Market.nonneg
 #print axioms AmericanCallSharpCeilingBlackQuotes.Market.payoff_le_cost
 #print axioms AmericanCallSharpCeilingBlackQuotes.Market.payoff_le_sum
@@ -199,21 +204,26 @@ that Lean generates for definitions, such as `geometricLaw.eq_1`, are not listed
 #print axioms AmericanCallSharpCeilingBlackQuotes.erlangSum_of_neg
 #print axioms AmericanCallSharpCeilingBlackQuotes.erlangSum_succ_eq
 #print axioms AmericanCallSharpCeilingBlackQuotes.erlangTerm_continuous
+#print axioms AmericanCallSharpCeilingBlackQuotes.exists_absorption
 #print axioms AmericanCallSharpCeilingBlackQuotes.exists_area_eq
 #print axioms AmericanCallSharpCeilingBlackQuotes.exists_bracket_lt
 #print axioms AmericanCallSharpCeilingBlackQuotes.exists_bracket_lt_root
 #print axioms AmericanCallSharpCeilingBlackQuotes.exists_bracket_min
 #print axioms AmericanCallSharpCeilingBlackQuotes.exists_cheaper_hedge
+#print axioms AmericanCallSharpCeilingBlackQuotes.exists_cheapest_hedge
+#print axioms AmericanCallSharpCeilingBlackQuotes.exists_cheapest_superhedge
 #print axioms AmericanCallSharpCeilingBlackQuotes.exists_continuous_ratio
 #print axioms AmericanCallSharpCeilingBlackQuotes.exists_dual
 #print axioms AmericanCallSharpCeilingBlackQuotes.exists_dual_weights
 #print axioms AmericanCallSharpCeilingBlackQuotes.exists_ladder_market
 #print axioms AmericanCallSharpCeilingBlackQuotes.exists_market_of_cost
 #print axioms AmericanCallSharpCeilingBlackQuotes.exists_market_of_le_strike
+#print axioms AmericanCallSharpCeilingBlackQuotes.exists_market_of_quotes
+#print axioms AmericanCallSharpCeilingBlackQuotes.exists_mixture
 #print axioms AmericanCallSharpCeilingBlackQuotes.exists_rate
 #print axioms AmericanCallSharpCeilingBlackQuotes.exists_root
 #print axioms AmericanCallSharpCeilingBlackQuotes.exists_times
-#print axioms AmericanCallSharpCeilingBlackQuotes.exists_truncation
+#print axioms AmericanCallSharpCeilingBlackQuotes.exists_untraded_shortfall
 #print axioms AmericanCallSharpCeilingBlackQuotes.expMeasure_Ici
 #print axioms AmericanCallSharpCeilingBlackQuotes.expShift_le_one
 #print axioms AmericanCallSharpCeilingBlackQuotes.expShift_mono
@@ -274,6 +284,7 @@ that Lean generates for definitions, such as `geometricLaw.eq_1`, are not listed
 #print axioms AmericanCallSharpCeilingBlackQuotes.nextWait_Iic
 #print axioms AmericanCallSharpCeilingBlackQuotes.nextWait_waitingLaw
 #print axioms AmericanCallSharpCeilingBlackQuotes.normalized_mem
+#print axioms AmericanCallSharpCeilingBlackQuotes.not_isSuperhedge_zero
 #print axioms AmericanCallSharpCeilingBlackQuotes.numerical_values
 #print axioms AmericanCallSharpCeilingBlackQuotes.one_add_log_le_bracket
 #print axioms AmericanCallSharpCeilingBlackQuotes.one_le_of_mem_ratioSet
@@ -315,7 +326,10 @@ that Lean generates for definitions, such as `geometricLaw.eq_1`, are not listed
 #print axioms AmericanCallSharpCeilingBlackQuotes.sumTail_antitone
 #print axioms AmericanCallSharpCeilingBlackQuotes.sumTail_succ
 #print axioms AmericanCallSharpCeilingBlackQuotes.sumTail_zero
+#print axioms AmericanCallSharpCeilingBlackQuotes.sum_allCalls
 #print axioms AmericanCallSharpCeilingBlackQuotes.sum_quantileWeight
+#print axioms AmericanCallSharpCeilingBlackQuotes.sum_steps
+#print axioms AmericanCallSharpCeilingBlackQuotes.superhedge_cost
 #print axioms AmericanCallSharpCeilingBlackQuotes.tailSum_castSucc
 #print axioms AmericanCallSharpCeilingBlackQuotes.tailSum_last
 #print axioms AmericanCallSharpCeilingBlackQuotes.tailSum_nonneg
@@ -323,6 +337,7 @@ that Lean generates for definitions, such as `geometricLaw.eq_1`, are not listed
 #print axioms AmericanCallSharpCeilingBlackQuotes.tailSum_zero
 #print axioms AmericanCallSharpCeilingBlackQuotes.taylor_le_exp
 #print axioms AmericanCallSharpCeilingBlackQuotes.uniform_black_constant
+#print axioms AmericanCallSharpCeilingBlackQuotes.untraded_example
 #print axioms AmericanCallSharpCeilingBlackQuotes.waitQuantile_antitoneOn
 #print axioms AmericanCallSharpCeilingBlackQuotes.waitQuantile_eq_zero
 #print axioms AmericanCallSharpCeilingBlackQuotes.waitQuantile_isLeast

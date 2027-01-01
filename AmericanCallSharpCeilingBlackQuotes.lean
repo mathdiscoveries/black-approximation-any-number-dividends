@@ -7,3 +7,4 @@ module
 
 public import AmericanCallSharpCeilingBlackQuotes.Main
 public import AmericanCallSharpCeilingBlackQuotes.Sanity
+public import AmericanCallSharpCeilingBlackQuotes.SemiStatic

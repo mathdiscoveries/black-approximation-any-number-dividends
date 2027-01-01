@@ -334,12 +334,13 @@ end Ladder
 
 universe u
 
-/-- Ladder markets in every universe, with the European prices (3.1). The American price is at least
-the value in (3.1) for each choice of one exercise date per type. -/
+/-- Ladder markets in every universe, on a finite sample space, with the European prices (3.1). The
+American price is at least the value in (3.1) for each choice of one exercise date per type. -/
 theorem exists_ladder_market {ι : Type} [Fintype ι] {n : ℕ} {F₀ : ℝ} {q : ι → ℝ}
     {z : ι → Fin (n + 1) → ℝ} (h : Ladder.Data F₀ q z) {k : Fin (n + 1) → ℝ} (hk : ∀ i, 0 < k i)
     (hz : ∀ t i, k i * z t i ≤ 1) :
-    ∃ (Ω : Type u) (_ : MeasurableSpace Ω) (μ : Measure Ω) (M : Market.{u} μ n F₀),
+    ∃ (Ω : Type u) (_ : MeasurableSpace Ω) (_ : Finite Ω) (_ : MeasurableSingletonClass Ω)
+      (μ : Measure Ω) (M : Market.{u} μ n F₀),
       (∀ i, M.european k i = F₀ * ∑ t, q t * (1 - k i * z t i)) ∧
       ∀ e : ι → Fin (n + 1), F₀ * ∑ t, q t * (1 - k (e t) * z t (e t)) ≤ M.american k := by
   have hsum : ∀ f : ι → ℝ, ∑ t : ULift.{u} ι, f t.down = ∑ t, f t := fun f =>
@@ -348,7 +349,8 @@ theorem exists_ladder_market {ι : Type} [Fintype ι] {n : ℕ} {F₀ : ℝ} {q 
     ⟨h.F_pos, fun t => h.q_nonneg _, (hsum q).trans h.q_sum, fun t => h.anti _, fun t => h.pos _, by
       rw [hsum fun t => q t * z t 0]
       exact h.start⟩
-  refine ⟨_, _, _, Ladder.market h', fun i => ?_, fun e => ?_⟩
+  refine ⟨Ladder.Space (ULift.{u} ι) n, inferInstance, inferInstance, inferInstance, _,
+    Ladder.market h', fun i => ?_, fun e => ?_⟩
   · rw [Ladder.market_european h' hk (fun t => hz _) i, hsum fun t => q t * (1 - k i * z t i)]
   · have := Ladder.le_market_american h' hk (fun t => hz _) fun t => e t.down
     rwa [hsum fun t => q t * (1 - k (e t) * z t (e t))] at this

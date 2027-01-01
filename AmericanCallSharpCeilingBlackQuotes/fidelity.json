@@ -1,626 +1,652 @@
 {
   "schema_version": 2,
   "discipline": "econ-finance",
-  "sources_sha256": "6b0b8321bee0fb70a7f5cd7af2486a654464b92c9d49ce36a4c2b1f66752d8c8",
+  "sources_sha256": "3145acf858d63801b988e27674dac4be316f18ca3ed548223b09375864714a0d",
   "verdict": "PASS",
   "blocking_reds": 0,
   "scope": {
-    "axiom_reports": 342,
-    "specification_definitions": 28,
+    "axiom_reports": 357,
     "compared_theorems": 16,
-    "supporting": 326,
-    "note": "AmericanCallSharpCeilingBlackQuotes/Verify.lean queries #print axioms on 342 declarations (16 compared theorems, 77 Sanity witness and definition-test theorems, and 249 supporting proof theorems, Prop-valued structure projections, and instances), all depending solely on propext, Classical.choice, and Quot.sound. Value-level def, structure, and abbrev declarations—including the 28 public specification definitions and structures in Challenge.lean/Defs.lean (checked as 35 comparator items including constructors and projections) and proof-internal helper definitions such as bracket, pairLadder, skipLadder, Ladder.market, erlangTerm, and tailSum—lack standalone #print axioms queries and are checked transitively through the theorems that reference them."
+    "supporting": 341,
+    "note": "AmericanCallSharpCeilingBlackQuotes/Verify.lean runs #print axioms on 357 declarations: the 16 library theorems that prove the statements compared in Challenge.lean and 341 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit. A declaration without a query of its own is covered only through the queried declarations that depend on it. Every compared theorem has its own query."
   },
   "claims": [
     {
       "id": "C1",
-      "is_main": true,
-      "informal_statement": "If S ≤ K, then R(D_1,…,D_n) = n + 1 for every schedule. So no bound independent of n exists.",
+      "informal_statement": "If S ≤ K, then R(D_1,…,D_n) = n + 1 for every schedule. So no bound independent of\nn exists.",
       "lean_theorem": "AmericanCallSharpCeilingBlackQuotes.worstRatio_of_le_strike",
       "lean_statement_sha256": "41efb5a7c6a63bb69ab511761575bde92490d30b93ed5aac2b1c7386742c6dcb",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": true,
       "witness_coverage": "required",
-      "nonvacuous_witness": "AmericanCallSharpCeilingBlackQuotes.Sanity.worstRatio_of_le_strike_nonvacuous"
+      "nonvacuous_witness": "AmericanCallSharpCeilingBlackQuotes.Sanity.worstRatio_of_le_strike_nonvacuous",
+      "justification": "AmericanCallSharpCeilingBlackQuotes.worstRatio_of_le_strike assumes 0 < Δ < K and Δ < S ≤ K, the standing conditions of the setting. For every schedule it gives n + 1 as the least upper bound of AmericanCallSharpCeilingBlackQuotes.ratioSet and as the value of AmericanCallSharpCeilingBlackQuotes.worstRatio. The second sentence is the unboundedness of AmericanCallSharpCeilingBlackQuotes.allRatios."
     },
     {
       "id": "C2",
-      "is_main": true,
-      "informal_statement": "If S > K, then for every n and every schedule with total Δ, A ≤ M·𝔹 in every market.",
+      "informal_statement": "If S > K, then for every n and every schedule with total Δ, A ≤ M·𝔹 in every\nmarket.",
       "lean_theorem": "AmericanCallSharpCeilingBlackQuotes.american_le_sharpConst_mul_black",
       "lean_statement_sha256": "8787a22f964bebe9e096f5298e37d2670d7121183d1875b870a1cdb5360ace5b",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": true,
       "witness_coverage": "required",
-      "nonvacuous_witness": "AmericanCallSharpCeilingBlackQuotes.Sanity.american_le_sharpConst_mul_black_nonvacuous"
+      "nonvacuous_witness": "AmericanCallSharpCeilingBlackQuotes.Sanity.american_le_sharpConst_mul_black_nonvacuous",
+      "justification": "AmericanCallSharpCeilingBlackQuotes.american_le_sharpConst_mul_black quantifies over every n, every schedule with total Δ and every market started at S - Δ, and proves A ≤ M·𝔹. It also proves 𝔹 > 0 in every such market and that AmericanCallSharpCeilingBlackQuotes.worstRatio is a genuine least upper bound, so nothing is excluded by the condition 𝔹 > 0."
     },
     {
       "id": "C3",
-      "is_main": true,
-      "informal_statement": "If S > K, then R(D_1,…,D_n) → M along every sequence of schedules with total Δ and max_i D_i → 0. Hence M is the supremum of A/𝔹 over all numbers of dividends, all schedules with total Δ and all markets.",
+      "informal_statement": "If S > K, then R(D_1,…,D_n) → M along every sequence of schedules with total Δ and\nmax_i D_i → 0. Hence M is the supremum of A/𝔹 over all numbers of dividends, all schedules with total Δ\nand all markets.",
       "lean_theorem": "AmericanCallSharpCeilingBlackQuotes.worstRatio_tendsto_sharpConst",
       "lean_statement_sha256": "28b54816974192252a2d805828497d3abf279b2e51fa77b637f2b3a4bd15260d",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": true,
       "witness_coverage": "required",
-      "nonvacuous_witness": "AmericanCallSharpCeilingBlackQuotes.Sanity.worstRatio_tendsto_sharpConst_nonvacuous"
+      "nonvacuous_witness": "AmericanCallSharpCeilingBlackQuotes.Sanity.worstRatio_tendsto_sharpConst_nonvacuous",
+      "justification": "AmericanCallSharpCeilingBlackQuotes.worstRatio_tendsto_sharpConst takes an arbitrary sequence of schedules with total Δ, whose lengths may vary, and largest dividend tending to 0, and proves that AmericanCallSharpCeilingBlackQuotes.worstRatio tends to AmericanCallSharpCeilingBlackQuotes.sharpConst. The second sentence is the statement that AmericanCallSharpCeilingBlackQuotes.sharpConst is the least upper bound of AmericanCallSharpCeilingBlackQuotes.allRatios."
     },
     {
       "id": "C4",
-      "is_main": true,
-      "informal_statement": "Let S > K. If λ ≤ 1, then R(D_1,…,D_n) = M = 1 + λ for every n and every schedule with total Δ. If λ > 1, then R(D_1,…,D_n) < M for every n and every schedule with total Δ.",
+      "informal_statement": "Let S > K. If λ ≤ 1, then R(D_1,…,D_n) = M = 1 + λ for every n and every schedule\nwith total Δ. If λ > 1, then R(D_1,…,D_n) < M for every n and every schedule with total Δ.",
       "lean_theorem": "AmericanCallSharpCeilingBlackQuotes.worstRatio_dichotomy",
       "lean_statement_sha256": "9de757d742fe26c1be37e968f1f4edba2c6b448e37db3c678054079060efc9ad",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": true,
       "witness_coverage": "required",
-      "nonvacuous_witness": "AmericanCallSharpCeilingBlackQuotes.Sanity.worstRatio_dichotomy_nonvacuous"
+      "nonvacuous_witness": "AmericanCallSharpCeilingBlackQuotes.Sanity.worstRatio_dichotomy_nonvacuous",
+      "justification": "AmericanCallSharpCeilingBlackQuotes.worstRatio_dichotomy states both cases for every n and every schedule: R = M = 1 + λ when λ ≤ 1, and the strict inequality R < M when λ > 1. That AmericanCallSharpCeilingBlackQuotes.worstRatio is a genuine supremum here is part of AmericanCallSharpCeilingBlackQuotes.american_le_sharpConst_mul_black."
     },
     {
       "id": "C5",
-      "is_main": true,
       "informal_statement": "If λ ≥ 1 and ln λ ≤ 1 − 1/a (that is, ln λ ≤ 1 − (S−K)/(K−Δ)), then M = 2 + ln λ.",
       "lean_theorem": "AmericanCallSharpCeilingBlackQuotes.sharpConst_eq_two_add_log",
       "lean_statement_sha256": "c45fb28ea0f8453b3fae6dc8e4d5ca193cfd1dfeccef31f9d9f151d711ffc808",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": true,
       "witness_coverage": "required",
-      "nonvacuous_witness": "AmericanCallSharpCeilingBlackQuotes.Sanity.sharpConst_eq_two_add_log_nonvacuous"
+      "nonvacuous_witness": "AmericanCallSharpCeilingBlackQuotes.Sanity.sharpConst_eq_two_add_log_nonvacuous",
+      "justification": "AmericanCallSharpCeilingBlackQuotes.sharpConst_eq_two_add_log assumes S > K, λ ≥ 1 and ln λ ≤ 1 - (S-K)/(K-Δ), which is the second form of the condition in the source, and proves M = 2 + ln λ."
     },
     {
       "id": "C6",
-      "is_main": true,
-      "informal_statement": "Let ρ ∈ (0,1) be the unique root of ρ − 1 − ln ρ = ln(1/p)/a, and G = 1 + a(1 − ρ). Then G − 1 < M < G.",
+      "informal_statement": "Let ρ ∈ (0,1) be the unique root of ρ − 1 − ln ρ = ln(1/p)/a, and\nG = 1 + a(1 − ρ). Then G − 1 < M < G.",
       "lean_theorem": "AmericanCallSharpCeilingBlackQuotes.sharpConst_bracket",
       "lean_statement_sha256": "545d6ada362c42d874bb62eea4273f681a90559506e390b92cf6417d8122d1db",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": true,
       "witness_coverage": "required",
-      "nonvacuous_witness": "AmericanCallSharpCeilingBlackQuotes.Sanity.sharpConst_bracket_nonvacuous"
+      "nonvacuous_witness": "AmericanCallSharpCeilingBlackQuotes.Sanity.sharpConst_bracket_nonvacuous",
+      "justification": "AmericanCallSharpCeilingBlackQuotes.sharpConst_bracket proves for S > K that the equation has a root in (0,1), that every root in (0,1) equals it, and both strict inequalities G - 1 < M < G with G written out."
     },
     {
       "id": "C7",
-      "is_main": true,
       "informal_statement": "For fixed K and Δ, as S ↓ K, M = √( 2(K−Δ) ln(K/(K−Δ)) / (S−K) ) + O(1).",
       "lean_theorem": "AmericanCallSharpCeilingBlackQuotes.sharpConst_asymptotic",
       "lean_statement_sha256": "309362816e23fee6cab46b91320720724dce69461609ff315877dda47e193c7f",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": true,
       "witness_coverage": "required",
-      "nonvacuous_witness": "AmericanCallSharpCeilingBlackQuotes.Sanity.sharpConst_asymptotic_nonvacuous"
+      "nonvacuous_witness": "AmericanCallSharpCeilingBlackQuotes.Sanity.sharpConst_asymptotic_nonvacuous",
+      "justification": "AmericanCallSharpCeilingBlackQuotes.sharpConst_asymptotic states that M minus the square root is O(1) as S tends to K from above, with K and Δ fixed before the limit."
     },
     {
       "id": "C8",
-      "is_main": true,
-      "informal_statement": "For every S > Δ, every schedule with total Δ, every market and every σ ∈ (0,1), A ≤ (1−σ)F_0 + σE_{n+1} + Σ_{i=1}^n [ q_σ(K_i/K) − q_σ(K_{i+1}/K) ] E_i. All coefficients are nonnegative and are determined by K, σ and the schedule alone.",
+      "informal_statement": "For every S > Δ, every schedule with total Δ, every market and every σ ∈ (0,1),\nA ≤ (1−σ)F_0 + σE_{n+1} + Σ_{i=1}^n [ q_σ(K_i/K) − q_σ(K_{i+1}/K) ] E_i. All coefficients are nonnegative\nand are determined by K, σ and the schedule alone.",
       "lean_theorem": "AmericanCallSharpCeilingBlackQuotes.american_le_hedge",
       "lean_statement_sha256": "844dc4bacad7304edf451914db5b1019364f63fbb71b638b835385bef57efd36",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": true,
       "witness_coverage": "required",
-      "nonvacuous_witness": "AmericanCallSharpCeilingBlackQuotes.Sanity.american_le_hedge_nonvacuous"
+      "nonvacuous_witness": "AmericanCallSharpCeilingBlackQuotes.Sanity.american_le_hedge_nonvacuous",
+      "justification": "AmericanCallSharpCeilingBlackQuotes.american_le_hedge holds for every S > Δ, every schedule, every market and every σ in (0,1), with F_0 = S - Δ. It proves that 1 - σ, σ and every AmericanCallSharpCeilingBlackQuotes.hedgeWeight are nonnegative. The arguments of AmericanCallSharpCeilingBlackQuotes.hedgeWeight are K, the schedule, σ and the index only, so the coefficients are determined by K, σ and the schedule."
     },
     {
       "id": "C9",
-      "is_main": true,
-      "informal_statement": "The supremum of A/𝔹 over all markets with 𝔹 > 0 equals M(K,S,Δ) if S > K, and is +∞ if S ≤ K. In particular it does not depend on the payment profile k beyond its total Δ.",
+      "informal_statement": "The supremum of A/𝔹 over all markets with 𝔹 > 0 equals M(K,S,Δ) if S > K, and is +∞ if\nS ≤ K. In particular it does not depend on the payment profile k beyond its total Δ.",
       "lean_theorem": "AmericanCallSharpCeilingBlackQuotes.continuous_dividends",
       "lean_statement_sha256": "334ce1b43d9fb6483a1b94ade88adf9e4df25a6f75ee2d6e218b485cbdb0de77",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": true,
       "witness_coverage": "required",
-      "nonvacuous_witness": "AmericanCallSharpCeilingBlackQuotes.Sanity.continuous_dividends_nonvacuous"
+      "nonvacuous_witness": "AmericanCallSharpCeilingBlackQuotes.Sanity.continuous_dividends_nonvacuous",
+      "justification": "AmericanCallSharpCeilingBlackQuotes.continuous_dividends holds for every profile k on [0,T] with T > 0. For S > K it gives AmericanCallSharpCeilingBlackQuotes.sharpConst, which does not mention k, as the least upper bound of AmericanCallSharpCeilingBlackQuotes.continuousRatioSet. For S ≤ K it states that this set is not bounded above, which is the meaning of a supremum +∞."
     },
     {
       "id": "C10",
-      "is_main": false,
-      "informal_statement": "For 0 < σ < 1 and t ≥ 0, P(W_σ > t) = 1 − (1−σ) Σ_{0 ≤ k ≤ t/σ} (−1)^k (t − kσ)^k e^{t − kσ} / k!.",
+      "informal_statement": "For 0 < σ < 1 and t ≥ 0,\nP(W_σ > t) = 1 − (1−σ) Σ_{0 ≤ k ≤ t/σ} (−1)^k (t − kσ)^k e^{t − kσ} / k!.",
       "lean_theorem": "AmericanCallSharpCeilingBlackQuotes.waitTail_eq",
       "lean_statement_sha256": "c59329a5e891ec52833135962d6aa4e5d19f69564537e54c4deedba89927cdd7",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": false,
       "witness_coverage": "required",
-      "nonvacuous_witness": "AmericanCallSharpCeilingBlackQuotes.Sanity.waitTail_eq_nonvacuous"
+      "nonvacuous_witness": "AmericanCallSharpCeilingBlackQuotes.Sanity.waitTail_eq_nonvacuous",
+      "justification": "AmericanCallSharpCeilingBlackQuotes.waitTail_eq is the same formula for 0 < σ < 1 and t ≥ 0. The index range k < ⌊t/σ⌋ + 1 is 0 ≤ k ≤ t/σ."
     },
     {
       "id": "C11",
-      "is_main": false,
-      "informal_statement": "By the Pollaczek–Khinchine formula, W_σ is the stationary waiting time in the M/D/1 queue with arrival rate 1 and service time σ.",
+      "informal_statement": "By the Pollaczek–Khinchine formula, W_σ is the stationary waiting time in the M/D/1\nqueue with arrival rate 1 and service time σ.",
       "lean_theorem": "AmericanCallSharpCeilingBlackQuotes.waitingLaw_unique_stationary",
       "lean_statement_sha256": "a767f57201ae3be20932a696f2cd4a59f3b51a8b4737017e7ea4c9e3a58b8e80",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": false,
       "witness_coverage": "required",
-      "nonvacuous_witness": "AmericanCallSharpCeilingBlackQuotes.Sanity.waitingLaw_unique_stationary_nonvacuous"
+      "nonvacuous_witness": "AmericanCallSharpCeilingBlackQuotes.Sanity.waitingLaw_unique_stationary_nonvacuous",
+      "justification": "AmericanCallSharpCeilingBlackQuotes.waitingLaw_unique_stationary proves for 0 ≤ σ < 1 that AmericanCallSharpCeilingBlackQuotes.waitingLaw is a probability law and the only probability law reproduced by one step AmericanCallSharpCeilingBlackQuotes.nextWait of the M/D/1 queue with arrival rate 1 and service time σ. The formula that the source cites is proved here and is not a premise."
     },
     {
       "id": "C12a",
-      "is_main": false,
       "informal_statement": "For 0 ≤ σ < 1 and 0 < x ≤ 1, the quantile q_σ(x) is the least t ≥ 0 that the waiting time exceeds with probability at most x.",
       "lean_theorem": "AmericanCallSharpCeilingBlackQuotes.waitQuantile_isLeast",
       "lean_statement_sha256": "087cfb228f5aa088219af0bb16fd2fccc544a6611c8d7c4a4281052f9658edde",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": false,
       "witness_coverage": "required",
-      "nonvacuous_witness": "AmericanCallSharpCeilingBlackQuotes.Sanity.waitQuantile_isLeast_nonvacuous"
+      "nonvacuous_witness": "AmericanCallSharpCeilingBlackQuotes.Sanity.waitQuantile_isLeast_nonvacuous",
+      "justification": "AmericanCallSharpCeilingBlackQuotes.waitQuantile_isLeast proves for 0 ≤ σ < 1 and 0 < x ≤ 1 that AmericanCallSharpCeilingBlackQuotes.waitQuantile is the least element of the set in the source, so the minimum is attained. This is the first of the two quotations of C12."
     },
     {
       "id": "C12b",
-      "is_main": false,
       "informal_statement": "M = M(K,S,Δ) = 1 + min_{0 ≤ σ < 1} [ a(1 − σ) + q_σ(p) ].",
       "lean_theorem": "AmericanCallSharpCeilingBlackQuotes.sharpConst_isLeast",
       "lean_statement_sha256": "cdd413859719ac85985d76e1dd61b42972f8db4325c324a913a4f9d8e26ac249",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": false,
       "witness_coverage": "required",
-      "nonvacuous_witness": "AmericanCallSharpCeilingBlackQuotes.Sanity.sharpConst_isLeast_nonvacuous"
+      "nonvacuous_witness": "AmericanCallSharpCeilingBlackQuotes.Sanity.sharpConst_isLeast_nonvacuous",
+      "justification": "AmericanCallSharpCeilingBlackQuotes.sharpConst_isLeast proves for 0 < Δ < K < S that AmericanCallSharpCeilingBlackQuotes.sharpConst minus 1 is the least value of AmericanCallSharpCeilingBlackQuotes.sharpBracket over 0 ≤ σ < 1, so the minimum is attained. This is the second of the two quotations of C12."
     },
     {
       "id": "C13",
-      "is_main": false,
-      "informal_statement": "K = 100, Δ = 10, S = 105: p = 0.9, a = 18, λ = 1.8, M = 2 + ln 1.8 ≈ 2.587787. With D = (5,5) one has R = 12/5. K = 100, Δ = 10, S = 102: M ≈ 3.678244 (Theorem 2(1) does not apply). K = 100, Δ = 10, S = 109 or more: M = 1 + 9/(S − 100), and every schedule has this same ratio.",
+      "informal_statement": "K = 100, Δ = 10, S = 105: p = 0.9, a = 18, λ = 1.8, M = 2 + ln 1.8 ≈ 2.587787.\nWith D = (5,5) one has R = 12/5. K = 100, Δ = 10, S = 102: M ≈ 3.678244 (Theorem 2(1) does not apply).\nK = 100, Δ = 10, S = 109 or more: M = 1 + 9/(S − 100), and every schedule has this same ratio.",
       "lean_theorem": "AmericanCallSharpCeilingBlackQuotes.numerical_values",
       "lean_statement_sha256": "e620b18f453d16f65bc41add45ba71ec5d92385b4a40643f002b5845a4999ff1",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "witness_coverage": "inapplicable"
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "AmericanCallSharpCeilingBlackQuotes.numerical_values states p, a, λ, the exact value 2 + ln 1.8, both decimals with an error below 5·10⁻⁷, the least upper bound 12/5 for the dividends (5,5), the failure of the second condition of Theorem 2(1) at S = 102, and for every S ≥ 109 the value 1 + 9/(S-100) of M and of the worst ratio of every schedule. The theorem has no hypotheses in front; values for the hypotheses inside the statement are in AmericanCallSharpCeilingBlackQuotes.Sanity.numerical_values_inner."
     },
     {
       "id": "C14",
-      "is_main": true,
-      "informal_statement": "Black's approximation prices an American call (exercisable early) by the largest European call price over its exercise dates. We find the best constant bounding the true price by a multiple of it, for any number of dividends with a given total. A finite constant exists exactly when the stock price exceeds the strike, and it is given by a waiting-time quantile of a single-server queue. For stock 105, strike 100 and total dividends 10, the constant is 2 + ln 1.8, about 2.59.",
+      "informal_statement": "Black's approximation prices an American call (exercisable early) by the largest\nEuropean call price over its exercise dates. We find the best constant bounding the true price by a\nmultiple of it, for any number of dividends with a given total. A finite constant exists exactly when the\nstock price exceeds the strike, and it is given by a waiting-time quantile of a single-server queue. For\nstock 105, strike 100 and total dividends 10, the constant is 2 + ln 1.8, about 2.59.",
       "lean_theorem": "AmericanCallSharpCeilingBlackQuotes.uniform_black_constant",
       "lean_statement_sha256": "3c65a05ee1166150bc9a88c5f76850b5b5c626d366d6b2d623722c4f965665ed",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "witness_coverage": "inapplicable"
+      "is_main": true,
+      "witness_coverage": "inapplicable",
+      "justification": "AmericanCallSharpCeilingBlackQuotes.uniform_black_constant proves for all 0 < Δ < K and Δ < S that the ratios over every number of dividends, schedule and market are bounded exactly when S > K, and that the least upper bound is then M, written out as an attained minimum. It identifies the law in M as the only stationary waiting-time law of the queue and the quantile as an attained minimum. The example is the equality with 2 + ln 1.8 and an error below 0.005 from 2.59. The sentence is read in the setting of the source, with zero interest rate and known cash dividends. The theorem has no hypotheses in front; values for the hypotheses inside the statement are in AmericanCallSharpCeilingBlackQuotes.Sanity.uniform_black_constant_inner."
     },
     {
       "id": "C15",
-      "is_main": false,
       "informal_statement": "The prices are finite suprema",
       "lean_theorem": "AmericanCallSharpCeilingBlackQuotes.american_isLUB",
       "lean_statement_sha256": "2c748fa928116f2c3af0db47da3948efdb2754b1749933c1ac7948d8e9b4629d",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "witness_coverage": "inapplicable"
-    }
-  ],
-  "footgun_signoffs": [
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.american",
-      "kind": "junk_value_api",
-      "justification": "Uses real sSup, which defaults to 0 on empty or unbounded-above sets; american_isLUB (ContinuousMarket.isLUB_american) proves M.american k is a genuine IsLUB of the payoff set whenever 0 < Δ < K, 0 < T, and IsProfile K Δ T k."
-    },
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.black",
-      "kind": "junk_value_api",
-      "justification": "Uses real iSup over Set.Icc (0 : ℝ) T; under 0 < T the index set is nonempty, and american_isLUB (ContinuousMarket.bddAbove_european) proves BddAbove (Set.range (M.european k)) whenever 0 < Δ < K, 0 < T, and IsProfile K Δ T k."
-    },
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.european",
-      "kind": "junk_value_api",
-      "justification": "Uses MeasureTheory.integral (Bochner integral); ContinuousMarket.integrable_call proves Integrable (fun ω => max (M.F t ω - k t) 0) μ for every ContinuousMarket, t, and k t, so the integral never falls back to the non-integrable default 0."
-    },
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.payoff",
-      "kind": "junk_value_api",
-      "justification": "Uses MeasureTheory.integral (Bochner integral); ContinuousMarket.payoff_le_of_grid and ContinuousMarket.payoff_le_initial establish a.e. strong measurability and finiteness of the nonnegative Lebesgue integral (bounded by F₀) for every M.IsExerciseRule τ under Δ < K, 0 < T, and IsProfile K Δ T k."
-    },
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.Market.american",
-      "kind": "junk_value_api",
-      "justification": "Uses real sSup; american_isLUB (Market.isLUB_american) proves M.american k is a genuine IsLUB of the payoff set for every discrete Market and every strike tuple k."
-    },
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.Market.black",
-      "kind": "junk_value_api",
-      "justification": "Uses real iSup over Fin (n + 1), which is finite and nonempty for every n : ℕ, so iSup is always the genuine maximum of the European prices."
-    },
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.Market.european",
-      "kind": "junk_value_api",
-      "justification": "Uses MeasureTheory.integral (Bochner integral); Market.integrable_call proves Integrable (fun ω => max (M.F i.succ ω - k i) 0) μ for every discrete Market, date i, and strike k i."
-    },
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.Market.european",
-      "kind": "nat_truncating_sub",
-      "justification": "Static-scanner false positive: M.F i.succ ω - k i is subtraction on ℝ, not truncating natural-number subtraction."
-    },
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.Market.payoff",
-      "kind": "junk_value_api",
-      "justification": "Uses MeasureTheory.integral (Bochner integral); Market.integrable_payoff proves Integrable (fun ω => max (M.F (τ ω).succ ω - k (τ ω)) 0) μ for every discrete Market, strike tuple k, and exercise rule τ satisfying M.IsExerciseRule τ."
-    },
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.Market.payoff",
-      "kind": "nat_truncating_sub",
-      "justification": "Static-scanner false positive: M.F (τ ω).succ ω - k (τ ω) is subtraction on ℝ, not truncating natural-number subtraction."
-    },
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.american_le_hedge",
-      "kind": "nat_truncating_sub",
-      "justification": "Static-scanner false positive: S - Δ and 1 - σ are subtraction on ℝ, not truncating natural-number subtraction."
-    },
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.american_le_sharpConst_mul_black",
-      "kind": "nat_truncating_sub",
-      "justification": "Static-scanner false positive: S - Δ is subtraction on ℝ, not truncating natural-number subtraction."
-    },
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.continuousRatioSet",
-      "kind": "division_operator",
-      "justification": "Real division M.american k / M.black k is explicitly guarded inside the set comprehension by 0 < M.black k, so division by zero cannot occur."
-    },
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.geometricLaw",
-      "kind": "nat_truncating_sub",
-      "justification": "Static-scanner false positive: 1 - σ is subtraction on ℝ, not truncating natural-number subtraction."
-    },
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.hedgeWeight",
-      "kind": "division_operator",
-      "justification": "Real divisions strike K D i.castSucc / K and strike K D i.succ / K are evaluated in american_le_hedge under 0 < Δ and Δ < K, which ensure K > 0."
-    },
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.hedgeWeight",
-      "kind": "nat_truncating_sub",
-      "justification": "Static-scanner false positive: waitQuantile σ (...) - waitQuantile σ (...) is subtraction on ℝ, not truncating natural-number subtraction."
-    },
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.lam",
-      "kind": "division_operator",
-      "justification": "Real division by K * (S - K) is evaluated in worstRatio_dichotomy, sharpConst_eq_two_add_log, and numerical_values under 0 < Δ < K < S, ensuring K * (S - K) > 0."
-    },
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.numerical_values",
-      "kind": "division_operator",
-      "justification": "Real divisions and inversions use strictly positive concrete denominators (100, 105 - 100 = 5, 10, 5, 100 - 10 = 90) and S - 100 ≥ 9 > 0 under 109 ≤ S."
-    },
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.numerical_values",
-      "kind": "junk_value_api",
-      "justification": "Real.log is applied to 1.8 > 0 and lam 100 102 10 = 4.5 > 0, both strictly positive so no nonpositive-log default value occurs."
-    },
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.numerical_values",
-      "kind": "nat_truncating_sub",
-      "justification": "Static-scanner false positive: all subtractions (1 - 10/100, 100 - 10, 105 - 100, 102 - 100, S - 100, etc.) are on ℝ, not truncating natural-number subtraction."
-    },
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.ratioSet",
-      "kind": "division_operator",
-      "justification": "Real division M.american (strike K D) / M.black (strike K D) is explicitly guarded inside the set comprehension by 0 < M.black (strike K D), so division by zero cannot occur."
-    },
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.ratioSet",
-      "kind": "nat_truncating_sub",
-      "justification": "Static-scanner false positive: S - Δ is subtraction on ℝ, not truncating natural-number subtraction."
-    },
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.sharpBracket",
-      "kind": "division_operator",
-      "justification": "Real divisions by S - K and K are evaluated in sharpConst_isLeast, uniform_black_constant, and all Theorem 1–4 results under 0 < Δ < K < S, ensuring S - K > 0 and K > 0."
-    },
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.sharpConst",
-      "kind": "junk_value_api",
-      "justification": "Uses real sInf on sharpBracket K S Δ '' Set.Ico 0 1; sharpConst_isLeast proves IsLeast (sharpBracket K S Δ '' Set.Ico 0 1) (sharpConst K S Δ - 1) whenever 0 < Δ < K < S, so the infimum is attained and never defaults to 0."
-    },
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.sharpConst_asymptotic",
-      "kind": "division_operator",
-      "justification": "Real divisions by K - Δ and S - K are evaluated under 0 < Δ < K along nhdsWithin K (Set.Ioi K), where K - Δ > 0 and S - K > 0."
-    },
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.sharpConst_asymptotic",
-      "kind": "junk_value_api",
-      "justification": "Real.log (K / (K - Δ)) and Real.sqrt (...) are evaluated under 0 < Δ < K and S > K, where K / (K - Δ) > 1, Real.log (K / (K - Δ)) > 0, and the radicand is strictly positive."
-    },
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.sharpConst_bracket",
-      "kind": "division_operator",
-      "justification": "Real divisions by K, 1 - Δ / K, S - K, and (K - Δ) / (S - K) are evaluated under 0 < Δ < K < S, where every denominator is strictly positive."
-    },
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.sharpConst_bracket",
-      "kind": "junk_value_api",
-      "justification": "Real.log is applied to ρ ∈ (0, 1) and 1 / (1 - Δ / K) > 1, both strictly positive."
-    },
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.sharpConst_eq_two_add_log",
-      "kind": "division_operator",
-      "justification": "Real division by K - Δ is evaluated under Δ < K, ensuring K - Δ > 0."
-    },
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.sharpConst_eq_two_add_log",
-      "kind": "junk_value_api",
-      "justification": "Real.log is applied to lam K S Δ under hypothesis 1 ≤ lam K S Δ, ensuring the argument is strictly positive."
-    },
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.uniform_black_constant",
-      "kind": "division_operator",
-      "justification": "Real divisions by S - K and K occur only under K < S and 0 < Δ < K, ensuring S - K > 0 and K > 0."
-    },
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.uniform_black_constant",
-      "kind": "junk_value_api",
-      "justification": "Real.log is applied to 1.8 > 0, so no nonpositive-log default value occurs."
-    },
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.waitQuantile",
-      "kind": "junk_value_api",
-      "justification": "Uses real sInf on {t | 0 ≤ t ∧ waitTail σ t ≤ x}; waitQuantile_isLeast proves IsLeast for every σ ∈ Set.Ico 0 1 and x ∈ Set.Ioc 0 1, so the infimum is attained and never defaults to 0."
-    },
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.waitTail_eq",
-      "kind": "division_operator",
-      "justification": "Real divisions t / σ and (... / (k.factorial : ℝ)) occur under σ ∈ Set.Ioo 0 1 and 0 ≤ t, so σ > 0, t / σ ≥ 0 (avoiding Nat.floor negative-argument truncation), and k! ≥ 1 > 0."
-    },
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.worstRatio",
-      "kind": "junk_value_api",
-      "justification": "Uses real sSup on ratioSet K S Δ D; worstRatio_of_le_strike (for Δ < S ≤ K) and american_le_sharpConst_mul_black (for K < S) prove IsLUB (ratioSet K S Δ D) (worstRatio K S Δ D), so sSup never falls back to the empty/unbounded default 0."
-    },
-    {
-      "declaration": "AmericanCallSharpCeilingBlackQuotes.worstRatio_tendsto_sharpConst",
-      "kind": "junk_value_api",
-      "justification": "Uses real iSup over Fin (n m) in ⨆ l, D m l; hypothesis ∀ m, IsSchedule Δ (D m) supplies 0 < n m, so Fin (n m) is finite and nonempty and iSup equals the maximum dividend."
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "AmericanCallSharpCeilingBlackQuotes.american_isLUB proves that the American price is the least upper bound of the values of the exercise rules, in every market with finitely many exercise dates and arbitrary strikes, and in every continuous-time market with a profile for 0 < Δ < K and T > 0. In continuous time it also proves that the European prices are bounded above. With finitely many dates Black's approximation is a maximum over a finite nonempty set. The theorem has no hypotheses in front; values for the hypotheses inside the statement are in AmericanCallSharpCeilingBlackQuotes.Sanity.american_isLUB_inner."
     }
   ],
   "domain_model_checks": [
     {
       "decl": "AmericanCallSharpCeilingBlackQuotes.nextWait",
       "discipline": "econ-finance",
-      "canonical_reference": "Lindley, 'The theory of queues with a single server', Proceedings of the Cambridge Philosophical Society 48(2) (1952), pp. 277–289; stated in this work (Setting, single-step M/D/1 waiting-time transition)",
+      "canonical_reference": "Lindley, The theory of queues with a single server (Proceedings of the Cambridge Philosophical Society, 1952). Our write-up names the M/D/1 queue in its Setting.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Pushforward on ℝ of π.prod (ProbabilityTheory.expMeasure 1) along x ↦ max (x.1 + σ - x.2) 0. Assumes nothing about σ : ℝ or π : Measure ℝ; σ ∈ Set.Ico 0 1 and IsProbabilityMeasure π are assumed in waitingLaw_unique_stationary and uniform_black_constant."
+      "notes": "The law of max(w + σ - e, 0), where w has the law π and e is exponential with rate 1 and independent of w. The definition assumes nothing about σ or π."
     },
     {
       "decl": "AmericanCallSharpCeilingBlackQuotes.waitingLaw",
       "discipline": "econ-finance",
-      "canonical_reference": "Pollaczek, 'Über eine Aufgabe der Wahrscheinlichkeitstheorie', Mathematische Zeitschrift 32 (1930), pp. 64–100; Asmussen, 'Applied Probability and Queues', 2nd ed., Springer (2003), Ch. VIII (Pollaczek–Khinchine representation for the M/D/1 queue); stated in this work (Setting)",
+      "canonical_reference": "Geometric sum in the Pollaczek–Khinchine formula: Asmussen, Applied Probability and Queues (Springer). Stated as the law of W_σ in the Setting of our write-up.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Pushforward on ℝ of (geometricLaw σ).prod (Measure.infinitePi fun _ : ℕ => (volume : Measure unitInterval)) along x ↦ σ * ∑ i ∈ Finset.range x.1, (x.2 i : ℝ). Assumes nothing about σ : ℝ; waitingLaw_unique_stationary proves it is a probability measure and the unique stationary waiting-time law for σ ∈ Set.Ico 0 1."
+      "notes": "The law of σ times the sum of the first N coordinates, where N has the law AmericanCallSharpCeilingBlackQuotes.geometricLaw σ and the coordinates are uniform on [0,1], all independent through a product measure. The definition assumes nothing about σ. AmericanCallSharpCeilingBlackQuotes.waitingLaw_unique_stationary proves for 0 ≤ σ < 1 that it is a probability law and the stationary one."
     },
     {
       "decl": "AmericanCallSharpCeilingBlackQuotes.geometricLaw",
       "discipline": "econ-finance",
-      "canonical_reference": "Feller, 'An Introduction to Probability Theory and Its Applications', Vol. I, 3rd ed., Wiley (1968), Ch. VI.8; stated in this work (Setting)",
+      "canonical_reference": "Geometric distribution: Feller, An Introduction to Probability Theory and Its Applications, Volume I (Wiley). Stated as the law of N in the Setting of our write-up.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Measure on ℕ defined as Measure.sum (fun k : ℕ => ENNReal.ofReal ((1 - σ) * σ ^ k) • Measure.dirac k). Assumes nothing about σ : ℝ, so outside [0, 1) negative real weights truncate to 0 under ENNReal.ofReal and total mass need not equal 1; isProbabilityMeasure_geometricLaw proves it is a probability measure for σ ∈ Set.Ico 0 1."
+      "notes": "The measure on the natural numbers with mass (1 - σ) σ^k at k, each mass cut off below at 0. The definition assumes nothing about σ. AmericanCallSharpCeilingBlackQuotes.isProbabilityMeasure_geometricLaw proves that it is a probability measure for 0 ≤ σ < 1."
     },
     {
       "decl": "AmericanCallSharpCeilingBlackQuotes.waitTail",
       "discipline": "econ-finance",
-      "canonical_reference": "Asmussen, 'Applied Probability and Queues', 2nd ed., Springer (2003), Ch. VIII (M/D/1 stationary waiting-time tail, Erlang's formula); stated in this work (Setting)",
+      "canonical_reference": "Tail of the stationary waiting time: Asmussen, Applied Probability and Queues (Springer). Stated as P(W_σ > t) in the Setting of our write-up.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Real-valued measure (waitingLaw σ).real (Set.Ioi t) for arbitrary σ, t : ℝ. Assumes nothing about σ or t, so an infinite ENNReal measure would map to 0 under .real; for σ ∈ Set.Ioo 0 1 and 0 ≤ t, waitTail_eq proves Erlang's explicit sum formula."
+      "notes": "The real number that AmericanCallSharpCeilingBlackQuotes.waitingLaw σ gives to the open half-line above t. The inequality is strict. The definition assumes nothing about σ or t."
     },
     {
       "decl": "AmericanCallSharpCeilingBlackQuotes.waitQuantile",
       "discipline": "econ-finance",
-      "canonical_reference": "Embrechts and Hofert, 'A note on generalized inverses', Mathematical Methods of Operations Research 77 (2013), pp. 423–432; stated in this work (Setting, upper tail quantile q_σ(x))",
+      "canonical_reference": "Quantile as a generalized inverse: Embrechts and Hofert, A note on generalized inverses (Mathematical Methods of Operations Research, 2013). Stated as q_σ(x) in the Setting of our write-up.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Real infimum sInf {t | 0 ≤ t ∧ waitTail σ t ≤ x} for arbitrary σ, x : ℝ. Assumes nothing about σ or x, so Lean's real sInf returns 0 if the set is empty or unbounded below; waitQuantile_isLeast proves IsLeast for σ ∈ Set.Ico 0 1 and x ∈ Set.Ioc 0 1."
+      "notes": "The real infimum of the t ≥ 0 with AmericanCallSharpCeilingBlackQuotes.waitTail σ t ≤ x. The definition assumes nothing about σ or x, and the infimum of an empty set is 0. AmericanCallSharpCeilingBlackQuotes.waitQuantile_isLeast proves that it is an attained minimum for 0 ≤ σ < 1 and 0 < x ≤ 1."
     },
     {
       "decl": "AmericanCallSharpCeilingBlackQuotes.sharpConst",
       "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work (Setting: sharp constant M(K, S, Δ))",
+      "canonical_reference": "Defined by this work, in the Setting of our write-up, as the constant M(K,S,Δ).",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Real expression 1 + sInf (sharpBracket K S Δ '' Set.Ico 0 1) for arbitrary K, S, Δ : ℝ. Assumes nothing about K, S, or Δ, so Lean's real sInf returns 0 if the image set is unbounded below; sharpConst_isLeast proves IsLeast (sharpBracket K S Δ '' Set.Ico 0 1) (sharpConst K S Δ - 1) under 0 < Δ < K < S."
+      "notes": "One plus the real infimum of AmericanCallSharpCeilingBlackQuotes.sharpBracket over 0 ≤ σ < 1. The definition assumes nothing about K, S or Δ; its docstring says that it is used for S > K. AmericanCallSharpCeilingBlackQuotes.sharpConst_isLeast proves for 0 < Δ < K < S that the infimum is attained."
     },
     {
       "decl": "AmericanCallSharpCeilingBlackQuotes.sharpBracket",
       "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work (Setting: objective a(1 - σ) + q_σ(p) minimized to define M(K, S, Δ))",
+      "canonical_reference": "Defined by this work, in the Setting of our write-up, as the expression a(1 − σ) + q_σ(p) inside the constant M.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Real expression (K - Δ) / (S - K) * (1 - σ) + waitQuantile σ (1 - Δ / K) for arbitrary K, S, Δ, σ : ℝ. Assumes nothing about its parameters, so Lean's real division returns 0 when S = K or K = 0; parameter bounds 0 < Δ < K < S and σ ∈ Set.Ico 0 1 are assumed in sharpConst_isLeast and uniform_black_constant."
+      "notes": "(K - Δ)/(S - K) times 1 - σ, plus AmericanCallSharpCeilingBlackQuotes.waitQuantile σ at 1 - Δ/K. The definition assumes nothing about K, S, Δ or σ, and a quotient with denominator 0 is 0. AmericanCallSharpCeilingBlackQuotes.sharpConst_isLeast assumes 0 < Δ < K < S."
     },
     {
       "decl": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.european",
       "discipline": "econ-finance",
-      "canonical_reference": "Harrison and Kreps, 'Martingales and Arbitrage in Multiperiod Securities Markets', Journal of Economic Theory 20(3) (1979), pp. 381–408; stated in this work (Theorem 4)",
+      "canonical_reference": "European call price as an expected payoff under a martingale measure: Karatzas and Shreve, Methods of Mathematical Finance (Springer, 1998). Stated as E_t in Theorem 4 of our write-up.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Bochner integral ∫ ω, max (M.F t ω - k t) 0 ∂μ for arbitrary k : ℝ → ℝ and t : Set.Icc (0 : ℝ) T. Assumes nothing about k or T; Bochner integrability of the integrand is proved in ContinuousMarket.integrable_call."
+      "notes": "The Bochner integral of max(F t - k t, 0) at a time t in [0,T], without a discount factor. The definition assumes nothing about the function k."
     },
     {
       "decl": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket",
       "discipline": "econ-finance",
-      "canonical_reference": "Karatzas, 'On the Pricing of American Options', Applied Mathematics and Optimization 17 (1988), pp. 37–60; Hobson and Neuberger, 'Model uncertainty and the pricing of American options' (doi:10.1007/s00780-016-0314-2, accepted version), Sec. 1–2; stated in this work (Theorem 4)",
+      "canonical_reference": "Right-continuous martingale on a filtered probability space: Karatzas and Shreve, Brownian Motion and Stochastic Calculus (Springer, 1988). Stated as a market in Theorem 4 of our write-up.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Structure packaging a probability measure μ on (Ω, mΩ), a filtration ℱ : Filtration (Set.Icc (0 : ℝ) T) mΩ, and a μ-martingale F : Set.Icc (0 : ℝ) T → Ω → ℝ with respect to ℱ such that 0 ≤ F t ω μ-a.e. for each t, s ↦ F s ω is right-continuous at every t for μ-a.e. ω, and at every t with (t : ℝ) = 0 every ℱ t-measurable set has μ-measure 0 or 1 and F t ω = F₀ μ-a.e. The parameters T : ℝ and F₀ : ℝ carry no explicit bounds in the structure; 0 < T and initial-value bounds are assumed in continuous_dividends and american_isLUB."
+      "notes": "A probability measure, a filtration indexed by [0,T], and a real martingale for it that is nonnegative almost surely at each time, has right-continuous paths almost surely and equals F₀ almost surely at time 0. Every event known at time 0 has probability 0 or 1. The filtration is not assumed to be complete or right-continuous. The definition assumes nothing about T or F₀."
     },
     {
       "decl": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.american",
       "discipline": "econ-finance",
-      "canonical_reference": "Karatzas, 'On the Pricing of American Options', Applied Mathematics and Optimization 17 (1988), pp. 37–60; stated in this work (Theorem 4)",
+      "canonical_reference": "American option price as a supremum over stopping times: Karatzas and Shreve, Methods of Mathematical Finance (Springer, 1998). Stated as A in Theorem 4 of our write-up.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Real supremum sSup {x | ∃ τ : Ω → Set.Icc (0 : ℝ) T, M.IsExerciseRule τ ∧ x = M.payoff k τ} for arbitrary k : ℝ → ℝ. Lean's real sSup returns 0 on empty or unbounded-above sets; american_isLUB proves M.american k is a genuine IsLUB under the horizon and profile hypotheses."
+      "notes": "The real supremum of the payoff over all exercise rules with values in [0,T]. The definition assumes nothing about k. AmericanCallSharpCeilingBlackQuotes.american_isLUB proves that it is a least upper bound when k is a profile with 0 < Δ < K and T > 0."
     },
     {
       "decl": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.payoff",
       "discipline": "econ-finance",
-      "canonical_reference": "Karatzas, 'On the Pricing of American Options', Applied Mathematics and Optimization 17 (1988), pp. 37–60; stated in this work (Theorem 4)",
+      "canonical_reference": "Expected payoff of an American claim at a stopping time: Karatzas and Shreve, Methods of Mathematical Finance (Springer, 1998). Stated in Theorem 4 of our write-up, inside the definition of A.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Bochner integral ∫ ω, max (M.F (τ ω) ω - k (τ ω)) 0 ∂μ for arbitrary k : ℝ → ℝ and τ : Ω → Set.Icc (0 : ℝ) T. Imposes no stopping-time hypothesis on τ or continuity hypothesis on k, so a non-integrable integrand evaluates to Lean's Bochner-integral default 0; integrability and finiteness under the stopping-time, horizon, and profile hypotheses are proved in ContinuousMarket.payoff_le_initial."
+      "notes": "The Bochner integral of max(F - k, 0) taken at the time τ. The definition accepts any function τ with values in [0,T] and any k; the integral is 0 by convention if the integrand is not integrable."
     },
     {
       "decl": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.IsExerciseRule",
       "discipline": "econ-finance",
-      "canonical_reference": "Karatzas, 'On the Pricing of American Options', Applied Mathematics and Optimization 17 (1988), pp. 37–60; stated in this work (Theorem 4)",
+      "canonical_reference": "Stopping time: Karatzas and Shreve, Brownian Motion and Stochastic Calculus (Springer, 1988). Stated in Theorem 4 of our write-up.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Predicate on M : ContinuousMarket.{u} μ T F₀ and τ : Ω → Set.Icc (0 : ℝ) T requiring {ω | τ ω ≤ t} to be M.ℱ t-measurable for every t : Set.Icc (0 : ℝ) T."
+      "notes": "A function τ with values in [0,T] such that the event τ ≤ t belongs to the information at time t, for every t in [0,T]. Exercise at time 0 is allowed."
     },
     {
       "decl": "AmericanCallSharpCeilingBlackQuotes.IsProfile",
       "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work (Theorem 4: continuous dividend payment profile k on [0, T])",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Predicate on K, Δ, T : ℝ and k : ℝ → ℝ requiring ContinuousOn k (Set.Icc 0 T), MonotoneOn k (Set.Icc 0 T), k 0 = K - Δ, and k T = K. Assumes nothing about K, Δ, or T (if T < 0, Set.Icc 0 T is empty while k 0 = K - Δ and k T = K still apply; if T = 0, those two equalities require K - Δ = K); the bounds 0 < Δ < K and 0 < T are assumed in continuous_dividends and american_isLUB."
+      "canonical_reference": "Defined by this work, in Theorem 4 of our write-up, as the payment profile k.",
+      "restrictions": [
+        "zero interest rate"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Says that k is continuous and nondecreasing on [0,T], with k 0 = K - Δ and k T = K. Flat pieces are allowed, and values outside [0,T] are free. No discount factor appears, as at zero interest rate. The definition assumes nothing about K, Δ or T."
     },
     {
       "decl": "AmericanCallSharpCeilingBlackQuotes.Market.american",
       "discipline": "econ-finance",
-      "canonical_reference": "Karatzas, 'On the Pricing of American Options', Applied Mathematics and Optimization 17 (1988), pp. 37–60; Hobson and Neuberger, 'Model uncertainty and the pricing of American options' (doi:10.1007/s00780-016-0314-2, accepted version), Sec. 1–2; stated in this work (Setting)",
+      "canonical_reference": "American option price as a supremum over stopping times: Föllmer and Schied, Stochastic Finance: An Introduction in Discrete Time (de Gruyter). Stated as A in the Setting of our write-up.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Real supremum sSup {x | ∃ τ : Ω → Fin (n + 1), M.IsExerciseRule τ ∧ x = M.payoff k τ} for arbitrary k : Fin (n + 1) → ℝ. Lean's real sSup defaults to 0 on empty or unbounded-above sets; american_isLUB proves that M.american k is a genuine IsLUB of this set for every M and k."
+      "notes": "The real supremum of the payoff over all exercise rules of the market. AmericanCallSharpCeilingBlackQuotes.american_isLUB proves that it is a least upper bound for arbitrary strikes."
     },
     {
       "decl": "AmericanCallSharpCeilingBlackQuotes.Market.payoff",
       "discipline": "econ-finance",
-      "canonical_reference": "Karatzas, 'On the Pricing of American Options', Applied Mathematics and Optimization 17 (1988), pp. 37–60; Hobson and Neuberger, 'Model uncertainty and the pricing of American options' (doi:10.1007/s00780-016-0314-2, accepted version), Sec. 1–2; stated in this work (Setting)",
+      "canonical_reference": "Expected payoff of an American claim under an exercise strategy: Föllmer and Schied, Stochastic Finance: An Introduction in Discrete Time (de Gruyter). Stated in the Setting of our write-up, inside the definition of A.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Bochner integral ∫ ω, max (M.F (τ ω).succ ω - k (τ ω)) 0 ∂μ for arbitrary k : Fin (n + 1) → ℝ and τ : Ω → Fin (n + 1). Imposes no measurability or stopping-time hypothesis on τ, so a non-integrable integrand evaluates to Lean's Bochner-integral default 0; integrability under the stopping-time hypothesis is proved in Market.integrable_payoff."
+      "notes": "The Bochner integral of max(F - k, 0) taken at the date τ. The definition accepts any function τ, also one that is not an exercise rule; the integral is 0 by convention if the integrand is not integrable."
     },
     {
       "decl": "AmericanCallSharpCeilingBlackQuotes.Market",
       "discipline": "econ-finance",
-      "canonical_reference": "Neuberger, 'Bounds on the American Option' (2007), Sec. 1–2; Hobson and Neuberger, 'Model uncertainty and the pricing of American options' (doi:10.1007/s00780-016-0314-2, accepted version), Sec. 1–2; stated in this work (Setting)",
+      "canonical_reference": "Martingale on a filtered probability space: Williams, Probability with Martingales (Cambridge University Press, 1991). Stated as a market in the Setting of our write-up.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Structure packaging a probability measure μ on (Ω, mΩ), a filtration ℱ : Filtration (Fin (n + 2)) mΩ, and a μ-martingale F : Fin (n + 2) → Ω → ℝ with respect to ℱ such that 0 ≤ F i ω μ-a.e. for each i, every ℱ 0-measurable set has μ-measure 0 or 1, and F 0 ω = F₀ μ-a.e. The parameter F₀ : ℝ carries no explicit sign hypothesis in the signature (nonneg at 0 and start imply 0 ≤ F₀ whenever a Market exists, and theorems such as american_le_sharpConst_mul_black supply a positive initial value)."
+      "notes": "A probability measure, a filtration with times 0, …, n+1, and a real martingale for it that is nonnegative almost surely at each time and equals F₀ almost surely at time 0. Every event known at time 0 has probability 0 or 1. The filtration may be larger than the one generated by the process. The definition assumes nothing about F₀, and n = 0 is allowed."
     },
     {
       "decl": "AmericanCallSharpCeilingBlackQuotes.Market.IsExerciseRule",
       "discipline": "econ-finance",
-      "canonical_reference": "Harrison and Kreps, 'Martingales and Arbitrage in Multiperiod Securities Markets', Journal of Economic Theory 20(3) (1979), pp. 381–408; Hobson and Neuberger, 'Model uncertainty and the pricing of American options' (doi:10.1007/s00780-016-0314-2, accepted version), Sec. 1–2; stated in this work (Setting)",
+      "canonical_reference": "Stopping time: Williams, Probability with Martingales (Cambridge University Press, 1991). Stated in the Setting of our write-up.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Predicate on M : Market.{u} μ n F₀ and τ : Ω → Fin (n + 1) requiring {ω | τ ω ≤ i} to be M.ℱ i.succ-measurable for every i : Fin (n + 1)."
+      "notes": "A function τ with values 0, …, n such that the event τ ≤ i belongs to the information at time i + 1, which is the time of exercise date i. Time 0 is not an exercise date."
     },
     {
       "decl": "AmericanCallSharpCeilingBlackQuotes.allRatios",
       "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work (Theorem 1: union of American-to-Black ratios over all schedules with total dividend Δ)",
+      "canonical_reference": "Defined by this work, in Theorem 1 of our write-up, parts 1 and 3.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Set of reals r lying in ratioSet.{u} K S Δ D for some n : ℕ and D : Fin n → ℝ with IsSchedule Δ D. Assumes nothing about K, S, or Δ; parameter bounds are assumed in worstRatio_of_le_strike, worstRatio_tendsto_sharpConst, and uniform_black_constant."
+      "notes": "The union of the ratio sets over every n and every D that is a schedule with total Δ."
     },
     {
       "decl": "AmericanCallSharpCeilingBlackQuotes.ratioSet",
       "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work (Setting: set of American-to-Black ratios for a fixed dividend schedule)",
+      "canonical_reference": "Defined by this work, in the Setting of our write-up, inside the definition of R(D_1,…,D_n).",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Set of reals r equal to M.american (strike K D) / M.black (strike K D) for some (Ω : Type u), measurable space, measure μ, and M : Market.{u} μ n (S - Δ) satisfying 0 < M.black (strike K D). Assumes nothing about K, S, Δ, n, or D (parameter bounds and schedule hypotheses are assumed in worstRatio_of_le_strike and american_le_sharpConst_mul_black); the condition 0 < M.black (strike K D) excludes division by zero."
+      "notes": "The set of quotients of the American price by Black's approximation at the strikes of D, over all sample spaces in the universe, all measures and all markets started at S - Δ for which Black's approximation is positive. The definition does not require D to be a schedule with total Δ; the theorems assume that."
     },
     {
       "decl": "AmericanCallSharpCeilingBlackQuotes.strike",
       "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work (Setting: exercise-date strike adjusted for unpaid dividends)",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Maps K : ℝ, D : Fin n → ℝ, and i : Fin (n + 1) to K - ∑ l : Fin n, if i ≤ l.castSucc then D l else 0. Assumes nothing about K or D; schedule and positivity hypotheses are assumed in theorems such as american_le_hedge and american_le_sharpConst_mul_black."
+      "canonical_reference": "Defined by this work, in the Setting of our write-up, as the strikes K_i.",
+      "restrictions": [
+        "zero interest rate"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "K minus the sum of the D l with l at or after the date i, for i = 0, …, n, without any discount factor, as at zero interest rate. The definition assumes nothing about K or the signs of D."
     },
     {
       "decl": "AmericanCallSharpCeilingBlackQuotes.Market.black",
       "discipline": "econ-finance",
-      "canonical_reference": "Black, 'Fact and Fantasy in the Use of Options', Financial Analysts Journal 31(4) (1975), pp. 36–41, 61–72; stated in this work (Setting)",
+      "canonical_reference": "Black's approximation: Black, Fact and Fantasy in the Use of Options (Financial Analysts Journal, 1975). The form with all exercise dates is stated as 𝔹 in the Setting of our write-up.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Real indexed supremum ⨆ i : Fin (n + 1), M.european k i over the finite nonempty type Fin (n + 1) for arbitrary k : Fin (n + 1) → ℝ. Assumes nothing about k or positivity of the supremum; positivity of M.black for schedule strikes is proved in american_le_sharpConst_mul_black."
+      "notes": "The supremum of the European prices over the exercise dates 0, …, n, which is a maximum because this set is finite and nonempty."
     },
     {
       "decl": "AmericanCallSharpCeilingBlackQuotes.Market.european",
       "discipline": "econ-finance",
-      "canonical_reference": "Harrison and Kreps, 'Martingales and Arbitrage in Multiperiod Securities Markets', Journal of Economic Theory 20(3) (1979), pp. 381–408; Neuberger, 'Bounds on the American Option' (2007), Sec. 1–2; stated in this work (Setting)",
+      "canonical_reference": "European call price as an expected payoff under a martingale measure: Föllmer and Schied, Stochastic Finance: An Introduction in Discrete Time (de Gruyter). Stated as E_i in the Setting of our write-up.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Bochner integral ∫ ω, max (M.F i.succ ω - k i) 0 ∂μ for arbitrary k : Fin (n + 1) → ℝ and i : Fin (n + 1). Assumes nothing about k; Bochner integrability of the integrand is proved in Market.integrable_call."
+      "notes": "The Bochner integral of max(F (i+1) - k i, 0), without a discount factor. The definition assumes nothing about the strikes k."
     },
     {
       "decl": "AmericanCallSharpCeilingBlackQuotes.IsSchedule",
       "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work (Setting: dividend schedule of positive cash dividends summing to Δ)",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "States that 0 < n, 0 < D l for every l : Fin n, and ∑ l, D l = Δ. Imposes no upper bound on Δ; problem-level bounds on Δ are assumed in theorems such as american_le_sharpConst_mul_black and uniform_black_constant."
+      "canonical_reference": "Defined by this work, in the Setting of our write-up, as a dividend schedule.",
+      "restrictions": [
+        "the interest rate is zero"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Says that n ≥ 1, that every D l is positive and that the D l add up to Δ. The payment dates are not recorded. Only their order would enter, because the interest rate is zero. The definition assumes nothing about Δ; positivity of Δ follows from it."
     },
     {
       "decl": "AmericanCallSharpCeilingBlackQuotes.worstRatio",
       "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work (Setting: worst-case ratio R(D_1, …, D_n) for a fixed dividend schedule)",
+      "canonical_reference": "Defined by this work, in the Setting of our write-up, as R(D_1,…,D_n).",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Real supremum sSup (ratioSet.{u} K S Δ D) for arbitrary K, S, Δ : ℝ and D : Fin n → ℝ. Assumes nothing about its parameters, so Lean's real sSup returns 0 if ratioSet.{u} K S Δ D is empty or unbounded above; genuine IsLUB is proved in worstRatio_of_le_strike and american_le_sharpConst_mul_black."
+      "notes": "The real supremum of the ratio set of D. It would be 0 for an empty or unbounded set. AmericanCallSharpCeilingBlackQuotes.worstRatio_of_le_strike and AmericanCallSharpCeilingBlackQuotes.american_le_sharpConst_mul_black prove that it is a least upper bound for every schedule with total Δ, where 0 < Δ < K and Δ < S."
     },
     {
       "decl": "AmericanCallSharpCeilingBlackQuotes.lam",
       "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work (Setting: threshold parameter λ = Δ(K - Δ)/(K(S - K)))",
+      "canonical_reference": "Defined by this work, in the Setting of our write-up, as the parameter λ.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Real expression Δ * (K - Δ) / (K * (S - K)) for arbitrary K, S, Δ : ℝ. Assumes nothing about K, S, or Δ, so Lean's real division returns 0 when K = 0 or S = K; the bounds 0 < Δ < K < S are assumed in worstRatio_dichotomy and sharpConst_eq_two_add_log."
+      "notes": "The quotient of Δ (K - Δ) by K (S - K). The definition assumes nothing about K, S or Δ, and the quotient is 0 if K (S - K) = 0. AmericanCallSharpCeilingBlackQuotes.worstRatio_dichotomy and AmericanCallSharpCeilingBlackQuotes.sharpConst_eq_two_add_log assume 0 < Δ < K < S."
     },
     {
       "decl": "AmericanCallSharpCeilingBlackQuotes.hedgeWeight",
       "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work (Theorem 3: European-call weight q_σ(K_i/K) - q_σ(K_{i+1}/K) in the static superhedge)",
+      "canonical_reference": "Defined by this work, in Theorem 3 of our write-up, as the coefficient of E_i.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Real difference waitQuantile σ (strike K D i.castSucc / K) - waitQuantile σ (strike K D i.succ / K) for arbitrary K : ℝ, D : Fin n → ℝ, σ : ℝ, and i : Fin n. Assumes nothing about its parameters, so Lean's division by K returns 0 if K = 0; schedule, positivity, and σ ∈ Set.Ioo 0 1 hypotheses (and nonnegativity of the weights) are assumed and proved in american_le_hedge."
+      "notes": "AmericanCallSharpCeilingBlackQuotes.waitQuantile σ at strike i over K minus AmericanCallSharpCeilingBlackQuotes.waitQuantile σ at strike i + 1 over K, with the strikes of AmericanCallSharpCeilingBlackQuotes.strike. Its arguments are K, D, σ and the index i. The definition assumes nothing about them, and a quotient by K = 0 is 0. AmericanCallSharpCeilingBlackQuotes.american_le_hedge proves that the value is nonnegative for a schedule with total 0 < Δ < K and 0 < σ < 1."
     },
     {
       "decl": "AmericanCallSharpCeilingBlackQuotes.continuousRatioSet",
       "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work (Theorem 4: set of American-to-Black ratios in continuous time for payment profile k)",
+      "canonical_reference": "Defined by this work, in Theorem 4 of our write-up, as the ratios A/𝔹 over all markets with 𝔹 > 0.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Set of reals r equal to M.american k / M.black k for some (Ω : Type u), measurable space, measure μ, and M : ContinuousMarket.{u} μ T (S - Δ) satisfying 0 < M.black k. Assumes nothing about S, Δ, T, or k (parameter bounds and profile hypotheses are assumed in continuous_dividends); the condition 0 < M.black k excludes division by zero."
+      "notes": "The set of quotients of the American price by Black's approximation at the strikes k, over all sample spaces in the universe, all measures and all continuous-time markets on [0,T] started at S - Δ for which Black's approximation is positive. There is no argument K, and the definition does not require k to be a profile; AmericanCallSharpCeilingBlackQuotes.continuous_dividends assumes that."
     },
     {
       "decl": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.black",
       "discipline": "econ-finance",
-      "canonical_reference": "Black, 'Fact and Fantasy in the Use of Options', Financial Analysts Journal 31(4) (1975), pp. 36–41, 61–72; stated in this work (Theorem 4)",
+      "canonical_reference": "Defined by this work, in Theorem 4 of our write-up, as 𝔹 = sup_t E_t, the continuous-time form of Black's approximation.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Real indexed supremum ⨆ t : Set.Icc (0 : ℝ) T, M.european k t for arbitrary k : ℝ → ℝ. Assumes nothing about T or k, so Lean's real iSup returns 0 if Set.Icc (0 : ℝ) T is empty (T < 0) or if Set.range (M.european k) is unbounded above; american_isLUB proves BddAbove (Set.range (M.european k)) under the horizon and profile hypotheses."
+      "notes": "The real supremum of the European prices over all times in [0,T], time 0 included. It would be 0 if these prices were unbounded. AmericanCallSharpCeilingBlackQuotes.american_isLUB proves that they are bounded above when k is a profile with 0 < Δ < K and T > 0."
     }
   ],
-  "shipped_source_files": 24
+  "footgun_signoffs": [
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.american",
+      "kind": "junk_value_api",
+      "justification": "AmericanCallSharpCeilingBlackQuotes.american_isLUB proves that this supremum is the least upper bound of a nonempty bounded set for every profile with 0 < Δ < K and T > 0, which AmericanCallSharpCeilingBlackQuotes.continuous_dividends assumes. The default value 0 does not arise there."
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.black",
+      "kind": "junk_value_api",
+      "justification": "AmericanCallSharpCeilingBlackQuotes.american_isLUB proves that the European prices are bounded above for every profile with 0 < Δ < K and T > 0, and [0,T] is nonempty. So the supremum is genuine in AmericanCallSharpCeilingBlackQuotes.continuous_dividends."
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.european",
+      "kind": "junk_value_api",
+      "justification": "The integrand is integrable for every market, time and strike by AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.integrable_call, so the integral is the expectation."
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.payoff",
+      "kind": "junk_value_api",
+      "justification": "The American price uses this integral at exercise rules only. For a continuous k on [0,T] with T > 0, the proof of AmericanCallSharpCeilingBlackQuotes.ContinuousMarket.payoff_le_of_grid shows that the payoff of an exercise rule is measurable and has a finite integral, so the default value 0 does not arise."
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.Market.american",
+      "kind": "junk_value_api",
+      "justification": "AmericanCallSharpCeilingBlackQuotes.american_isLUB proves for every market and arbitrary strikes that this supremum is the least upper bound of a nonempty bounded set."
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.Market.black",
+      "kind": "junk_value_api",
+      "justification": "The supremum runs over the finite nonempty set of exercise dates 0, …, n, so it is a maximum."
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.Market.european",
+      "kind": "junk_value_api",
+      "justification": "The integrand is integrable for every market, date and strike by AmericanCallSharpCeilingBlackQuotes.Market.integrable_call, so the integral is the expectation."
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.Market.european",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction F - k is between real numbers. Nothing is truncated; the maximum with 0 is the call payoff."
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.Market.payoff",
+      "kind": "junk_value_api",
+      "justification": "The American price uses this integral at exercise rules only, and there the integrand is integrable by AmericanCallSharpCeilingBlackQuotes.Market.integrable_payoff."
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.Market.payoff",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction F - k is between real numbers. Nothing is truncated; the maximum with 0 is the call payoff."
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.american_le_hedge",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtractions S - Δ and 1 - σ are between real numbers."
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.american_le_sharpConst_mul_black",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction S - Δ is between real numbers."
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.continuousRatioSet",
+      "kind": "division_operator",
+      "justification": "The denominator is Black's approximation, and membership in the set requires it to be positive."
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.geometricLaw",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction 1 - σ is between real numbers. The mass is cut off at 0 only for σ outside [0,1], where no theorem uses it as a probability law."
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.hedgeWeight",
+      "kind": "division_operator",
+      "justification": "The denominator is K, which is positive in AmericanCallSharpCeilingBlackQuotes.american_le_hedge because 0 < Δ < K."
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.hedgeWeight",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction is between two real quantiles. AmericanCallSharpCeilingBlackQuotes.american_le_hedge proves that the difference is nonnegative."
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.lam",
+      "kind": "division_operator",
+      "justification": "The denominator K (S - K) is positive in AmericanCallSharpCeilingBlackQuotes.worstRatio_dichotomy and AmericanCallSharpCeilingBlackQuotes.sharpConst_eq_two_add_log, which assume 0 < Δ < K < S, and at the numbers in AmericanCallSharpCeilingBlackQuotes.numerical_values."
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.numerical_values",
+      "kind": "division_operator",
+      "justification": "Every denominator is a nonzero number (100, 105 - 100, 5 and 100 - 10), or S - 100 with S ≥ 109. The inverse is that of 10."
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.numerical_values",
+      "kind": "junk_value_api",
+      "justification": "The logarithms are taken at 1.8 and at λ = 4.5, both positive."
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.numerical_values",
+      "kind": "nat_truncating_sub",
+      "justification": "All subtractions are between real numbers."
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.ratioSet",
+      "kind": "division_operator",
+      "justification": "The denominator is Black's approximation, and membership in the set requires it to be positive."
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.ratioSet",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction S - Δ is between real numbers."
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.sharpBracket",
+      "kind": "division_operator",
+      "justification": "The denominators S - K and K are positive in every theorem that gives the constant a meaning, since these assume 0 < Δ < K < S."
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.sharpConst",
+      "kind": "junk_value_api",
+      "justification": "AmericanCallSharpCeilingBlackQuotes.sharpConst_isLeast proves for 0 < Δ < K < S that the infimum is an attained minimum of a nonempty set."
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.sharpConst_asymptotic",
+      "kind": "division_operator",
+      "justification": "K - Δ is positive by hypothesis, and S - K is positive on the filter of S tending to K from above."
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.sharpConst_asymptotic",
+      "kind": "junk_value_api",
+      "justification": "The logarithm is taken at K/(K - Δ) > 1, and the argument of the square root is positive for S > K."
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.sharpConst_bracket",
+      "kind": "division_operator",
+      "justification": "The hypotheses 0 < Δ < K < S make K, S - K, 1 - Δ/K and (K - Δ)/(S - K) positive."
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.sharpConst_bracket",
+      "kind": "junk_value_api",
+      "justification": "The logarithms are taken at ρ in (0,1) and at 1/(1 - Δ/K) > 1, both positive."
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.sharpConst_eq_two_add_log",
+      "kind": "division_operator",
+      "justification": "The denominator K - Δ is positive by hypothesis."
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.sharpConst_eq_two_add_log",
+      "kind": "junk_value_api",
+      "justification": "The logarithm is taken at λ, and the hypothesis 1 ≤ λ makes it positive."
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.uniform_black_constant",
+      "kind": "division_operator",
+      "justification": "The quotients occur only under the hypothesis K < S together with 0 < Δ < K, so S - K and K are positive."
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.uniform_black_constant",
+      "kind": "junk_value_api",
+      "justification": "The logarithm is taken at 1.8."
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.waitQuantile",
+      "kind": "junk_value_api",
+      "justification": "AmericanCallSharpCeilingBlackQuotes.waitQuantile_isLeast proves for 0 ≤ σ < 1 and 0 < x ≤ 1 that the infimum is attained. The levels used by the theorems, 1 - Δ/K and strike over K, lie in this range."
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.waitTail_eq",
+      "kind": "division_operator",
+      "justification": "The hypothesis 0 < σ makes the denominator σ of t/σ positive, and the other denominators are factorials."
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.worstRatio",
+      "kind": "junk_value_api",
+      "justification": "AmericanCallSharpCeilingBlackQuotes.worstRatio_of_le_strike for S ≤ K and AmericanCallSharpCeilingBlackQuotes.american_le_sharpConst_mul_black for S > K prove that it is the least upper bound of the ratio set of every schedule."
+    },
+    {
+      "declaration": "AmericanCallSharpCeilingBlackQuotes.worstRatio_tendsto_sharpConst",
+      "kind": "junk_value_api",
+      "justification": "The supremum is the largest entry of a schedule. A schedule has at least one entry, so this is a maximum over a finite nonempty set."
+    }
+  ]
 }
